@@ -7,14 +7,56 @@
   "order": 2,
   "status": "enrolled",
   "maintainedBy": "self",
-  "placeholder": true,
   "headline": {
     "zh": "資管所碩士班",
     "en": "M.S. student, Information Management"
   },
-  "avatar": "male",
   "figure": {
     "clay": "pink",
     "accessory": "none"
-  }
+  },
+  "bio": {
+    "zh": "資管所碩士生，關注資安維運與自動化。在自由系統擔任資安實習生，學習 Microsoft Defender 與告警分析，並做過資安情資週報自動化與內部 Wiki RAG 兩項 PoC。",
+    "en": "M.S. student in Information Management, interested in security operations and automation. Security intern at Freedom Systems, learning Microsoft Defender and alert analysis, with two proofs of concept: an automated security news digest and RAG for an internal wiki."
+  },
+  "experience": [
+    {
+      "title": {
+        "zh": "工程部資安實習生",
+        "en": "Security Intern, Engineering"
+      },
+      "org": {
+        "zh": "自由系統",
+        "en": "Freedom Systems"
+      },
+      "period": "2026/03–"
+    }
+  ],
+  "projects": [
+    {
+      "name": "SecOps News Digest (PoC)",
+      "year": "2026",
+      "desc": {
+        "zh": "資安情資週報自動化：新聞擷取、AI 摘要、客戶關聯分析到郵件發送。",
+        "en": "Automated security digest: news collection, AI summaries, customer relevance and email delivery."
+      }
+    },
+    {
+      "name": "Internal Wiki RAG (PoC)",
+      "year": "2026",
+      "desc": {
+        "zh": "內部 Wiki 的檢索原型，比較 Qdrant 與 pgvector 架構。",
+        "en": "Retrieval prototype for an internal wiki, comparing Qdrant and pgvector."
+      }
+    },
+    {
+      "name": "Generative AI in Project Writing",
+      "year": "2025",
+      "desc": {
+        "zh": "專題：比較多種生成式 AI 的寫作表現，以及 AI 與人工評分的差異。",
+        "en": "Capstone: compared writing by several generative AI tools, and AI versus human scoring."
+      }
+    }
+  ],
+  "photo": "../../assets/members/sheng-le-wu.jpg"
 }

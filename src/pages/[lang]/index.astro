@@ -103,8 +103,8 @@ const description = zh
           wake={zh ? '點一下，讓 K 棒動起來' : 'Tap to bring the candles to life'}
           steps={steps}
           text={zh
-            ? { play: '播放實驗室的成長', pause: '暫停', year: '年份', total: '篇累積', replay: '', open: '', more: '其他 +', coin: ['叮！研究經費 +1（假的）', '金幣翻面了，論文還是要自己寫。', '再點也不會變成國科會計畫喔。'], cat: ['喵！我是 K 喵。', '按左上角的播放鍵，看 K 棒一年一年長高。', '滑過或點一下 K 棒，我就跑過去看。'], mine: { ask: '你捏的這根 K 棒，想研究什麼？', go: '帶著它來加入我們', join: href(lang, 'join'), make: '捏一根自己的 K 棒' } }
-            : { play: 'Play the lab’s growth', pause: 'Pause', year: 'Year', total: 'works so far', replay: '', open: '', more: 'others +', coin: ['Ding! Funding +1 (not really).', 'The coin flipped. The paper still needs writing.', 'Clicking will not turn it into a grant.'], cat: ['Meow! I am K-meow.', 'Press play, top left, to watch the candles grow year by year.', 'Point at or tap a candle and I will go look.'], mine: { ask: 'Your candle: what would you research?', go: 'Bring it to the lab', join: href(lang, 'join'), make: 'Knead a candle of your own' } }}
+            ? { play: '播放實驗室的成長', pause: '暫停', year: '年份', total: '篇累積', replay: '', open: '', more: '其他 +', coin: ['叮！金幣停在成果最多的那根 K 棒上。', '金幣翻面了，論文還是要自己寫。', '再點也不會變成國科會計畫喔。'], cat: ['喵！我是 K 喵。', '按播放鍵，看 K 棒一年一年長高；金幣會跳到那年長最多的一根。', '滑過或點一下 K 棒，我就跑過去看。'], mine: { ask: '你捏的這根 K 棒，想研究什麼？', go: '帶著它來加入我們', join: href(lang, 'join'), make: '捏一根自己的 K 棒' } }
+            : { play: 'Play the lab’s growth', pause: 'Pause', year: 'Year', total: 'works so far', replay: '', open: '', more: 'others +', coin: ['Ding! The coin sits on the candle with the most work.', 'The coin flipped. The paper still needs writing.', 'Clicking will not turn it into a grant.'], cat: ['Meow! I am K-meow.', 'Press play to watch the candles grow; the coin hops to the one that grew most.', 'Point at or tap a candle and I will go look.'], mine: { ask: 'Your candle: what would you research?', go: 'Bring it to the lab', join: href(lang, 'join'), make: 'Knead a candle of your own' } }}
         />
       </div>
       <ul class="legend" aria-label={zh ? '六個研究領域' : 'Six research areas'}>
@@ -338,8 +338,8 @@ const description = zh
   .facts div { padding-left: var(--space-4); }
   .facts div::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 4px; width: 6px; border-radius: 3px; background: var(--k, var(--clay-blue)); box-shadow: inset -1px -2px 2px rgb(0 0 0 / 0.15), inset 1px 1px 2px rgb(255 255 255 / 0.35); }
   .facts div:nth-child(2) { --k: var(--clay-violet); } .facts div:nth-child(3) { --k: var(--clay-sun); } .facts div:nth-child(4) { --k: var(--clay-up); }
-  .facts dd a { color: inherit; text-decoration: none; }
-  .facts dd a::after { content: ''; position: absolute; inset: -6px -8px; border-radius: var(--r-md); }
+  .facts dd a { position: relative; color: inherit; text-decoration: none; }
+  .facts dd a::after { content: ''; position: absolute; inset: -6px -12px; border-radius: var(--r-md); } /* jury 31: a one-digit link was 23 px wide; the hit area is now 47 px */
   .facts dd a:focus-visible { outline: none; }
   .facts dd a:focus-visible::after { outline: 3px solid var(--focus, var(--accent)); outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .facts div:hover dt { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
@@ -454,6 +454,16 @@ const description = zh
     .visual :global(.kline-time) { top: 0; left: 16px; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); grid-template-columns: auto auto; grid-template-areas: 'play year'; }
     .visual :global(.kline-year b) { font-size: 22px; }
     .visual :global(.kline-time input) { display: none; }
+  }
+  /* jury 30 / owner 12/03: the floating year card was one more thing on the first screen. On desktop it is a single-row
+     pill (play · year · slider) that sits on the board's front-left corner, part of the board rather than beside it */
+  @media (min-width: 1280px) {
+    .visual :global(.kline-time) { left: 6%; top: auto; bottom: 19%; grid-template-columns: auto auto 120px; grid-template-areas: 'play year range'; padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1); border-radius: var(--r-full); gap: var(--space-3); }
+    .visual :global(.kline-play) { width: 40px; height: 40px; }
+    .visual :global(.kline-year b) { font-size: 20px; min-width: 0; }
+    .visual :global(.kline-year small) { font-size: 12px; }
+    .visual :global(.kline-year small .nw) { display: none !important; }
+    .visual :global(.kline-time input) { min-width: 0; }
   }
   /* designer (12/01): too much on the first screen. At rest on desktop the year card is just its words (現在 · 23 篇);
      the clay card and the slider come back while the opening or play runs, or the pointer or focus is on the board */

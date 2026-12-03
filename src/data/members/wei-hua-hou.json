@@ -151,7 +151,8 @@
   ],
   "photo": "../../assets/members/wei-hua-hou.jpg",
   "figure": {
-    "clay": "down",
-    "accessory": "none"
+    "clay": "blue",
+    "accessory": "none",
+    "model": "wei-hua"
   }
 }
