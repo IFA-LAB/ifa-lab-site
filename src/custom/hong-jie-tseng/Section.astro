@@ -1,0 +1,171 @@
+---
+/**
+ * 曾紘杰's own section: the undergraduate project, a YOLOv8-based UAV fire detection and alert system, as something you can fly once,
+ * then the real rig, what I built and where to see it run. Rules: CONTRIBUTING.md.
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '@/i18n/ui';
+import FireDrone from './FireDrone';
+import Woodfish from './Woodfish';
+import rig from './rig.webp';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const zh = lang === 'zh-tw';
+
+const REPO = 'https://github.com/hongjie-tseng/Drone_Fire_Identification_System-Portfolio';
+const demos = [
+  { zh: '火焰辨識', en: 'Fire detection', href: 'https://youtu.be/xLHl3um-4M4' },
+  { zh: '操作介面', en: 'The app', href: 'https://youtu.be/fd4lBKCCYG0' },
+  { zh: '無人機控制', en: 'Drone control', href: 'https://youtu.be/tq_fsCNtKaU' },
+];
+const mine = zh
+  ? ['系統整體架構設計', '用 YOLOv8 訓練火焰辨識模型', '資料庫設計，串接 LINE Bot 火災警示', '介面功能：飛行紀錄查詢、任務歷史、飛行數據統計']
+  : ['The overall system architecture', 'Training the YOLOv8 flame detection model', 'The database, wired to the LINE Bot fire alerts', 'The app: flight log search, mission history, flight statistics'];
+const stack = ['Python', 'YOLOv8', 'OpenCV', 'MySQL', 'LINE Bot', 'Power BI', 'Tkinter', 'Figma'];
+const WOODFISH = 'https://github.com/hongjie-tseng/woodfish-game';
+const wfFacts = [
+  { n: '60', zh: '位同學同時在玩', en: 'classmates playing at once' },
+  { n: '2,000', zh: '次請求／秒（單台）', en: 'requests/s per server' },
+  { n: '30 ms', zh: 'p95 回應時間', en: 'p95 response time' },
+];
+const wfStack = ['FastAPI', 'SQLite', 'JavaScript', 'Ubuntu', 'Cloudflare Tunnel', 'Zabbix', 'ntopng'];
+/** certificates from my CV, as capsules */
+const certs = [
+  { zh: '丙級電腦硬體裝修技術士', en: 'Computer Hardware Repair Technician (Level C)' },
+  { zh: '丙級電腦軟體應用技術士', en: 'Computer Software Application Technician (Level C)' },
+];
+---
+<section class="part" aria-labelledby="hj-fly">
+  <header class="head">
+    <p class="kicker">{zh ? '大學專題・試飛一趟' : 'Undergraduate project · try a flight'}</p>
+    <h2 id="hj-fly">{zh ? '基於 YOLOv8 之無人機即時火災偵測與警示系統' : 'YOLOv8-Based Real-Time UAV Fire Detection and Alert System'}</h2>
+    <p>
+      {zh
+        ? '淡江資管大學專題（2023/9–2025/3，團隊作品，系上專題競賽佳作）。下面是縮小版的測試場：七個箱子是火場，亮燈的是火源。無人機看每一格三幀，至少兩幀過門檻才算火，所以一閃而過的強光會被擋下，不會亂發警報。'
+        : 'My undergraduate project at Tamkang (Sept 2023 – Mar 2025, a team project; honorable mention in the department’s project competition). Below is a small copy of our test rig: seven boxes are the fire scene and the lit ones are fires. The drone looks at each box for three frames and only calls fire when two of them clear the threshold, so a flash of glare is stopped instead of raising an alarm.'}
+    </p>
+  </header>
+  <FireDrone client:visible lang={lang} />
+  <p class="fine">
+    {zh
+      ? '這是示意：信心值是隨機產生的數字，不是模型真的輸出；判斷方式比照專題用的多幀判斷。'
+      : 'An illustration: the confidences are generated numbers, not real model output; the rule mirrors the multi-frame check the project used.'}
+  </p>
+</section>
+
+<section class="part" aria-labelledby="hj-real">
+  <header class="head">
+    <h2 id="hj-real">{zh ? '實際的樣子' : 'The real thing'}</h2>
+  </header>
+  <div class="real">
+    <figure>
+      <Image
+        src={rig}
+        alt={zh
+          ? '電腦教室桌上，七個包著膠膜的紙箱疊成三層，其中三格亮著橘色燈泡當作火源，左邊放著一台紅色小無人機'
+          : 'Seven film-wrapped cardboard boxes stacked in three tiers on a computer-lab desk, three of them lit by orange bulbs as fires, with a small red drone on the left'}
+        widths={[352, 704]}
+        sizes="(max-width: 799px) 100vw, 420px"
+        format="webp"
+        class="photo"
+      />
+      <figcaption>{zh ? '測試場：亮燈的箱子模擬火源，紅色那台就是無人機' : 'The test rig: lit boxes stand in for fires; the red one is the drone'}</figcaption>
+    </figure>
+    <div class="facts">
+      <h3>{zh ? '我負責的部分' : 'What I built'}</h3>
+      <ul class="mine">{mine.map((m) => <li>{m}</li>)}</ul>
+      <ul class="stack" aria-label={zh ? '使用技術' : 'Tools'}>{stack.map((s) => <li lang="en">{s}</li>)}</ul>
+      <h3>{zh ? '看它跑起來' : 'See it run'}</h3>
+      <ul class="links">
+        {demos.map((d) => (
+          <li><a class="chip" href={d.href} target="_blank" rel="noopener">{zh ? d.zh : d.en}<span class="vh">{zh ? '（YouTube 影片）' : ' (YouTube video)'}</span> ↗</a></li>
+        ))}
+        <li><a class="chip" href={REPO} target="_blank" rel="noopener">GitHub<span class="vh">{zh ? '：專題作品集' : ': project portfolio'}</span> ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="hj-wf">
+  <header class="head">
+    <p class="kicker">{zh ? '課程專案・網路管理（2026）' : 'Course project · Network Management (2026)'}</p>
+    <h2 id="hj-wf">{zh ? '電子敲木魚 Woodfish' : 'Woodfish: an electronic wooden fish'}</h2>
+    <p>
+      {zh
+        ? '中央資管「網路管理」課程要用真實玩家產生網路流量。我一個人寫完並部署這款手機網頁遊戲：每敲一下木魚就送出一個 HTTP 請求，同學分成兩隊比功德，伺服器的流量即時顯示在 Zabbix 和 ntopng 上。'
+        : 'NCU’s Network Management course needed real players to generate traffic. I built and deployed this mobile web game on my own: every tap on the wooden fish sends an HTTP request, two teams of classmates race for merit, and the servers’ traffic shows up live in Zabbix and ntopng.'}
+    </p>
+  </header>
+  <div class="wf-row">
+    <div class="wf-try">
+      <Woodfish client:visible lang={lang} />
+      <p class="fine">{zh ? '這裡敲只算在這一頁，不會送出請求。' : 'Taps here only count on this page; nothing is sent.'}</p>
+    </div>
+    <div class="facts">
+      <dl class="nums">
+        {wfFacts.map((f) => <div><dt>{zh ? f.zh : f.en}</dt><dd>{f.n}</dd></div>)}
+      </dl>
+      <p class="how">
+        {zh
+          ? '敲擊先在記憶體累計，背景每 0.5 秒用一次交易批次寫進 SQLite，才撐得住高頻寫入；自己寫壓測工具找瓶頸，三台 Ubuntu VM 經 Cloudflare Tunnel 對外。'
+          : 'Taps are counted in memory and written to SQLite in one transaction every 0.5 s, which is what lets it take the write rate; I wrote my own load tester to find the bottleneck. Three Ubuntu VMs, reached through a Cloudflare Tunnel.'}
+      </p>
+      <ul class="stack" aria-label={zh ? '使用技術' : 'Tools'}>{wfStack.map((s) => <li lang="en">{s}</li>)}</ul>
+      <ul class="links">
+        <li><a class="chip" href={WOODFISH} target="_blank" rel="noopener">GitHub<span class="vh">{zh ? '：電子敲木魚' : ': Woodfish'}</span> ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="hj-certs">
+  <header class="head">
+    <h2 id="hj-certs">{zh ? '證照' : 'Certificates'}</h2>
+  </header>
+  <ul class="caps">
+    {certs.map((c) => <li>{zh ? c.zh : c.en}</li>)}
+  </ul>
+</section>
+
+<style>
+  .part { display: grid; gap: var(--space-5); }
+  .part + .part { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--surface-2); }
+  .head { display: grid; gap: var(--space-2); max-width: 46rem; }
+  h2 { margin: 0; font: 600 22px/1.35 var(--f-display); text-wrap: balance; }
+  .kicker { margin: 0; font: 600 13px/1.4 var(--f-body); color: var(--clay-up); letter-spacing: 0.04em; }
+  .head p { margin: 0; font: 400 15px/1.7 var(--f-body); color: var(--ink-2); }
+  .fine { margin: 0; font: 400 13px/1.6 var(--f-body); color: var(--ink-2); }
+
+  .real { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  @media (max-width: 799px) { .real { grid-template-columns: minmax(0, 1fr); } }
+  figure { margin: 0; display: grid; gap: var(--space-2); }
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.35); }
+  figcaption { font: 400 13px/1.5 var(--f-body); color: var(--ink-2); }
+
+  .facts { display: grid; gap: var(--space-3); align-content: start; }
+  h3 { margin: 0; font: 600 17px/1.4 var(--f-display); }
+  h3 + .mine { margin-top: calc(-1 * var(--space-1)); }
+  .mine { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font: 400 15px/1.6 var(--f-body); }
+  .mine li::marker { color: var(--clay-up); }
+  .stack, .links { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .stack li { padding: 3px 10px; border-radius: var(--r-full); background: var(--surface-2); font: 500 13px/1.6 var(--f-mono); color: var(--ink-2); }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .wf-row { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  @media (max-width: 799px) { .wf-row { grid-template-columns: minmax(0, 1fr); } }
+  .wf-try { display: grid; gap: var(--space-2); justify-items: center; text-align: center; }
+  .nums { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--surface-2); }
+  .nums div { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: 2px; }
+  .nums dd { order: -1; margin: 0; font: 700 26px/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+  .nums dt { font: 400 13px/1.4 var(--f-body); color: var(--ink-2); }
+  .how { margin: 0; max-width: 40rem; font: 400 15px/1.7 var(--f-body); }
+
+  .caps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .caps li {
+    padding: 5px 14px; border-radius: var(--r-full); font: 500 14px/1.5 var(--f-body);
+    background: color-mix(in oklab, var(--clay-sun) 28%, var(--surface));
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.08), inset 0 2px 0 rgb(255 255 255 / 0.35);
+  }
+</style>
