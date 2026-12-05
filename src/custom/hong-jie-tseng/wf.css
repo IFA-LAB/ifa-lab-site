@@ -1,0 +1,44 @@
+/* the tappable wooden fish: wood = --clay-sun mixed toward --clay-up, ink for the slit and the mallet */
+.wf { display: grid; justify-items: center; gap: var(--space-2); }
+.wf-btn {
+  position: relative; display: grid; place-items: center; width: 100%; max-width: 240px; aspect-ratio: 14 / 11;
+  padding: var(--space-3); border: 0; border-radius: var(--r-lg); background: var(--surface-2); cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.08), inset 0 3px 0 rgb(255 255 255 / 0.35);
+}
+.wf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wf-btn svg { width: 100%; height: auto; overflow: visible; }
+
+.wf-body { fill: color-mix(in oklab, var(--clay-sun) 62%, var(--clay-up)); }
+.wf-knob { fill: color-mix(in oklab, var(--clay-sun) 50%, var(--clay-up)); }
+.wf-shine { fill: none; stroke: rgb(255 255 255 / 0.45); stroke-width: 5; stroke-linecap: round; }
+.wf-slit { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; opacity: 0.8; }
+.wf-shadow { fill: rgb(0 0 0 / 0.12); }
+.wf-stick { stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; }
+.wf-head { fill: var(--ink); }
+
+/* each tap remounts both groups, so the swing and the squash play again.
+   The mallet rests raised (rotated up around the top of its stick), comes down onto the fish, then lifts back. */
+.wf-mallet { transform-box: view-box; transform-origin: 128px 2px; rotate: 24deg; }
+.wf-fish { transform-box: fill-box; transform-origin: 50% 100%; }
+.wf-mallet.go { animation: wf-swing 320ms linear; }
+.wf-fish.go { animation: wf-squash 320ms linear; }
+@keyframes wf-swing {
+  0% { rotate: 24deg; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  35% { rotate: -2deg; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  100% { rotate: 24deg; }
+}
+@keyframes wf-squash { 0%, 33% { scale: 1; } 42% { scale: 1.06 0.9; } 100% { scale: 1; } }
+
+.wf-pop {
+  position: absolute; left: 50%; top: 18%; translate: -50% 0; pointer-events: none;
+  font: 700 15px/1 var(--f-body); color: var(--clay-up); animation: wf-rise 700ms var(--ease-out) forwards;
+}
+@keyframes wf-rise { from { opacity: 1; translate: -50% 0; } to { opacity: 0; translate: -50% -36px; } }
+
+.wf-count { margin: 0; font: 400 14px/1.4 var(--f-body); color: var(--ink-2); }
+.wf-count b { font: 700 22px/1 var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; margin-left: var(--space-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-mallet.go, .wf-fish.go, .wf-pop { animation: none; }
+  .wf-pop { opacity: 0; }
+}

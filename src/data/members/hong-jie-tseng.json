@@ -5,16 +5,93 @@
   },
   "cohort": 4,
   "order": 3,
+  "degree": "master",
   "status": "enrolled",
   "maintainedBy": "self",
-  "placeholder": true,
+  "customCovers": ["projects"],
   "headline": {
     "zh": "資管所碩士班",
     "en": "M.S. student, Information Management"
   },
-  "avatar": "male",
+  "highlights": [
+    { "value": "3.72", "label": { "zh": "大學 GPA（滿分 4）", "en": "undergraduate GPA (of 4.0)" } }
+  ],
+  "bio": {
+    "zh": "中央資管碩士班學生（2026 年 9 月入學），大學畢業於淡江大學資訊管理學系。對軟體開發、系統分析與系統設計有興趣。大學專題開發「基於 YOLOv8 之無人機即時火災偵測與警示系統」，負責系統架構、模型訓練與資料庫設計，獲系上專題競賽佳作。",
+    "en": "M.S. student in Information Management at NCU (from September 2026), with a bachelor's degree in Information Management from Tamkang University. I am interested in software development, systems analysis and system design. My undergraduate project was a YOLOv8-based real-time UAV fire detection and alert system, where I designed the system architecture, trained the model and built the database; it won an honorable mention in the department's project competition."
+  },
+  "education": [
+    {
+      "school": {
+        "zh": "國立中央大學 資訊管理學系",
+        "en": "National Central University, Information Management"
+      },
+      "degree": {
+        "zh": "碩士班",
+        "en": "Master's program"
+      },
+      "period": "2026/09–"
+    },
+    {
+      "school": {
+        "zh": "淡江大學 資訊管理學系",
+        "en": "Tamkang University, Information Management"
+      },
+      "degree": {
+        "zh": "學士",
+        "en": "BBA"
+      },
+      "note": {
+        "zh": "GPA 3.72／4.00；大學專題：基於 YOLOv8 之無人機即時火災偵測與警示系統",
+        "en": "GPA 3.72/4.00; undergraduate project: real-time UAV fire detection and alert system based on YOLOv8"
+      },
+      "period": "2021/09–2025/06"
+    }
+  ],
+  "projects": [
+    {
+      "name": "YOLOv8-Based Real-Time UAV Fire Detection and Alert System",
+      "year": "2023–2025",
+      "desc": {
+        "zh": "基於 YOLOv8 之無人機即時火災偵測與警示系統（淡江資管大學專題，團隊）：YOLOv8 火焰辨識、Python 控制無人機、多幀判斷降低誤判、LINE Bot 警示、MySQL 飛行紀錄與 Power BI 統計。我負責系統架構、模型訓練、資料庫與 LINE Bot，以及介面功能；系上專題競賽佳作。",
+        "en": "Tamkang undergraduate project (team): YOLOv8 flame detection, Python drone control, multi-frame checks against false alarms, LINE Bot alerts, MySQL flight logs and Power BI statistics. I did the architecture, model training, database, LINE Bot and the app's features; honorable mention in the department's project competition."
+      },
+      "url": "https://github.com/hongjie-tseng/Drone_Fire_Identification_System-Portfolio"
+    },
+    {
+      "name": "電子敲木魚 Woodfish",
+      "year": "2026",
+      "desc": {
+        "zh": "中央資管「網路管理」課程專案，個人獨立開發與部署：手機網頁敲木魚遊戲，每敲一下送出一個真實 HTTP 請求，讓約 60 位同學分兩隊產生流量，由 Zabbix 與 ntopng 即時監控。FastAPI＋SQLite，敲擊先在記憶體累計、每 0.5 秒批次寫入，單台 4 vCPU 實測每秒 2,000 次請求、p95 約 30 ms；部署在三台 Ubuntu VM，經 Cloudflare Tunnel 對外。",
+        "en": "A project for NCU's Network Management course, built and deployed solo: a mobile web game where every tap on the wooden fish is a real HTTP request, so about 60 classmates in two teams generate traffic that Zabbix and ntopng monitor live. FastAPI and SQLite; taps are counted in memory and written in one batch every 0.5 s, so one 4-vCPU server handled 2,000 requests/s at a p95 of about 30 ms. Runs on three Ubuntu VMs behind a Cloudflare Tunnel."
+      },
+      "url": "https://github.com/hongjie-tseng/woodfish-game"
+    }
+  ],
+  "awards": [
+    {
+      "zh": "2026 新竹城市政策黑客松 入圍",
+      "en": "Finalist, 2026 Hsinchu City Policy Hackathon"
+    },
+    {
+      "zh": "淡江大學資訊管理學系專題製作競賽 佳作（基於 YOLOv8 之無人機即時火災偵測與警示系統）",
+      "en": "Honorable mention, Tamkang University Information Management project competition (YOLOv8-based real-time UAV fire detection and alert system)"
+    }
+  ],
+  "interests": [
+    { "zh": "金融", "en": "Finance" },
+    { "zh": "投資", "en": "Investing" },
+    { "zh": "美食", "en": "Good food" },
+    { "zh": "自駕遊", "en": "Road trips" }
+  ],
+  "links": {
+    "schoolEmail": "115423002@g.ncu.edu.tw",
+    "github": "https://github.com/hongjie-tseng",
+    "linkedin": "https://www.linkedin.com/in/%E7%B4%98%E6%9D%B0-%E6%9B%BE-310a243b8/"
+  },
+  "photo": "../../assets/members/hong-jie-tseng.jpg",
   "figure": {
-    "clay": "up",
+    "clay": "sun",
     "accessory": "none"
   }
 }
