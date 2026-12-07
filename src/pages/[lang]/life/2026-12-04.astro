@@ -1,0 +1,739 @@
+---
+/**
+ * The lab's day out on 2026-12-04: 工研院機械所 → 畚箕窩溪濱水步道 → SummerCafé → Main蛋.
+ * Photos and clips come from the members (owner, 2026-12-07: everyone in them agreed; no passers-by).
+ * The friend in the ITRI group photo is not named. Fire ants: only the 破城錘 clip is shown (owner's call).
+ */
+import Base from '@/layouts/Base.astro';
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { ui, t, href, type Bi, type Locale } from '@/i18n/ui';
+import { langPaths } from '@/lib/content';
+
+import guard from '@/assets/life/2026-12-04/guard.jpg';
+import itriGroup from '@/assets/life/2026-12-04/itri-group.jpg';
+import itriHall from '@/assets/life/2026-12-04/itri-hall.jpg';
+import lunch from '@/assets/life/2026-12-04/lunch.jpg';
+import trail from '@/assets/life/2026-12-04/trail.jpg';
+import cats from '@/assets/life/2026-12-04/cats.jpg';
+import kitten1 from '@/assets/life/2026-12-04/kitten-1.jpg';
+import kitten2 from '@/assets/life/2026-12-04/kitten-2.jpg';
+import throwPhoto from '@/assets/life/2026-12-04/throw.jpg';
+import antWall from '@/assets/life/2026-12-04/ant-wall.jpg';
+import cafeTable from '@/assets/life/2026-12-04/cafe-table.jpg';
+import cafeTea from '@/assets/life/2026-12-04/cafe-tea.jpg';
+import cafeLeave from '@/assets/life/2026-12-04/cafe-leave.jpg';
+import mainFeast from '@/assets/life/2026-12-04/main-feast.jpg';
+import mainYubin from '@/assets/life/2026-12-04/main-yubin.jpg';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const zh = lang === 'zh-tw';
+const L = (b: Bi) => t(b, lang);
+
+const members = await getCollection('members');
+const who = ['wei-hua-hou', 'yu-bin-chen', 'yu-ming-hsieh', 'hong-jie-tseng', 'ju-shen-huang', 'sheng-le-wu'];
+const crew = who.map((id) => members.find((m) => m.id === id)!).filter(Boolean);
+const name = (id: string) => L(members.find((m) => m.id === id)!.data.name);
+// no official English spelling on record, so the English page keeps his name in Chinese
+const guest: Bi = { zh: '廖承偉', en: '廖承偉' };
+
+const title = zh ? '12/4 實驗室出遊' : 'Lab day out, 4 Dec 2026';
+const path = href(lang, 'life/2026-12-04');
+
+// The four stops (from the owner's map links), projected onto a small SVG map; north is up.
+const stops = [
+  { lat: 24.7761728, lng: 121.043404, when: { zh: '上午', en: 'Morning' }, name: { zh: '工研院機械所', en: 'ITRI, Mechanical Labs' } },
+  { lat: 24.8757338, lng: 121.0533956, when: { zh: '下午', en: 'Afternoon' }, name: { zh: '畚箕窩溪濱水步道', en: 'Benjiwo Creek trail' } },
+  { lat: 24.874129, lng: 121.069883, when: { zh: '傍晚', en: 'Evening' }, name: { zh: 'SummerCafé', en: 'SummerCafé' } },
+  { lat: 24.9652375, lng: 121.1938334, when: { zh: '半夜', en: 'Midnight' }, name: { zh: 'Main蛋', en: 'Main蛋' } },
+];
+const K = 2100, LNG0 = 121.0434, LAT1 = 24.9652, COS = Math.cos((24.87 * Math.PI) / 180);
+const pts = stops.map((s) => ({ ...s, x: Math.round(170 + (s.lng - LNG0) * COS * K), y: Math.round(34 + (LAT1 - s.lat) * K) }));
+const km = (a: (typeof stops)[number], b: (typeof stops)[number]) => {
+  const R = 6371, r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+const legs = pts.slice(1).map((_, i) => km(stops[i], stops[i + 1]));
+const total = legs.reduce((a, b) => a + b, 0);
+// gentle curves between stops (a sketch of the order, not the roads taken)
+const ctrl = pts.map((p, i) => (i === 0 ? p : { x: (pts[i - 1].x + p.x) / 2 + (i === 3 ? 60 : -30), y: (pts[i - 1].y + p.y) / 2 + (i === 3 ? 40 : 0) }));
+const route = pts.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `Q${ctrl[i].x} ${ctrl[i].y} ${p.x} ${p.y}`)).join(' ');
+// length of each curve (sampled), so the scooter on the rail can park exactly at each stop
+const segLen = pts.slice(1).map((b, k) => {
+  const a = pts[k], c = ctrl[k + 1];
+  let len = 0, px = a.x, py = a.y;
+  for (let j = 1; j <= 40; j++) {
+    const u = j / 40, x = (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u * u * b.x, y = (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u * u * b.y;
+    len += Math.hypot(x - px, y - py); px = x; py = y;
+  }
+  return len;
+});
+const along = [0, ...segLen.map((_, k) => segLen.slice(0, k + 1).reduce((a, b) => a + b, 0) / segLen.reduce((a, b) => a + b, 0))];
+/** The page's chapters: where the scooter is, and the sky behind the page. */
+const chapter = (i: number, d: number, sky: string) => ({ 'data-chapter': i, 'data-d': d.toFixed(4), 'data-sky': sky });
+const labelAt = [
+  { dx: 14, dy: 5, anchor: 'start' },
+  { dx: -14, dy: 5, anchor: 'end' },
+  { dx: 14, dy: 22, anchor: 'start' },
+  { dx: -14, dy: 5, anchor: 'end' },
+];
+
+// The cats in cats.jpg, as fractions of the photo (found by eye on a grid, 2026-12-07).
+const catSpots = [[0.43, 0.386], [0.5, 0.396], [0.64, 0.376], [0.92, 0.386], [0.37, 0.6], [0.115, 0.696], [0.24, 0.838]];
+
+const cards: { img?: ImageMetadata; alt: Bi; cap: Bi; suit: string }[] = [
+  { img: mainFeast, suit: '♠', alt: { zh: '桌上兩大盤披薩和一大盤炸物拼盤，旁邊一杯冰飲', en: 'Two big pizzas and a fried platter on the table, with an iced drink' }, cap: { zh: '吃爆', en: 'Total feast' } },
+  { img: mainYubin, suit: '♥', alt: { zh: `${name('yu-bin-chen')}拿著叉子準備開動，面前是披薩和點心`, en: `${name('yu-bin-chen')}, fork in hand, about to dig into pizza and snacks` }, cap: { zh: '昱斌大快朵頤', en: 'Yu-Bin digs in' } },
+  { suit: '♣', alt: { zh: '', en: '' }, cap: { zh: '聖誕老人上線', en: 'Santa logs on' } },
+];
+/** Santa's coat, beard and hat: cut from a Qwen-Image-Edit pass over 廖承偉's photo (Spark, 2026-12-07), full-frame layers that line up with it. */
+const costume = ['coat', 'beard', 'hat'].map((k) => `<img class="${k}" src="/life/2026-12-04/santa-${k}.webp" width="600" height="800" alt="" loading="lazy" decoding="async">`).join('');
+const lounge = Array.from({ length: 12 }, (_, i) => `/life/2026-12-04/lounge-${String(i + 1).padStart(2, '0')}.webp`);
+
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: zh ? 'IFA Lab 12/4 實驗室出遊' : 'IFA Lab day out, 4 Dec 2026',
+  startDate: '2026-12-04',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: stops.map((s) => ({ '@type': 'Place', name: L(s.name), geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng } })),
+  organizer: { '@id': new URL('/#org', Astro.site).href },
+  attendee: crew.map((m) => ({ '@type': 'Person', name: L(m.data.name), url: new URL(href(lang, `members/${m.id}`), Astro.site).href })),
+}];
+---
+<Base
+  lang={lang}
+  title={title}
+  ogType="article"
+  jsonld={jsonld}
+  crumbs={[{ name: t(ui.nav.history, lang), path: href(lang, 'history') }, { name: title, path }]}
+  description={zh
+    ? 'IFA Lab 第三、四屆六位成員 2026 年 12 月 4 日出遊：工研院機械所、畚箕窩溪濱水步道（貓窩、紅火蟻、蜘蛛對戰小遊戲）、SummerCafé 夜景，半夜在 Main蛋 吃飯打德州撲克。'
+    : 'Six IFA Lab members spent 4 Dec 2026 out: ITRI’s mechanical labs, the Benjiwo Creek trail (cats, fire ants and a spider battle game), the night view at SummerCafé, and a midnight feast with Texas hold’em at Main蛋.'}
+>
+  <article class="trip">
+    <header class="wrap hero">
+      <p class="eyebrow"><a href={href(lang, 'history')}>{t(ui.nav.history, lang)}</a> · 2026/12/04</p>
+      <h1 class="clay-h1">{title}</h1>
+      <p class="lede">{zh
+        ? '第三、四屆六個人，一天跑了四個地方：早上工研院、下午溪邊步道、傍晚看夜景，半夜回學校附近吃宵夜、打德州撲克。'
+        : 'Six members from the third and fourth cohorts, four stops in one day: ITRI in the morning, a creek trail in the afternoon, a night view at dusk, and a midnight feast with poker near campus.'}</p>
+      <ul class="crew" aria-label={zh ? '出遊成員' : 'Who went'}>
+        {crew.map((m) => <li><a href={href(lang, `members/${m.id}`)}>{L(m.data.name)}</a></li>)}
+      </ul>
+      <p class="cue" aria-hidden="true">{zh ? '往下捲，出發' : 'Scroll to set off'}<i></i></p>
+
+      <div class="hero-grid">
+        <aside class="keeper" aria-labelledby="keeper-h">
+          <div class="santa" data-santa>
+            <Picture src={guard} alt={zh ? `${guest.zh}靠在實驗室的椅子上仰頭睡著` : `${guest.en} asleep, head back, in a lab chair`} widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} />
+            {/* the costume, drawn over the photo; it flies in from both sides when the card comes into view */}
+            <Fragment set:html={costume} />
+          </div>
+          <div>
+            <p class="status"><i aria-hidden="true"></i>{zh ? '值班中（待機）' : 'On duty (idle)'}</p>
+            <h2 id="keeper-h">{zh ? '實驗室聖誕老人：' : 'The lab’s Santa: '}{L(guest)}</h2>
+            <p>{zh
+              ? '劉子源老師實驗室的學長。白天沒跟到，在實驗室睡著值班，半夜到 Main蛋 會合。'
+              : 'A senior from Prof. 劉子源’s lab. He stayed behind, napping on duty, and joined us at Main蛋 at midnight.'}</p>
+            <button type="button" class="chip" data-santa-replay>{zh ? '再換裝一次' : 'Dress him again'}</button>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <div class="wrap journey" data-journey>
+      <aside class="rail" aria-label={zh ? '路線' : 'Route'}>
+        <figure class="map">
+            <svg viewBox="130 10 360 450" role="img" aria-labelledby="map-t">
+              <title id="map-t">{zh
+                ? `路線示意：${stops.map((s) => s.name.zh).join(' → ')}，直線距離合計約 ${total.toFixed(1)} 公里`
+                : `Route sketch: ${stops.map((s) => s.name.en).join(' → ')}, about ${total.toFixed(1)} km in straight lines`}</title>
+              <path class="road-shadow" d={route} />
+              <path class="road" d={route} pathLength="1" />
+              <path class="done" d={route} pathLength="1" />
+              {pts.map((p, i) => (
+                <g class="stop" data-i={i}>
+                  <circle cx={p.x} cy={p.y} r="13" />
+                  <text x={p.x} y={p.y + 5} class="n">{i + 1}</text>
+                </g>
+              ))}
+              <g class="scoot" style={`offset-path: path('${route}')`}><circle r="24" class="halo" /><circle r="15" /><path d="M-7 3 h14 M-5 3 a3 3 0 1 0 0.01 0 M5 3 a3 3 0 1 0 0.01 0 M-2 3 l3 -8 h4" class="bike" /></g>
+              <g class="compass" transform="translate(470 438)"><path d="M0 -16 L6 0 L0 -4 L-6 0 Z" /><text y="14">N</text></g>
+            </svg>
+            <figcaption>{zh
+              ? <>直線距離 {legs.map((d) => d.toFixed(1)).join('、')} 公里，合計約 {total.toFixed(1)} 公里；線只表示先後順序，不是實際騎的路。</>
+              : <>Straight-line legs of {legs.map((d) => d.toFixed(1)).join(', ')} km, about {total.toFixed(1)} km in all; the line shows the order, not the roads.</>}</figcaption>
+          </figure>
+        <ol class="stops-list" aria-label={zh ? '四個站' : 'The four stops'}>
+          {stops.map((st, i) => <li data-i={i}><a href={`#${['s1', 's2', 's3', 's4'][i]}`}><span class="t">{L(st.when)}</span><span class="nm">{L(st.name)}</span></a></li>)}
+        </ol>
+        <p class="now" aria-hidden="true"><b data-now-when>{L(stops[0].when)}</b> <span data-now-name>{L(stops[0].name)}</span></p>
+        <ol class="dots" aria-hidden="true">{stops.map((_, i) => <li data-i={i}></li>)}</ol>
+      </aside>
+      <div class="chapters">
+    <section class="stage" aria-labelledby="s1" {...chapter(0, along[0], 'morning')} data-when={L(stops[0].when)} data-name={L(stops[0].name)}>
+      <p class="big-n" aria-hidden="true">01</p>
+      <p class="eyebrow">01 · {L(stops[0].when)}</p>
+      <h2 id="s1">{L(stops[0].name)}</h2>
+      <p class="body">{zh
+        ? <>工研院機械所是<a href={href(lang, 'members/wei-hua-hou')}>{name('wei-hua-hou')}</a>暑假實習的地方。這趟去參觀，也順便幫<a href={href(lang, 'members/yu-ming-hsieh')}>{name('yu-ming-hsieh')}</a>的物聯網課領 3D 列印的零件。</>
+        : <>The Mechanical and Mechatronics labs at ITRI are where <a href={href(lang, 'members/wei-hua-hou')}>{name('wei-hua-hou')}</a> interned over the summer. We visited, and picked up 3D-printed parts for <a href={href(lang, 'members/yu-ming-hsieh')}>{name('yu-ming-hsieh')}</a>’s IoT course.</>}</p>
+      <div class="mosaic">
+        <figure class="wide">
+          <Picture src={itriGroup} alt={zh ? '七個人在工業技術研究院大廳的招牌前比讚合照' : 'Seven people giving a thumbs-up in front of the ITRI sign in the lobby'} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 760px" formats={['avif', 'webp']} />
+          <figcaption>{zh ? '工研院大廳' : 'The ITRI lobby'}</figcaption>
+        </figure>
+        <figure>
+          <Picture src={itriHall} alt={zh ? '大家站在大廳的聖誕樹旁合照' : 'The group by a Christmas tree in the lobby'} widths={[360, 720]} sizes="(max-width: 760px) 100vw, 380px" formats={['avif', 'webp']} />
+          <figcaption>{zh ? '聖誕樹已經擺出來了' : 'The Christmas tree is already up'}</figcaption>
+        </figure>
+        <figure>
+          <Picture src={lunch} alt={zh ? '幾個人圍著圓桌吃午餐，桌上有麵和飲料' : 'Lunch around a round table, noodles and drinks'} widths={[360, 720]} sizes="(max-width: 760px) 100vw, 380px" formats={['avif', 'webp']} />
+          <figcaption>{zh ? '午餐：八分飽' : 'Lunch: 80% full'}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stage" aria-labelledby="s-road" {...chapter(0, (along[0] + along[1]) / 2, 'noon')} data-when={zh ? '路上' : 'On the road'} data-name={zh ? '威華差點翻車' : 'A near miss'}>
+      <p class="eyebrow">{zh ? '路上' : 'On the road'}</p>
+      <h2 id="s-road">{zh ? '威華差點翻車' : 'Wei-Hua almost goes down'}</h2>
+      <figure class="tbc" data-tbc>
+        <video src="/life/2026-12-04/near-miss.mp4" poster="/life/2026-12-04/near-miss.webp" width="768" height="384" controls muted playsinline preload="none" aria-describedby="tbc-cap"></video>
+        <p class="tbc-tag" aria-hidden="true"><span>To Be Continued</span></p>
+        <figcaption id="tbc-cap">{zh
+          ? '行車紀錄器。畫面整段打了馬賽克（車牌看不到），沒有聲音。結局：差點，沒翻。'
+          : 'Dashcam footage, pixelated all the way through (no plates readable), no sound. Ending: close, but no crash.'}</figcaption>
+      </figure>
+    </section>
+
+    <section class="stage" aria-labelledby="s2" {...chapter(1, along[1], 'afternoon')} data-when={L(stops[1].when)} data-name={L(stops[1].name)}>
+      <p class="big-n" aria-hidden="true">02</p>
+      <p class="eyebrow">02 · {L(stops[1].when)}</p>
+      <h2 id="s2">{L(stops[1].name)}</h2>
+      <div class="split">
+        <Picture src={trail} alt={zh ? '樹蔭下的步道，三個人往前走' : 'Three people walking along a shaded trail'} widths={[360, 720]} sizes="(max-width: 760px) 100vw, 360px" formats={['avif', 'webp']} class="tall" />
+        <div>
+          <p class="body">{zh ? '溪邊步道走一段，遇到三件事：一窩貓、一排紅火蟻窩，還有一隻蜘蛛。' : 'A stretch along the creek brought three encounters: a colony of cats, a row of fire-ant nests, and one spider.'}</p>
+
+          <h3>{zh ? '找貓：照片裡有 7 隻' : 'Find the cats: there are 7'}</h3>
+          <div class="find" data-find>
+            <Picture src={cats} alt={zh ? '木棧平台和石椅上散坐著好幾隻貓' : 'Several cats scattered on a wooden deck and a stone bench'} widths={[480, 900]} sizes="(max-width: 760px) 100vw, 480px" formats={['avif', 'webp']} />
+            {catSpots.map(([x, y], i) => (
+              <button type="button" class="spot" style={`left: ${x * 100}%; top: ${y * 100}%`} aria-label={zh ? `第 ${i + 1} 隻貓` : `Cat ${i + 1}`} aria-pressed="false"></button>
+            ))}
+          </div>
+          <p class="find-bar"><span aria-live="polite" data-found>{zh ? '找到 0 / 7' : 'Found 0 / 7'}</span> <button type="button" class="chip" data-reveal>{zh ? '全部圈出來' : 'Show all'}</button></p>
+          <div class="pair">
+            <Picture src={kitten1} alt={zh ? '橘白小貓走過腳邊' : 'An orange-and-white kitten walking past our shoes'} widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} />
+            <Picture src={kitten2} alt={zh ? '有人伸手摸橘白小貓的頭' : 'A hand petting the orange-and-white kitten'} widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} />
+          </div>
+        </div>
+      </div>
+
+      <div class="ants">
+        <div class="warn">
+          <p class="warn-tag" aria-hidden="true">!</p>
+          <h3>{zh ? '戰報：破城錘' : 'War report: the battering ram'}</h3>
+          <p>{zh
+            ? <>步道邊有一排紅火蟻窩，旁邊插著防治的標示旗。<a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a>拿樹枝戳了一下，蟻群馬上湧出來。</>
+            : <>A row of fire-ant nests ran along the trail, marked with pest-control flags. <a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a> gave one a poke with a stick and the ants poured out.</>}</p>
+          <p class="strong">{zh ? '看到紅火蟻窩，請打 1999 通報，別學我們戳。' : 'If you see fire ants in Taiwan, call 1999 to report them. Don’t poke them like we did.'}</p>
+        </div>
+        <video src="/life/2026-12-04/ram.mp4" poster="/life/2026-12-04/ram.webp" width="432" height="768" controls muted playsinline preload="none" aria-label={zh ? `${name('hong-jie-tseng')}用樹枝戳紅火蟻窩的影片，沒有聲音` : `Clip of ${name('hong-jie-tseng')} poking a fire-ant nest with a stick, no sound`}></video>
+        <Picture src={antWall} alt={zh ? `${name('hong-jie-tseng')}站在水泥牆邊，拿長樹枝伸向草叢` : `${name('hong-jie-tseng')} by a concrete wall, reaching into the grass with a long stick`} widths={[300, 600]} sizes="300px" formats={['avif', 'webp']} class="ant-photo" />
+      </div>
+
+      <div class="battle" data-battle data-names={JSON.stringify({ wu: name('sheng-le-wu'), tseng: name('hong-jie-tseng') })}>
+        <h3 id="battle-h">{zh ? '耍憨：蜘蛛對戰' : 'Goofing off: the spider battle'}</h3>
+        <p class="body">{zh
+          ? <>真實經過：<a href={href(lang, 'members/sheng-le-wu')}>{name('sheng-le-wu')}</a>首度攻打，丟樹枝沒中；<a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a>接手二次重擊。下面是像素重現版，你來指揮。</>
+          : <>What happened: <a href={href(lang, 'members/sheng-le-wu')}>{name('sheng-le-wu')}</a> went first and his thrown stick missed; <a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a> took over with a second smash. Below is the pixel replay, and you call the moves.</>}</p>
+        <div class="arena" data-arena>
+          <img class="bg" src="/life/2026-12-04/game/forest.webp" width="960" height="536" alt="" loading="lazy" decoding="async" />
+          <div class="hpbox foe-box"><b>{zh ? '蜘蛛' : 'Spider'}</b><span class="lv">Lv.4</span><span class="bar"><i data-hp="foe"></i></span></div>
+          <div class="sprite foe" data-foe aria-hidden="true"></div>
+          <div class="sprite me" data-me data-who="wu" aria-hidden="true"></div>
+          <i class="stick" data-stick hidden></i>
+          <div class="hpbox me-box"><b data-me-name>{name('sheng-le-wu')}</b><span class="bar"><i data-hp="me"></i></span><span class="mono" data-me-hp>20/20</span></div>
+          <p class="pop" data-pop aria-hidden="true"></p>
+          <div class="cover" data-cover aria-hidden="true"></div>
+          <button type="button" class="start" data-start>{zh ? '開始對戰 ▶' : 'Start battle ▶'}</button>
+        </div>
+        <div class="console">
+          <p class="say" data-say aria-live="off"></p>
+          <div class="cmds" role="group" aria-labelledby="battle-h">
+            <button type="button" data-cmd disabled>…</button>
+            <button type="button" data-cmd disabled>…</button>
+            <button type="button" data-cmd disabled>…</button>
+            <button type="button" data-cmd disabled>…</button>
+          </div>
+          <button type="button" class="mute" data-mute aria-pressed="false" aria-label={zh ? '靜音' : 'Mute'}><span aria-hidden="true">♪</span></button>
+        </div>
+        <details class="real">
+          <summary>{zh ? '看真實照片' : 'See the real photo'}</summary>
+          <Picture src={throwPhoto} alt={zh ? `${name('sheng-le-wu')}背對鏡頭，舉起樹枝準備丟向樹上的蜘蛛` : `${name('sheng-le-wu')}, back to the camera, raising a stick to throw at a spider in the trees`} widths={[300, 600]} sizes="300px" formats={['avif', 'webp']} />
+        </details>
+        <p class="credit">{zh ? '像素角色和背景依照片用 AI 生成；音樂和音效是網頁即時合成的原創 8-bit 音軌。' : 'Pixel characters and backdrop were generated with AI from our photos; the music and sound effects are an original 8-bit track synthesised live in the page.'}</p>
+      </div>
+    </section>
+
+    <section class="stage" aria-labelledby="s3" {...chapter(2, along[2], 'night')} data-when={L(stops[2].when)} data-name={L(stops[2].name)}>
+      <p class="big-n" aria-hidden="true">03</p>
+        <p class="eyebrow">03 · {L(stops[2].when)}</p>
+        <h2 id="s3">{L(stops[2].name)}</h2>
+        <p class="body">{zh ? '天黑之後看夜景，長桌就排在欄杆邊。' : 'After dark, the night view, from a long table by the railing.'}</p>
+        <div class="mosaic">
+          <figure class="wide">
+            <Picture src={cafeTable} alt={zh ? '夜裡的露天長桌，大家圍坐聊天' : 'The group around a long outdoor table at night'} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 760px" formats={['avif', 'webp']} />
+          </figure>
+          <figure class="flip" data-flip>
+            <img src={lounge[0]} width="540" height="720" alt={zh ? '兩個人躺在戶外躺椅上，12 張連拍' : 'Two people on outdoor loungers, a 12-shot burst'} loading="lazy" decoding="async" data-flip-img />
+            <figcaption>
+              <label>{zh ? '連拍' : 'Burst'} <span class="mono" data-flip-n>1/12</span><input type="range" min="1" max="12" value="1" data-flip-range aria-label={zh ? '連拍第幾張' : 'Burst frame'} /></label>
+              <button type="button" class="chip" data-flip-play aria-pressed="false">{zh ? '播放' : 'Play'}</button>
+            </figcaption>
+          </figure>
+          <figure>
+            <Picture src={cafeTea} alt={zh ? '木桌上的一杯外帶碳燒奶茶' : 'A takeaway charcoal-roast milk tea on a wooden table'} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 300px" formats={['avif', 'webp']} />
+            <figcaption>{zh ? '碳燒奶茶' : 'Charcoal-roast milk tea'}</figcaption>
+          </figure>
+          <figure>
+            <Picture src={cafeLeave} alt={zh ? '夜裡機車大燈亮起，準備出發' : 'Scooter headlights on at night, about to leave'} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 300px" formats={['avif', 'webp']} />
+            <figcaption>{zh ? '準備回學校' : 'Heading back to campus'}</figcaption>
+          </figure>
+        </div>
+    </section>
+
+    <section class="stage" aria-labelledby="s4" {...chapter(3, along[3], 'midnight')} data-when={L(stops[3].when)} data-name="Main蛋">
+      <p class="big-n" aria-hidden="true">04</p>
+      <p class="eyebrow">04 · {L(stops[3].when)}</p>
+      <h2 id="s4">{zh ? 'Main蛋（桌遊餐酒館）' : 'Main蛋 (board-game bar)'}</h2>
+      <p class="body">{zh
+        ? `回到學校附近，吃飽開一桌德州撲克。實驗室聖誕老人${guest.zh}也來了。翻開三張牌：`
+        : `Back near campus: a big meal, then Texas hold’em. The lab’s Santa, ${guest.en}, joined us. Turn over the three cards:`}</p>
+      <ul class="cards">
+        {cards.map((c, i) => (
+          <li>
+            <button type="button" class="card" aria-pressed="false" data-card>
+              <span class="back" aria-hidden="true"><b>IFA</b></span>
+              <span class="face">
+                {c.img
+                  ? <Picture src={c.img} alt={L(c.alt)} widths={[300, 600]} sizes="300px" formats={['avif', 'webp']} />
+                  : <span class="online santa dressed">
+                      <Picture src={guard} alt={zh ? `${guest.zh}穿上聖誕裝` : `${guest.en} in his Santa costume`} widths={[300, 600]} sizes="220px" formats={['avif', 'webp']} />
+                      <Fragment set:html={costume} />
+                      <span class="status on"><i aria-hidden="true"></i>{zh ? '上線' : 'online'}</span>
+                    </span>}
+                <span class="cap"><span aria-hidden="true">{c.suit} </span>{L(c.cap)}</span>
+              </span>
+              <span class="sr">{zh ? `第 ${i + 1} 張牌` : `Card ${i + 1}`}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="finale">
+        <p class="eyebrow">{zh ? '終點' : 'The end of the line'}</p>
+        <ul class="tally">
+          <li><b>4</b>{zh ? '站' : 'stops'}</li>
+          <li><b>{total.toFixed(1)}</b>{zh ? '公里（直線）' : 'km (straight-line)'}</li>
+          <li><b>6</b>{zh ? '位成員' : 'members'}</li>
+          <li><b>1</b>{zh ? '位聖誕老人' : 'Santa'}</li>
+        </ul>
+        <p class="body">{zh ? '下一次出遊，也會記在這裡。' : 'The next trip will be written up here too.'}</p>
+        <p class="end"><a class="btn-main" href={href(lang, 'history')}>{zh ? '回到實驗室沿革' : 'Back to the lab’s history'}</a> <a class="btn-sub" href={href(lang, 'members')}>{zh ? '認識成員' : 'Meet the members'}</a></p>
+      </div>
+    </section>
+      </div>
+    </div>
+    <div class="sky" aria-hidden="true"></div>
+  </article>
+</Base>
+
+<script>
+  import '@/scripts/trip-battle';
+
+  const zh = document.documentElement.lang.startsWith('zh');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the journey: the chapter in the middle of the screen moves the scooter and sets the sky
+  const journey = document.querySelector<HTMLElement>('[data-journey]');
+  const trip = document.querySelector<HTMLElement>('.trip');
+  if (journey && trip) {
+    const chapters = [...journey.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const stopsEl = [...journey.querySelectorAll<SVGGElement>('.stop')];
+    const dots = [...journey.querySelectorAll<HTMLElement>('.dots li')];
+    const when = journey.querySelector<HTMLElement>('[data-now-when]')!;
+    const where = journey.querySelector<HTMLElement>('[data-now-name]')!;
+    const go = (c: HTMLElement) => {
+      const i = Number(c.dataset.chapter);
+      journey.style.setProperty('--d', c.dataset.d!);
+      trip.dataset.sky = c.dataset.sky!;
+      when.textContent = c.dataset.when!;
+      where.textContent = c.dataset.name!;
+      stopsEl.forEach((g, k) => g.classList.toggle('on', k <= i));
+      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
+      journey.querySelectorAll<HTMLElement>('.stops-list li').forEach((li, k) => { li.classList.toggle('past', k < i); li.classList.toggle('here', k === i); });
+    };
+    // the current chapter is the last one whose top has passed the middle of the screen (robust to jumps and the footer)
+    const dawn = () => { trip.dataset.sky = 'dawn'; journey.style.setProperty('--d', '0'); };
+    let current: HTMLElement | null = null;
+    const pick = () => {
+      let c: HTMLElement | null = null;
+      for (const x of chapters) if (x.getBoundingClientRect().top < innerHeight * 0.5) c = x;
+      if (c === current) return;
+      current = c;
+      c ? go(c) : dawn();
+    };
+    const io = new IntersectionObserver(pick, { threshold: Array.from({ length: 11 }, (_, i) => i / 10) });
+    chapters.forEach((c) => io.observe(c));
+    io.observe(document.querySelector('.hero')!);
+    const foot = document.querySelector('.site-footer');
+    if (foot) io.observe(foot);
+    pick();
+  }
+
+  // "To Be Continued" tag when the clip reaches its freeze frame
+  for (const f of document.querySelectorAll<HTMLElement>('[data-tbc]')) {
+    const v = f.querySelector('video')!;
+    v.addEventListener('timeupdate', () => f.classList.toggle('frozen', v.currentTime >= 5.4));
+  }
+
+  // find the cats
+  const find = document.querySelector<HTMLElement>('[data-find]');
+  if (find) {
+    const spots = [...find.querySelectorAll<HTMLButtonElement>('.spot')];
+    const out = document.querySelector<HTMLElement>('[data-found]')!;
+    const count = () => {
+      const n = spots.filter((s) => s.getAttribute('aria-pressed') === 'true').length;
+      out.textContent = (zh ? `找到 ${n} / ${spots.length}` : `Found ${n} / ${spots.length}`) + (n === spots.length ? (zh ? '，全找到了！' : '. All of them!') : '');
+    };
+    for (const s of spots) s.addEventListener('click', () => { s.setAttribute('aria-pressed', 'true'); count(); });
+    document.querySelector('[data-reveal]')!.addEventListener('click', () => { for (const s of spots) s.setAttribute('aria-pressed', 'true'); count(); });
+  }
+
+  // the deck-chair burst as a flipbook
+  const flip = document.querySelector<HTMLElement>('[data-flip]');
+  if (flip) {
+    const img = flip.querySelector<HTMLImageElement>('[data-flip-img]')!;
+    const range = flip.querySelector<HTMLInputElement>('[data-flip-range]')!;
+    const n = flip.querySelector<HTMLElement>('[data-flip-n]')!;
+    const play = flip.querySelector<HTMLButtonElement>('[data-flip-play]')!;
+    const src = (i: number) => `/life/2026-12-04/lounge-${String(i).padStart(2, '0')}.webp`;
+    let timer = 0;
+    let loaded = false;
+    const show = (i: number) => { img.src = src(i); range.value = String(i); n.textContent = `${i}/12`; };
+    const preload = () => { if (!loaded) { loaded = true; for (let i = 2; i <= 12; i++) new Image().src = src(i); } };
+    const stop = () => { clearInterval(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.textContent = zh ? '播放' : 'Play'; };
+    const start = () => {
+      preload();
+      timer = window.setInterval(() => show((Number(range.value) % 12) + 1), 250);
+      play.setAttribute('aria-pressed', 'true');
+      play.textContent = zh ? '暫停' : 'Pause';
+    };
+    range.addEventListener('input', () => { stop(); preload(); show(Number(range.value)); });
+    play.addEventListener('click', () => (timer ? stop() : start()));
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { preload(); if (!reduce && !timer && play.dataset.touched !== '1') start(); }
+      else stop();
+    }, { threshold: 0.5 }).observe(flip);
+    play.addEventListener('click', () => (play.dataset.touched = '1'));
+    range.addEventListener('input', () => (play.dataset.touched = '1'));
+  }
+
+  // the lab's Santa: the costume flies on when the card comes into view
+  const santa = document.querySelector<HTMLElement>('[data-santa]');
+  if (santa) {
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { santa.classList.add('dressed'); o.disconnect(); } }, { threshold: 0.6 }).observe(santa);
+    document.querySelector('[data-santa-replay]')!.addEventListener('click', () => {
+      santa.classList.remove('dressed');
+      setTimeout(() => santa.classList.add('dressed'), 500);
+    });
+  }
+
+  // poker cards
+  for (const c of document.querySelectorAll<HTMLButtonElement>('[data-card]')) {
+    c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')));
+  }
+</script>
+
+<style>
+  .trip .chip { min-height: 44px; padding-inline: var(--space-4); }
+  .hero { padding-top: var(--space-7); }
+  .hero .eyebrow a { color: inherit; }
+  .lede { font-size: 18px; line-height: 1.8; max-width: 38em; margin: var(--space-3) 0 var(--space-4); text-wrap: pretty; }
+  .crew { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-6); padding: 0; }
+  .crew a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--r-full); background: var(--surface); box-shadow: 4px 6px 12px var(--lo), inset 1px 1px 0 var(--hi); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .crew a:hover { color: var(--accent); }
+
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; max-width: 620px; }
+  .hero { min-height: calc(100dvh - 64px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-8); align-content: center; }
+  .hero > :not(.hero-grid) { grid-column: 1; }
+  .hero > .hero-grid { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.1; margin: var(--space-2) 0 var(--space-2); }
+  .cue { display: inline-flex; align-items: center; gap: var(--space-3); margin: 0; font: 600 15px/1 var(--f-body); color: var(--ink-2); }
+  .cue i { width: 2px; height: 40px; background: linear-gradient(var(--ink-2), transparent); animation: cue 0.8s var(--ease-out) 5; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* the journey: a sticky route rail beside the chapters */
+  .journey { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .rail { position: sticky; top: 88px; display: grid; gap: var(--space-4); }
+  .rail .map { padding: var(--space-3); }
+  .rail .map svg { max-height: 300px; }
+  .rail .map figcaption { font-size: 13px; line-height: 1.6; }
+  .rail .map svg { max-height: none; }
+  .rail .stop circle { r: 22px; }
+  .rail .stop .n { font-size: 24px; translate: 0 3px; }
+  .rail .road { stroke-width: 7; }
+  .rail .road-shadow { stroke-width: 16; }
+  .done { fill: none; stroke: var(--clay-up); stroke-width: 8; stroke-linecap: round; stroke-dasharray: var(--d, 0) 2; transition: stroke-dasharray 0.8s var(--ease-out); }
+  .scoot .halo { fill: color-mix(in oklab, var(--clay-up) 25%, transparent); stroke: none; }
+  .scoot .bike { fill: none; stroke: var(--surface); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .stops-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .stops-list a { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: baseline; gap: var(--space-2); min-height: 44px; align-content: center; padding: 0 var(--space-3); border-radius: var(--r-sm); color: var(--ink-2); text-decoration: none; font: 500 15px/1.35 var(--f-body); transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+  .stops-list .t { font: 600 13px/1.35 var(--f-body); }
+  .stops-list .past a { color: var(--ink); }
+  .stops-list .here a { color: var(--ink); background: var(--surface); box-shadow: inset 4px 0 0 var(--clay-up), 4px 6px 14px var(--lo); font-weight: 700; }
+  .stops-list a:hover { color: var(--ink); }
+  .rail .now { display: none; }
+  .now { margin: 0; font: 600 16px/1.4 var(--f-body); }
+  .now b { display: block; font: 700 13px/1.4 var(--f-body); color: color-mix(in oklab, var(--clay-up) 62%, var(--ink)); letter-spacing: 0.04em; }
+  .dots { display: none; }
+  .scoot { offset-distance: calc(var(--d, 0) * 100%); offset-rotate: 0deg; transition: offset-distance 0.8s var(--ease-out); }
+  .scoot circle { fill: var(--clay-up); stroke: var(--surface); stroke-width: 4; }
+  .scoot .dot { fill: var(--surface); stroke: none; }
+  .stop circle { transition: fill var(--dur-slow) var(--ease-out), r var(--dur-slow) var(--ease-out); }
+  .stop:not(.on) circle { fill: var(--surface-2); }
+  .chapters { min-width: 0; }
+  .stage { position: relative; }
+  .big-n { position: absolute; right: 0; top: calc(var(--space-9) - 28px); margin: 0; z-index: -1; font: 700 clamp(72px, 11vw, 168px)/1 var(--f-display); color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--ink) 14%, transparent); pointer-events: none; }
+
+  /* the sky behind the page follows the time of day */
+  /* body paints its own background over negative z-index layers: let the sky show through on this page */
+  :global(body:has(.trip)) { background: transparent; }
+  .sky { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg); transition: background-color 0.25s linear; }
+  .sky::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s linear;
+    background: radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent), radial-gradient(1px 1px at 34% 8%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 62% 14%, #fff 50%, transparent), radial-gradient(1px 1px at 81% 6%, #fff 50%, transparent), radial-gradient(1px 1px at 90% 32%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 22% 44%, #fff 50%, transparent), radial-gradient(1px 1px at 72% 52%, #fff 50%, transparent), radial-gradient(1px 1px at 48% 70%, #fff 50%, transparent), radial-gradient(1px 1px at 6% 82%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 94% 88%, #fff 50%, transparent); }
+  .trip[data-sky='morning'] .sky { background-color: color-mix(in oklab, var(--bg) 82%, #9cc6f0); }
+  .trip[data-sky='noon'] .sky { background-color: color-mix(in oklab, var(--bg) 84%, #f6d77a); }
+  .trip[data-sky='afternoon'] .sky { background-color: color-mix(in oklab, var(--bg) 78%, #f2b544); }
+  .trip[data-sky='night'] .sky, .trip[data-sky='midnight'] .sky { background-color: #121a2b; }
+  .trip[data-sky='midnight'] .sky { background-color: #0d1220; }
+  .trip[data-sky='night'] .sky::after, .trip[data-sky='midnight'] .sky::after { opacity: 1; }
+  .trip { color: var(--ink); }
+  .trip[data-sky='night'], .trip[data-sky='midnight'] { --ink: #e8edf4; --ink-2: #a9b4c4; --surface: #232d3b; --surface-2: #2f3a4b; --lo: rgb(0 0 0 / 0.55); --hi: rgb(255 255 255 / 0.09); --accent: #94b5ec; --tint-warm: color-mix(in oklab, var(--clay-violet) 16%, #232d3b); }
+  .trip[data-sky='night'] a, .trip[data-sky='midnight'] a { color: var(--accent); }
+  /* the footer sits on the same night sky, so it takes the night palette too */
+  :global(body:has(.trip[data-sky='night']) .site-footer), :global(body:has(.trip[data-sky='midnight']) .site-footer), :global(body:has(.trip[data-sky='night']) .site-header), :global(body:has(.trip[data-sky='midnight']) .site-header) { --bg: #121a2b; --ink: #e8edf4; --ink-2: #a9b4c4; --surface: #232d3b; --surface-2: #2f3a4b; --line: rgb(232 237 244 / 0.12); --accent: #94b5ec; color: var(--ink); }
+
+  /* photos rise in as they scroll into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .chapters figure, .chapters .find, .chapters .pair, .chapters .warn, .chapters .ants > *, .chapters .cards li, .chapters .split > :global(img) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      .big-n { animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+      @keyframes rise { from { opacity: 0; transform: translateY(48px) scale(0.97); } to { opacity: 1; transform: none; } }
+      @keyframes drift { from { transform: translateY(80px); } to { transform: translateY(-80px); } }
+    }
+  }
+  .map { margin: 0; padding: var(--space-4); border-radius: var(--r-lg); background: var(--surface); box-shadow: 8px 12px 24px var(--lo); }
+  .map svg { display: block; width: 100%; height: auto; }
+  .road-shadow { fill: none; stroke: var(--surface-2); stroke-width: 12; stroke-linecap: round; }
+  .road { fill: none; stroke: var(--clay-blue); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.012 0.018; }
+  .stop circle { fill: var(--clay-sun); stroke: var(--surface); stroke-width: 3; }
+  .stop:last-of-type circle { fill: var(--clay-pink); }
+  .stop .n { font: 700 14px var(--f-display); text-anchor: middle; fill: var(--ink); }
+  .stop .lbl { font: 600 15px var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .compass path { fill: var(--ink-2); }
+  .compass text { font: 600 11px var(--f-mono); text-anchor: middle; fill: var(--ink-2); }
+  .map figcaption { font-size: 14px; color: var(--ink-2); margin-top: var(--space-2); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .road { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+      @keyframes draw { from { stroke-dashoffset: 1; stroke-dasharray: 0 1; } to { stroke-dashoffset: 0; stroke-dasharray: 1 0; } }
+    }
+  }
+
+  .keeper { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-5); border-radius: var(--r-lg); background: var(--tint-warm); box-shadow: 8px 12px 24px var(--lo); }
+  .keeper .chip { margin-top: var(--space-3); }
+  .santa { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: hidden; }
+  .santa :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .santa :global(.coat), .santa :global(.beard), .santa :global(.hat) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: translate 0.3s var(--ease-out), rotate 0.3s var(--ease-out), opacity 0.25s var(--ease-out); }
+  /* dressing: slow, one piece after another; undressing (above): all at once, quick */
+  .santa.dressed :global(.coat), .santa.dressed :global(.beard), .santa.dressed :global(.hat) { transition: translate 0.8s var(--ease-emphasis), rotate 0.8s var(--ease-emphasis), opacity 0.35s; }
+  .santa.dressed :global(.beard) { transition-delay: 0.3s; }
+  .santa.dressed :global(.hat) { transition-delay: 0.55s; }
+  .santa:not(.dressed) :global(.coat) { translate: -110% 0; rotate: -12deg; opacity: 0; }
+  .santa:not(.dressed) :global(.beard) { translate: 90% -40%; rotate: 18deg; opacity: 0; }
+  .santa:not(.dressed) :global(.hat) { translate: 110% -20%; rotate: 30deg; opacity: 0; }
+  .keeper h2 { font: 700 20px/1.35 var(--f-display); margin: var(--space-1) 0 var(--space-2); }
+  .keeper p { margin: 0; font-size: 15px; line-height: 1.7; }
+  .status { display: inline-flex; align-items: center; gap: var(--space-2); font: 600 13px/1 var(--f-mono); color: var(--ink-2); }
+  .status i { width: 10px; height: 10px; border-radius: 50%; background: var(--clay-grey); }
+  .status.on { color: var(--clay-down); }
+  .status.on i { background: var(--clay-down); box-shadow: 0 0 0 3px color-mix(in oklab, var(--clay-down) 30%, transparent); }
+
+  .stage { padding-top: var(--space-9); padding-bottom: var(--space-7); }
+  .stage > .eyebrow { color: var(--ink-2); }
+  .stage > h2 { font: 700 clamp(26px, 4vw, 36px)/1.3 var(--f-display); margin: var(--space-1) 0 var(--space-3); }
+  .stage h3 { font: 700 20px/1.4 var(--f-display); margin: var(--space-6) 0 var(--space-3); }
+  .body { max-width: min(40em, 64%); line-height: 1.8; margin: 0 0 var(--space-5); text-wrap: pretty; }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; color: var(--ink-2); margin-top: var(--space-2); }
+  .mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); max-width: 780px; }
+  .mosaic .wide { grid-column: 1 / -1; }
+  .mosaic :global(img), .split :global(img), .pair :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 6px 10px 20px var(--lo); }
+  .mosaic figure:not(.wide):not(.flip) :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .tbc { position: relative; max-width: 768px; }
+  .tbc video { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: rgb(0 0 0 / 0.85); }
+  .tbc-tag { position: absolute; left: var(--space-4); top: var(--space-4); margin: 0; pointer-events: none; opacity: 0; transform: translateX(-24px); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+  .tbc-tag span { display: inline-block; position: relative; padding: 6px 18px 6px 34px; background: var(--clay-sun); color: var(--ink); font: 800 italic clamp(16px, 3vw, 26px)/1.2 var(--f-body-latin); letter-spacing: 0.02em; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 3px 3px 0 rgb(0 0 0 / 0.6); }
+  .frozen .tbc-tag { opacity: 1; transform: none; }
+
+  .split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .split > :global(picture), .split > :global(img) { position: sticky; top: 104px; }
+  .chapters :global(img) { background: var(--surface-2); }
+  .split :global(.tall) { aspect-ratio: 3 / 4; object-fit: cover; }
+  .split h3 { margin-top: 0; }
+  .find { position: relative; max-width: 480px; }
+  .spot { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border-radius: 50%; border: 3px solid transparent; background: transparent; cursor: var(--cur-paw, pointer); }
+  .spot[aria-pressed='true'] { border-color: var(--clay-sun); box-shadow: 0 0 0 3px rgb(0 0 0 / 0.35); }
+  .spot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .find-bar { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 var(--space-5); font-weight: 600; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 480px; }
+  .pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .ants { display: grid; grid-template-columns: minmax(0, 1fr) 220px 200px; gap: var(--space-5); align-items: start; margin-top: var(--space-8); }
+  .warn { position: relative; padding: var(--space-5); padding-left: 76px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--clay-sun) 18%, var(--surface)); border: 3px solid var(--clay-sun); }
+  .warn h3 { margin: 0 0 var(--space-2); }
+  .warn p { margin: 0 0 var(--space-2); line-height: 1.75; }
+  .warn .strong { font-weight: 700; margin: 0; }
+  .warn-tag { position: absolute; left: var(--space-4); top: var(--space-5); width: 44px; height: 40px; margin: 0; display: grid; place-items: center; padding-top: 8px; font: 800 22px/1 var(--f-display); color: var(--ink); background: var(--clay-sun); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .ants video, .ants :global(.ant-photo) { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 6px 10px 20px var(--lo); background: rgb(0 0 0 / 0.85); }
+
+  /* the battle */
+  .battle { margin-top: var(--space-8); max-width: 900px; }
+  .arena { position: relative; aspect-ratio: 960 / 536; overflow: hidden; border-radius: var(--r-md); border: 4px solid var(--ink); box-shadow: 8px 12px 0 rgb(0 0 0 / 0.18); container-type: inline-size; image-rendering: pixelated; }
+  .arena .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sprite { position: absolute; background-repeat: no-repeat; background-size: 400% 100%; background-position-x: calc(var(--f, 0) * 100% / 3); }
+  .foe { left: 52%; top: 3%; height: 34%; aspect-ratio: 146 / 240; background-image: url('/life/2026-12-04/game/bug.webp'); transition: translate var(--dur-slow) var(--ease-out); animation: bob 0.9s steps(2) infinite; }
+  .foe.dodge { translate: 0 -34%; }
+  .foe.down { animation: none; }
+  .me { left: 6%; bottom: -14%; height: 78%; aspect-ratio: 244 / 320; background-image: url('/life/2026-12-04/game/wu.webp'); }
+  .me[data-who='tseng'] { aspect-ratio: 225 / 320; background-image: url('/life/2026-12-04/game/tseng.webp'); }
+  @keyframes bob { 50% { translate: 0 2px; } }
+  .stick { position: absolute; width: 9cqw; height: 0.9cqw; margin: -0.45cqw 0 0 -4.5cqw; border-radius: 2px; background: #6b4a2b; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6); }
+  .hpbox { position: absolute; display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.4cqw 1.2cqw; padding: 1cqw 1.6cqw; background: rgb(255 255 255 / 0.92); color: #1d2633; border: 0.5cqw solid #1d2633; border-radius: 1cqw; box-shadow: 0.6cqw 0.6cqw 0 rgb(0 0 0 / 0.35); font: 700 max(11px, 2.1cqw)/1.2 var(--f-body); }
+  .foe-box { left: 3%; top: 5%; }
+  .me-box { right: 3%; bottom: 7%; }
+  .hpbox .lv { font: 700 max(10px, 1.7cqw)/1 var(--f-mono); justify-self: end; }
+  .hpbox .mono { grid-column: 2; justify-self: end; font: 700 max(10px, 1.7cqw)/1 var(--f-mono); }
+  .bar { grid-column: 1 / -1; position: relative; width: max(90px, 22cqw); height: max(6px, 1.2cqw); border-radius: 99px; background: #4a5668; overflow: hidden; }
+  .bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 1)); background: #2e9d6e; transition: transform 0.6s steps(12); }
+  .bar i[data-level='low'] { background: #f2b544; }
+  .bar i[data-level='crit'] { background: #e2574c; }
+  .pop { position: absolute; left: 50%; top: 40%; margin: 0; font: 800 max(18px, 5cqw)/1 var(--f-body-latin); color: #fff; text-shadow: 0.4cqw 0.4cqw 0 #1d2633, -0.2cqw -0.2cqw 0 #1d2633; opacity: 0; pointer-events: none; }
+  .pop.show { animation: pop 0.8s var(--ease-out); }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(10px) scale(0.8); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+  .flash::after { content: ''; position: absolute; inset: 0; background: rgb(255 255 255 / 0.5); animation: fade 0.3s ease-out forwards; }
+  @keyframes fade { to { opacity: 0; } }
+  .cover { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #131922 0 12.5%, transparent 12.5% 25%); clip-path: inset(0 100% 0 0); }
+  .cover.go { animation: wipe 0.8s steps(8) forwards; }
+  @keyframes wipe { 0% { clip-path: inset(0 100% 0 0); } 45% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+  .start { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; min-height: 48px; padding: 0 var(--space-5); border: 4px solid #1d2633; border-radius: var(--r-sm); background: var(--clay-sun); color: #1d2633; font: 800 18px/1 var(--f-body); box-shadow: 4px 4px 0 #1d2633, 0 0 0 9999px rgb(0 0 0 / 0.35); cursor: pointer; }
+  .start:active { translate: calc(-50% + 2px) calc(-50% + 2px); box-shadow: 2px 2px 0 #1d2633; }
+  .start:focus-visible, .console button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .console { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-3); align-items: stretch; margin-top: var(--space-3); padding: var(--space-3); border: 4px solid var(--ink); border-radius: var(--r-md); background: var(--surface); }
+  .say { margin: 0; padding: var(--space-2) var(--space-3); min-height: 3.6em; font: 600 17px/1.7 var(--f-body); }
+  .cmds { display: grid; grid-template-columns: repeat(2, minmax(108px, auto)); gap: var(--space-2); }
+  .cmds button { white-space: nowrap; }
+  .cmds button { min-height: 44px; padding: 0 var(--space-3); border: 3px solid var(--ink); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 700 15px/1 var(--f-body); text-align: left; cursor: pointer; }
+  .cmds button:not(:disabled):hover { background: var(--surface-2); }
+  .cmds button:not(:disabled)::before { content: '▸ '; color: var(--clay-up); }
+  .cmds button:disabled { opacity: 0.45; cursor: default; }
+  .mute { width: 44px; min-height: 44px; border: 3px solid var(--ink); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 700 20px/1 var(--f-body); cursor: pointer; }
+  .mute[aria-pressed='true'] span { text-decoration: line-through; opacity: 0.5; }
+  .real { margin-top: var(--space-4); }
+  .real summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .real :global(img) { display: block; width: 300px; max-width: 100%; height: auto; border-radius: var(--r-md); margin-top: var(--space-2); }
+  .credit { font-size: 13px; color: var(--ink-2); margin-top: var(--space-3); }
+
+  .flip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-md); }
+  .flip figcaption { display: flex; align-items: center; gap: var(--space-3); }
+  .flip label { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+  .flip input { flex: 1; min-width: 0; width: auto; padding-block: 14px; accent-color: var(--clay-sun); }
+  .flip .chip { flex: none; }
+  [data-sky='night'] .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; }
+  [data-sky='night'] .mosaic .wide { grid-column: 1 / 3; grid-row: 1 / 3; }
+  [data-sky='night'] .mosaic .wide :global(img) { height: 100%; object-fit: cover; }
+
+  /* Main蛋 poker cards */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: var(--space-5); list-style: none; margin: 0; padding: 0; perspective: 1000px; }
+  .card { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s var(--ease-out); }
+  .card[aria-pressed='true'] { transform: rotateY(180deg); }
+  .card .back, .card .face { position: absolute; inset: 0; border-radius: var(--r-md); backface-visibility: hidden; box-shadow: 6px 10px 20px var(--lo); overflow: hidden; }
+  .card .back { display: grid; place-items: center; background: repeating-linear-gradient(45deg, var(--clay-up) 0 10px, color-mix(in oklab, var(--clay-up) 80%, black) 10px 20px); border: 8px solid var(--surface); }
+  .card .back b { font: 700 28px/1 var(--f-display); color: #fff; padding: var(--space-2) var(--space-3); border-radius: var(--r-sm); background: rgb(0 0 0 / 0.25); }
+  .card .face { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface); border: 8px solid var(--surface); }
+  .card .face :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); }
+  .card .cap { padding: var(--space-2) var(--space-1) 0; font: 700 15px/1.3 var(--f-body); color: var(--ink); text-align: left; }
+  .online { position: relative; display: block; height: 100%; width: auto; aspect-ratio: 3 / 4; margin: 0 auto; border-radius: var(--r-sm); }
+  .online .status { position: absolute; left: var(--space-2); bottom: var(--space-2); padding: 4px 8px; border-radius: var(--r-full); background: rgb(0 0 0 / 0.6); color: #7fe0b0; }
+  .card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--r-md); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .finale { margin-top: var(--space-9); padding: var(--space-7) var(--space-6); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface) 70%, transparent); box-shadow: 8px 12px 28px var(--lo); }
+  .tally { list-style: none; margin: var(--space-3) 0 var(--space-5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7); }
+  .tally li { display: grid; gap: var(--space-1); font: 500 15px/1.3 var(--f-body); color: var(--ink-2); }
+  .tally b { font: 700 clamp(36px, 5vw, 56px)/1 var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .end { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+  .btn-main, .btn-sub { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--r-full); font: 700 16px/1 var(--f-body); text-decoration: none; }
+  .trip .finale a.btn-main, .trip .finale a.btn-main:visited { background: var(--clay-sun); color: #1d2633; box-shadow: 4px 6px 0 rgb(0 0 0 / 0.25); }
+  .trip .btn-sub { color: var(--ink); box-shadow: inset 0 0 0 2px var(--line), inset 0 0 0 2px color-mix(in oklab, var(--ink) 30%, transparent); }
+  .trip { padding-bottom: var(--space-8); }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: var(--space-6); }
+    .hero > .hero-grid { grid-column: 1; grid-row: auto; }
+    .journey { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .rail { top: 64px; z-index: 5; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: var(--space-2) var(--space-4); margin: 0 calc(-1 * var(--space-4)); background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .rail .map { display: none; }
+    .rail .stops-list { display: none; }
+    .rail .now { display: flex; }
+    .now { font-size: 14px; display: flex; gap: var(--space-2); align-items: baseline; order: 2; }
+    .now b { display: inline; }
+    .dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .dots li { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); transition: background var(--dur-slow); }
+    .dots li.on { background: var(--clay-up); }
+  }
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .body { max-width: none; }
+    .split > :global(picture), .split > :global(img) { position: static; }
+    .split :global(.tall) { aspect-ratio: 4 / 3; }
+    .ants { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .warn { grid-column: 1 / -1; }
+    [data-sky='night'] .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-sky='night'] .mosaic .wide { grid-column: 1 / -1; grid-row: auto; }
+  }
+  @media (max-width: 600px) {
+    .console { grid-template-columns: minmax(0, 1fr) auto; }
+    .cmds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mute { align-self: start; height: 44px; }
+    .say { grid-column: 1 / -1; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+    .card .cap { font-size: 12px; }
+    .keeper { grid-template-columns: 132px minmax(0, 1fr); padding: var(--space-4); }
+    .start { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foe, .card, .tbc-tag, .bar i { animation: none; transition: none; }
+    .santa :global(img) { translate: none !important; rotate: none !important; transition: opacity var(--dur-fast); transition-delay: 0s; }
+    .scoot, .sky, .sky::after, .trip { transition: none; }
+    .cue i { animation: none; }
+    .card[aria-pressed='true'] .back { opacity: 0; }
+  }
+</style>
