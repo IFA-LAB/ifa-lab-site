@@ -226,9 +226,10 @@ const jsonld = [{
       <figure class="tbc" data-tbc>
         <video src="/life/2026-12-04/near-miss.mp4" poster="/life/2026-12-04/near-miss.webp" width="768" height="384" controls muted playsinline preload="none" aria-describedby="tbc-cap"></video>
         <p class="tbc-tag" aria-hidden="true"><span>To Be Continued</span></p>
-        <figcaption id="tbc-cap">{zh
-          ? '行車紀錄器畫面，差點翻車。'
-          : 'Dashcam footage: a near miss.'}</figcaption>
+        <figcaption><span id="tbc-cap">{zh
+          ? '行車紀錄器畫面，差點翻車。只遮了車牌。'
+          : 'Dashcam footage: a near miss. Number plates blurred.'}</span>
+          <button type="button" class="chip tbc-sound" data-tbc-sound aria-pressed="true">{zh ? '♪ 配樂' : '♪ Music'}</button></figcaption>
       </figure>
     </section>
 
@@ -399,6 +400,7 @@ const jsonld = [{
 
 <script>
   import '@/scripts/trip-battle';
+  import { sting, setMuted, isMuted } from '@/scripts/chiptune';
 
   const zh = document.documentElement.lang.startsWith('zh');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -443,7 +445,25 @@ const jsonld = [{
   // "To Be Continued" tag when the clip reaches its freeze frame
   for (const f of document.querySelectorAll<HTMLElement>('[data-tbc]')) {
     const v = f.querySelector('video')!;
-    v.addEventListener('timeupdate', () => f.classList.toggle('frozen', v.currentTime >= 5.4));
+    const FREEZE = 7.8;
+    const btn = f.querySelector<HTMLButtonElement>('[data-tbc-sound]')!;
+    let stop: (() => void) | null = null;
+    const halt = () => { stop?.(); stop = null; };
+    v.addEventListener('timeupdate', () => {
+      const t = v.currentTime;
+      f.classList.toggle('frozen', t >= FREEZE);
+      // the sting starts about two seconds early and lands on the freeze frame
+      if (!stop && !v.paused && t > FREEZE - 2.2 && t < FREEZE - 0.3 && !isMuted()) stop = sting(FREEZE - t);
+    });
+    v.addEventListener('pause', halt);
+    v.addEventListener('seeking', halt);
+    v.addEventListener('ended', () => { stop = null; });
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      setMuted(!on);
+      if (!on) halt();
+    });
   }
 
   // find the cats
@@ -694,6 +714,8 @@ const jsonld = [{
   .mosaic figure:not(.wide):not(.flip):not(.tea):not(.leave) :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
 
   .tbc { position: relative; max-width: 768px; }
+  .tbc figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+  .tbc-sound[aria-pressed='false'] { opacity: 0.6; text-decoration: line-through; }
   .tbc video { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: rgb(0 0 0 / 0.85); }
   .tbc-tag { position: absolute; left: var(--space-4); top: var(--space-4); margin: 0; pointer-events: none; opacity: 0; transform: translateX(-24px); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
   .tbc-tag span { display: inline-block; position: relative; padding: 6px 18px 6px 34px; background: var(--clay-sun); color: var(--ink); font: 800 italic clamp(16px, 3vw, 26px)/1.2 var(--f-body-latin); letter-spacing: 0.02em; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 3px 3px 0 rgb(0 0 0 / 0.6); }

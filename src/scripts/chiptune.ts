@@ -115,6 +115,30 @@ export function music(on: boolean) {
   }, 25);
 }
 
+/** The "to be continued" sting (original): a walking bass in E minor that climbs toward the freeze frame,
+ *  a hit on the freeze, then a short falling tail. `hitIn` = seconds until the freeze. Returns a stop function. */
+export function sting(hitIn: number) {
+  const c = ensure();
+  const bus = c.createGain();
+  bus.connect(master);
+  const hit = c.currentTime + Math.max(0.3, hitIn);
+  const RIFF = [40, 40, 52, 40, 43, 45, 47, 50, 52, 50, 47, 45, 47, 0, 50, 51];
+  const step = 0.11;
+  const start = hit - RIFF.length * step;
+  RIFF.forEach((n, i) => {
+    const t = start + i * step;
+    if (t < c.currentTime) return;
+    if (n) tone(midi(n), t, step * 0.85, 'sawtooth', 0.11, undefined, bus);
+    if (i % 2 === 0) noise(t, 0.03, 0.05, 9000, bus);
+    if (i % 4 === 0) tone(110, t, 0.1, 'sine', 0.22, 40, bus);
+  });
+  [52, 55, 59, 64].forEach((n) => tone(midi(n), hit, 1.4, 'square', 0.05, undefined, bus));
+  tone(midi(40), hit, 1.2, 'sawtooth', 0.14, midi(28), bus);
+  noise(hit, 0.9, 0.2, 5000, bus);
+  [71, 67, 64, 59].forEach((n, i) => tone(midi(n), hit + 1.1 + i * 0.16, 0.22, 'triangle', 0.1, undefined, bus));
+  return () => { bus.gain.setTargetAtTime(0, c.currentTime, 0.03); setTimeout(() => bus.disconnect(), 300); };
+}
+
 export function setMuted(m: boolean) {
   muted = m;
   if (ctx) master.gain.setTargetAtTime(m ? 0 : 0.5, ctx.currentTime, 0.02);
