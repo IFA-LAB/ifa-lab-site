@@ -15,6 +15,9 @@ import itriGroup from '@/assets/life/2026-12-04/itri-group.jpg';
 import itriHall from '@/assets/life/2026-12-04/itri-hall.jpg';
 import lunch from '@/assets/life/2026-12-04/lunch.jpg';
 import trail from '@/assets/life/2026-12-04/trail.jpg';
+import trail2 from '@/assets/life/2026-12-04/trail-2.jpg';
+import trail3 from '@/assets/life/2026-12-04/trail-3.jpg';
+import trail4 from '@/assets/life/2026-12-04/trail-4.jpg';
 import cats from '@/assets/life/2026-12-04/cats.jpg';
 import kitten1 from '@/assets/life/2026-12-04/kitten-1.jpg';
 import kitten2 from '@/assets/life/2026-12-04/kitten-2.jpg';
@@ -48,21 +51,31 @@ const stops = [
   { lat: 24.874129, lng: 121.069883, when: { zh: '傍晚', en: 'Evening' }, name: { zh: 'SummerCafé', en: 'SummerCafé' } },
   { lat: 24.9652375, lng: 121.1938334, when: { zh: '半夜', en: 'Midnight' }, name: { zh: 'Main蛋', en: 'Main蛋' } },
 ];
+// we left from campus and came back to it: the route is a loop that starts and ends at NCU
+const school = { lat: 24.9682, lng: 121.1953, when: { zh: '出發', en: 'Start' }, name: { zh: '中央大學', en: 'NCU' } };
+const loop = [school, ...stops, school];
 const K = 2100, LNG0 = 121.0434, LAT1 = 24.9652, COS = Math.cos((24.87 * Math.PI) / 180);
+const proj = (s: (typeof loop)[number]) => ({ ...s, x: Math.round(170 + (s.lng - LNG0) * COS * K), y: Math.round(34 + (LAT1 - s.lat) * K) });
+const lp = loop.map(proj);
 const pts = stops.map((s) => ({ ...s, x: Math.round(170 + (s.lng - LNG0) * COS * K), y: Math.round(34 + (LAT1 - s.lat) * K) }));
 const km = (a: (typeof stops)[number], b: (typeof stops)[number]) => {
   const R = 6371, r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 };
-const legs = pts.slice(1).map((_, i) => km(stops[i], stops[i + 1]));
+const legs = loop.slice(1).map((s, i) => km(loop[i], s));
 const total = legs.reduce((a, b) => a + b, 0);
 // gentle curves between stops (a sketch of the order, not the roads taken)
-const ctrl = pts.map((p, i) => (i === 0 ? p : { x: (pts[i - 1].x + p.x) / 2 + (i === 3 ? 60 : -30), y: (pts[i - 1].y + p.y) / 2 + (i === 3 ? 40 : 0) }));
-const route = pts.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `Q${ctrl[i].x} ${ctrl[i].y} ${p.x} ${p.y}`)).join(' ');
+// bends: campus → ITRI swings wide down the right side, so the loop reads as a loop
+const bend: [number, number][] = [[0, 0], [0, 0], [-30, 0], [-30, 0], [60, 40], [0, 0]];
+const ctrl: { x: number; y: number }[] = lp.map((p, i) =>
+  i === 0 ? { x: p.x, y: p.y }
+  : i === 1 ? { x: 470, y: 430 } // campus → ITRI: wide down the right side
+  : { x: (lp[i - 1].x + p.x) / 2 + bend[i][0], y: (lp[i - 1].y + p.y) / 2 + bend[i][1] });
+const route = lp.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `Q${ctrl[i].x} ${ctrl[i].y} ${p.x} ${p.y}`)).join(' ');
 // length of each curve (sampled), so the scooter on the rail can park exactly at each stop
-const segLen = pts.slice(1).map((b, k) => {
-  const a = pts[k], c = ctrl[k + 1];
+const segLen = lp.slice(1).map((b, k) => {
+  const a = lp[k], c = ctrl[k + 1];
   let len = 0, px = a.x, py = a.y;
   for (let j = 1; j <= 40; j++) {
     const u = j / 40, x = (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u * u * b.x, y = (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u * u * b.y;
@@ -70,8 +83,10 @@ const segLen = pts.slice(1).map((b, k) => {
   }
   return len;
 });
-const along = [0, ...segLen.map((_, k) => segLen.slice(0, k + 1).reduce((a, b) => a + b, 0) / segLen.reduce((a, b) => a + b, 0))];
+const alongLoop = [0, ...segLen.map((_, k) => segLen.slice(0, k + 1).reduce((a, b) => a + b, 0) / segLen.reduce((a, b) => a + b, 0))];
 /** The page's chapters: where the scooter is, and the sky behind the page. */
+// where each stop sits along the loop (0 = campus, 1 = back at campus)
+const along = stops.map((_, i) => alongLoop[i + 1]);
 const chapter = (i: number, d: number, sky: string) => ({ 'data-chapter': i, 'data-d': d.toFixed(4), 'data-sky': sky });
 const labelAt = [
   { dx: 14, dy: 5, anchor: 'start' },
@@ -83,12 +98,18 @@ const labelAt = [
 // The cats in cats.jpg, as fractions of the photo (found by eye on a grid, 2026-12-07).
 const catSpots = [[0.43, 0.386], [0.5, 0.396], [0.64, 0.376], [0.92, 0.386], [0.37, 0.6], [0.115, 0.696], [0.24, 0.838]];
 
-const cards: { img?: ImageMetadata; alt: Bi; cap: Bi; suit: string }[] = [
-  { img: mainFeast, suit: '♠', alt: { zh: '桌上兩大盤披薩和一大盤炸物拼盤，旁邊一杯冰飲', en: 'Two big pizzas and a fried platter on the table, with an iced drink' }, cap: { zh: '吃爆', en: 'Total feast' } },
-  { img: mainYubin, suit: '♥', alt: { zh: `${name('yu-bin-chen')}拿著叉子準備開動，面前是披薩和點心`, en: `${name('yu-bin-chen')}, fork in hand, about to dig into pizza and snacks` }, cap: { zh: '昱斌大快朵頤', en: 'Yu-Bin digs in' } },
-  { suit: '♣', alt: { zh: '', en: '' }, cap: { zh: '聖誕老人上線', en: 'Santa logs on' } },
+const cards: { img?: ImageMetadata; alt: Bi; cap: Bi; suit: string; rank: string; red?: boolean }[] = [
+  { img: mainFeast, suit: '♠', rank: 'A', alt: { zh: '桌上兩大盤披薩和一大盤炸物拼盤，旁邊一杯冰飲', en: 'Two big pizzas and a fried platter on the table, with an iced drink' }, cap: { zh: '吃爆', en: 'Total feast' } },
+  { img: mainYubin, suit: '♥', rank: 'K', red: true, alt: { zh: `${name('yu-bin-chen')}拿著叉子準備開動，面前是披薩和點心`, en: `${name('yu-bin-chen')}, fork in hand, about to dig into pizza and snacks` }, cap: { zh: '昱斌大快朵頤', en: 'Yu-Bin digs in' } },
+  { suit: '★', rank: 'S', alt: { zh: '', en: '' }, cap: { zh: '聖誕老人上線', en: 'Santa logs on' } },
 ];
 /** Santa's coat, beard and hat: cut from a Qwen-Image-Edit pass over 廖承偉's photo (Spark, 2026-12-07), full-frame layers that line up with it. */
+const deck: { img: ImageMetadata; alt: Bi }[] = [
+  { img: trail, alt: { zh: '樹蔭下的步道，三個人往前走', en: 'Three people walking along a shaded trail' } },
+  { img: trail2, alt: { zh: '步道上往前走的背影，背著後背包', en: 'Walking on along the trail, backpacks on' } },
+  { img: trail3, alt: { zh: `${'吳聲樂'}舉起樹枝瞄準樹上，後面有人拿手機在拍`, en: 'Aiming a stick up into the trees while someone films' } },
+  { img: trail4, alt: { zh: '樹枝丟出去之後，大家抬頭看樹上', en: 'After the throw, everyone looks up into the trees' } },
+];
 const costume = ['coat', 'beard', 'hat'].map((k) => `<img class="${k}" src="/life/2026-12-04/santa-${k}.webp" width="600" height="800" alt="" loading="lazy" decoding="async">`).join('');
 const lounge = Array.from({ length: 12 }, (_, i) => `/life/2026-12-04/lounge-${String(i + 1).padStart(2, '0')}.webp`);
 
@@ -150,8 +171,8 @@ const jsonld = [{
         <figure class="map">
             <svg viewBox="130 10 360 450" role="img" aria-labelledby="map-t">
               <title id="map-t">{zh
-                ? `路線示意：${stops.map((s) => s.name.zh).join(' → ')}，直線距離合計約 ${total.toFixed(1)} 公里`
-                : `Route sketch: ${stops.map((s) => s.name.en).join(' → ')}, about ${total.toFixed(1)} km in straight lines`}</title>
+                ? `路線示意：${loop.map((s) => s.name.zh).join(' → ')}，直線距離合計約 ${total.toFixed(1)} 公里`
+                : `Route sketch: ${loop.map((s) => s.name.en).join(' → ')}, about ${total.toFixed(1)} km in straight lines`}</title>
               <path class="road-shadow" d={route} />
               <path class="road" d={route} pathLength="1" />
               <path class="done" d={route} pathLength="1" />
@@ -161,12 +182,13 @@ const jsonld = [{
                   <text x={p.x} y={p.y + 5} class="n">{i + 1}</text>
                 </g>
               ))}
+              <g class="home"><rect x={lp[0].x - 74} y={lp[0].y - 4} width="44" height="24" rx="12" /><text x={lp[0].x - 52} y={lp[0].y + 12}>{zh ? '中大' : 'NCU'}</text></g>
               <g class="scoot" style={`offset-path: path('${route}')`}><circle r="24" class="halo" /><circle r="15" /><path d="M-7 3 h14 M-5 3 a3 3 0 1 0 0.01 0 M5 3 a3 3 0 1 0 0.01 0 M-2 3 l3 -8 h4" class="bike" /></g>
-              <g class="compass" transform="translate(470 438)"><path d="M0 -16 L6 0 L0 -4 L-6 0 Z" /><text y="14">N</text></g>
+              <g class="compass" transform="translate(150 40)"><path d="M0 -16 L6 0 L0 -4 L-6 0 Z" /><text y="14">N</text></g>
             </svg>
             <figcaption>{zh
-              ? <>直線距離 {legs.map((d) => d.toFixed(1)).join('、')} 公里，合計約 {total.toFixed(1)} 公里；線只表示先後順序，不是實際騎的路。</>
-              : <>Straight-line legs of {legs.map((d) => d.toFixed(1)).join(', ')} km, about {total.toFixed(1)} km in all; the line shows the order, not the roads.</>}</figcaption>
+              ? <>從中大出發、最後回到中大。直線距離合計約 {total.toFixed(1)} 公里；線只表示先後順序，不是實際騎的路。</>
+              : <>From NCU and back again: about {total.toFixed(1)} km in straight lines; the line shows the order, not the roads.</>}</figcaption>
           </figure>
         <ol class="stops-list" aria-label={zh ? '四個站' : 'The four stops'}>
           {stops.map((st, i) => <li data-i={i}><a href={`#${['s1', 's2', 's3', 's4'][i]}`}><span class="t">{L(st.when)}</span><span class="nm">{L(st.name)}</span></a></li>)}
@@ -205,8 +227,8 @@ const jsonld = [{
         <video src="/life/2026-12-04/near-miss.mp4" poster="/life/2026-12-04/near-miss.webp" width="768" height="384" controls muted playsinline preload="none" aria-describedby="tbc-cap"></video>
         <p class="tbc-tag" aria-hidden="true"><span>To Be Continued</span></p>
         <figcaption id="tbc-cap">{zh
-          ? '行車紀錄器。畫面整段打了馬賽克（車牌看不到），沒有聲音。結局：差點，沒翻。'
-          : 'Dashcam footage, pixelated all the way through (no plates readable), no sound. Ending: close, but no crash.'}</figcaption>
+          ? '行車紀錄器畫面，差點翻車。'
+          : 'Dashcam footage: a near miss.'}</figcaption>
       </figure>
     </section>
 
@@ -215,7 +237,20 @@ const jsonld = [{
       <p class="eyebrow">02 · {L(stops[1].when)}</p>
       <h2 id="s2">{L(stops[1].name)}</h2>
       <div class="split">
-        <Picture src={trail} alt={zh ? '樹蔭下的步道，三個人往前走' : 'Three people walking along a shaded trail'} widths={[360, 720]} sizes="(max-width: 760px) 100vw, 360px" formats={['avif', 'webp']} class="tall" />
+        <figure class="deck" data-deck aria-roledescription={zh ? '相片疊' : 'photo stack'} aria-label={zh ? '步道上的照片' : 'Photos from the trail'}>
+          <div class="pile">
+            {deck.map((d, i) => (
+              <div class="sheet" data-pos={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+                <Picture src={d.img} alt={L(d.alt)} widths={[360, 720]} sizes="(max-width: 760px) 100vw, 360px" formats={['avif', 'webp']} loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+              </div>
+            ))}
+          </div>
+          <figcaption>
+            <button type="button" class="chip nav" data-deck-prev aria-label={zh ? '上一張' : 'Previous photo'}>‹</button>
+            <span class="count" aria-live="polite"><b data-deck-n>1</b> / {deck.length}</span>
+            <button type="button" class="chip nav" data-deck-next aria-label={zh ? '下一張' : 'Next photo'}>›</button>
+          </figcaption>
+        </figure>
         <div>
           <p class="body">{zh ? '溪邊步道走一段，遇到三件事：一窩貓、一排紅火蟻窩，還有一隻蜘蛛。' : 'A stretch along the creek brought three encounters: a colony of cats, a row of fire-ant nests, and one spider.'}</p>
 
@@ -248,7 +283,7 @@ const jsonld = [{
       </div>
 
       <div class="battle" data-battle data-names={JSON.stringify({ wu: name('sheng-le-wu'), tseng: name('hong-jie-tseng') })}>
-        <h3 id="battle-h">{zh ? '耍憨：蜘蛛對戰' : 'Goofing off: the spider battle'}</h3>
+        <h3 id="battle-h">{zh ? '蜘蛛對戰' : 'The spider battle'}</h3>
         <p class="body">{zh
           ? <>真實經過：<a href={href(lang, 'members/sheng-le-wu')}>{name('sheng-le-wu')}</a>首度攻打，丟樹枝沒中；<a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a>接手二次重擊。下面是像素重現版，你來指揮。</>
           : <>What happened: <a href={href(lang, 'members/sheng-le-wu')}>{name('sheng-le-wu')}</a> went first and his thrown stick missed; <a href={href(lang, 'members/hong-jie-tseng')}>{name('hong-jie-tseng')}</a> took over with a second smash. Below is the pixel replay, and you call the moves.</>}</p>
@@ -290,6 +325,7 @@ const jsonld = [{
           <figure class="wide">
             <Picture src={cafeTable} alt={zh ? '夜裡的露天長桌，大家圍坐聊天' : 'The group around a long outdoor table at night'} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 760px" formats={['avif', 'webp']} />
           </figure>
+          <div class="side">
           <figure class="flip" data-flip>
             <img src={lounge[0]} width="540" height="720" alt={zh ? '兩個人躺在戶外躺椅上，12 張連拍' : 'Two people on outdoor loungers, a 12-shot burst'} loading="lazy" decoding="async" data-flip-img />
             <figcaption>
@@ -297,12 +333,13 @@ const jsonld = [{
               <button type="button" class="chip" data-flip-play aria-pressed="false">{zh ? '播放' : 'Play'}</button>
             </figcaption>
           </figure>
-          <figure>
+          <figure class="tea">
             <Picture src={cafeTea} alt={zh ? '木桌上的一杯外帶碳燒奶茶' : 'A takeaway charcoal-roast milk tea on a wooden table'} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 300px" formats={['avif', 'webp']} />
             <figcaption>{zh ? '碳燒奶茶' : 'Charcoal-roast milk tea'}</figcaption>
           </figure>
-          <figure>
-            <Picture src={cafeLeave} alt={zh ? '夜裡機車大燈亮起，準備出發' : 'Scooter headlights on at night, about to leave'} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 300px" formats={['avif', 'webp']} />
+          </div>
+          <figure class="leave">
+            <Picture src={cafeLeave} alt={zh ? '夜裡機車大燈亮起，準備出發' : 'Scooter headlights on at night, about to leave'} widths={[300, 600]} sizes="(max-width: 760px) 100vw, 1000px" formats={['avif', 'webp']} />
             <figcaption>{zh ? '準備回學校' : 'Heading back to campus'}</figcaption>
           </figure>
         </div>
@@ -317,25 +354,32 @@ const jsonld = [{
         : `Back near campus: a big meal, then Texas hold’em. The lab’s Santa, ${guest.en}, joined us. Turn over the three cards:`}</p>
       <ul class="cards">
         {cards.map((c, i) => (
-          <li>
-            <button type="button" class="card" aria-pressed="false" data-card>
-              <span class="back" aria-hidden="true"><b>IFA</b></span>
+          <li style={`--i: ${i - 1}`}>
+            <button type="button" class:list={['card', { red: c.red, wild: !c.img }]} aria-pressed="false" data-card>
+              <span class="back" aria-hidden="true">
+                <span class="lattice"></span>
+                <span class="seal"><b>IFA</b><small>LAB · 12.04</small></span>
+              </span>
               <span class="face">
-                {c.img
-                  ? <Picture src={c.img} alt={L(c.alt)} widths={[300, 600]} sizes="300px" formats={['avif', 'webp']} />
-                  : <span class="online santa dressed">
-                      <Picture src={guard} alt={zh ? `${guest.zh}穿上聖誕裝` : `${guest.en} in his Santa costume`} widths={[300, 600]} sizes="220px" formats={['avif', 'webp']} />
-                      <Fragment set:html={costume} />
-                      <span class="status on"><i aria-hidden="true"></i>{zh ? '上線' : 'online'}</span>
-                    </span>}
-                <span class="cap"><span aria-hidden="true">{c.suit} </span>{L(c.cap)}</span>
+                <span class="idx tl" aria-hidden="true"><b>{c.rank}</b><i>{c.suit}</i></span>
+                <span class="idx br" aria-hidden="true"><b>{c.rank}</b><i>{c.suit}</i></span>
+                <span class="art">
+                  {c.img
+                    ? <Picture src={c.img} alt={L(c.alt)} widths={[300, 600]} sizes="240px" formats={['avif', 'webp']} />
+                    : <span class="online santa dressed">
+                        <Picture src={guard} alt={zh ? `${guest.zh}穿上聖誕裝` : `${guest.en} in his Santa costume`} widths={[300, 600]} sizes="240px" formats={['avif', 'webp']} />
+                        <Fragment set:html={costume} />
+                        <span class="status on"><i aria-hidden="true"></i>{zh ? '上線' : 'online'}</span>
+                      </span>}
+                </span>
+                <span class="cap">{L(c.cap)}</span>
               </span>
               <span class="sr">{zh ? `第 ${i + 1} 張牌` : `Card ${i + 1}`}</span>
             </button>
           </li>
         ))}
       </ul>
-      <div class="finale">
+      <div class="finale" {...chapter(4, 1, 'midnight')} data-when={zh ? '收尾' : 'Home'} data-name={zh ? '回到中大' : 'Back at NCU'}>
         <p class="eyebrow">{zh ? '終點' : 'The end of the line'}</p>
         <ul class="tally">
           <li><b>4</b>{zh ? '站' : 'stops'}</li>
@@ -444,6 +488,54 @@ const jsonld = [{
     range.addEventListener('input', () => (play.dataset.touched = '1'));
   }
 
+  // the trail photo stack: swipe or press the arrows; the top photo flies off and goes to the back
+  const deckEl = document.querySelector<HTMLElement>('[data-deck]');
+  if (deckEl) {
+    const sheets = [...deckEl.querySelectorAll<HTMLElement>('.sheet')];
+    const n = sheets.length;
+    const num = deckEl.querySelector('[data-deck-n]')!;
+    let top = 0;
+    let busy = false;
+    const lay = () => sheets.forEach((el, k) => {
+      const pos = (k - top + n) % n;
+      el.dataset.pos = String(pos);
+      el.setAttribute('aria-hidden', String(pos !== 0));
+    });
+    const go = (dir: 1 | -1) => {
+      if (busy) return;
+      busy = true;
+      if (dir === 1) {
+        const out = sheets[top];
+        out.dataset.fly = 'left';
+        setTimeout(() => { delete out.dataset.fly; top = (top + 1) % n; lay(); busy = false; }, 280);
+        // the rest step up at once
+        sheets.forEach((el, k) => { if (k !== top) el.dataset.pos = String((k - top - 1 + n) % n); });
+      } else {
+        top = (top - 1 + n) % n;
+        const back = sheets[top];
+        back.dataset.fly = 'right';
+        lay();
+        requestAnimationFrame(() => requestAnimationFrame(() => { delete back.dataset.fly; busy = false; }));
+      }
+      num.textContent = String(((dir === 1 ? top + 1 : top) % n) + 1);
+    };
+    deckEl.querySelector('[data-deck-next]')!.addEventListener('click', () => go(1));
+    deckEl.querySelector('[data-deck-prev]')!.addEventListener('click', () => go(-1));
+    deckEl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); });
+    // swipe
+    const pile = deckEl.querySelector<HTMLElement>('.pile')!;
+    let x0: number | null = null;
+    pile.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    pile.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      else go(1); // a tap also deals the next photo
+    });
+    lay();
+  }
+
   // the lab's Santa: the costume flies on when the card comes into view
   const santa = document.querySelector<HTMLElement>('[data-santa]');
   if (santa) {
@@ -546,6 +638,8 @@ const jsonld = [{
   .stop:last-of-type circle { fill: var(--clay-pink); }
   .stop .n { font: 700 14px var(--f-display); text-anchor: middle; fill: var(--ink); }
   .stop .lbl { font: 600 15px var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .home rect { fill: var(--ink); }
+  .home text { font: 700 12px/1 var(--f-body); fill: var(--surface); text-anchor: middle; }
   .compass path { fill: var(--ink-2); }
   .compass text { font: 600 11px var(--f-mono); text-anchor: middle; fill: var(--ink-2); }
   .map figcaption { font-size: 14px; color: var(--ink-2); margin-top: var(--space-2); }
@@ -585,7 +679,7 @@ const jsonld = [{
   .mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); max-width: 780px; }
   .mosaic .wide { grid-column: 1 / -1; }
   .mosaic :global(img), .split :global(img), .pair :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 6px 10px 20px var(--lo); }
-  .mosaic figure:not(.wide):not(.flip) :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+  .mosaic figure:not(.wide):not(.flip):not(.tea):not(.leave) :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
 
   .tbc { position: relative; max-width: 768px; }
   .tbc video { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: rgb(0 0 0 / 0.85); }
@@ -594,8 +688,23 @@ const jsonld = [{
   .frozen .tbc-tag { opacity: 1; transform: none; }
 
   .split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .deck { position: sticky; top: 104px; margin: 0; display: grid; gap: var(--space-3); }
+  .pile { position: relative; aspect-ratio: 3 / 4; touch-action: pan-y; cursor: grab; user-select: none; }
+  .sheet { position: absolute; inset: 0; border-radius: var(--r-md); overflow: hidden; border: 6px solid var(--surface); box-shadow: 6px 10px 22px var(--lo); background: var(--surface-2); transition: translate 0.45s var(--ease-out), rotate 0.45s var(--ease-out), scale 0.45s var(--ease-out), opacity 0.3s var(--ease-out); }
+  .sheet :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .sheet[data-pos='0'] { z-index: 4; }
+  .sheet[data-pos='1'] { z-index: 3; rotate: 4deg; translate: 10px 4px; scale: 0.97; }
+  .sheet[data-pos='2'] { z-index: 2; rotate: -5deg; translate: -10px 8px; scale: 0.94; }
+  .sheet[data-pos='3'] { z-index: 1; rotate: 2deg; translate: 4px 12px; scale: 0.91; opacity: 0.8; }
+  .sheet[data-fly='left'] { z-index: 5; translate: -120% -6%; rotate: -18deg; opacity: 0; }
+  .sheet[data-fly='right'] { z-index: 5; translate: 120% -6%; rotate: 18deg; opacity: 0; transition: none; }
+  .deck figcaption { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+  .deck .nav { min-width: 44px; justify-content: center; font: 700 20px/1 var(--f-body); }
+  .deck .count { font: 600 14px/1 var(--f-body); color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
   .split > :global(picture), .split > :global(img) { position: sticky; top: 104px; }
   .chapters :global(img) { background: var(--surface-2); }
+  /* the costume layers are see-through: no placeholder colour, or the top one hides the photo */
+  .chapters .santa :global(.coat), .chapters .santa :global(.beard), .chapters .santa :global(.hat) { background: none; }
   .split :global(.tall) { aspect-ratio: 3 / 4; object-fit: cover; }
   .split h3 { margin-top: 0; }
   .find { position: relative; max-width: 480px; }
@@ -667,21 +776,55 @@ const jsonld = [{
   .flip label { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
   .flip input { flex: 1; min-width: 0; width: auto; padding-block: 14px; accent-color: var(--clay-sun); }
   .flip .chip { flex: none; }
-  [data-sky='night'] .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; }
-  [data-sky='night'] .mosaic .wide { grid-column: 1 / 3; grid-row: 1 / 3; }
-  [data-sky='night'] .mosaic .wide :global(img) { height: 100%; object-fit: cover; }
+  /* SummerCafé: the long table big on the left; the burst and the tea stacked to the same height on the right; leaving as a wide strip */
+  [data-sky='night'] .mosaic { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); max-width: 1000px; align-items: stretch; }
+  [data-sky='night'] .mosaic .wide { grid-column: 1; margin: 0; display: grid; }
+  [data-sky='night'] .mosaic .wide :global(picture) { contain: size; min-height: 100%; }
+  [data-sky='night'] .mosaic .wide :global(img) { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .side { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; }
+  .side figure { margin: 0; }
+  .side .tea { display: grid; gap: var(--space-2); }
+  .mosaic .side .tea :global(img) { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .mosaic .leave { grid-column: 1 / -1; margin: 0; display: grid; gap: var(--space-2); }
+  .mosaic .leave :global(img) { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; }
 
   /* Main蛋 poker cards */
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: var(--space-5); list-style: none; margin: 0; padding: 0; perspective: 1000px; }
-  .card { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s var(--ease-out); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); gap: var(--space-5); list-style: none; margin: var(--space-6) 0 0; padding: 0; perspective: 1200px; }
+  /* a hand of three, fanned; the middle card sits highest */
+  .cards li { rotate: calc(var(--i) * 5deg); translate: 0 calc(var(--i) * var(--i) * 14px); transition: translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .cards li:hover { translate: 0 calc(var(--i) * var(--i) * 14px - 14px); rotate: calc(var(--i) * 2deg); } }
+  .card { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.7s var(--ease-emphasis); }
   .card[aria-pressed='true'] { transform: rotateY(180deg); }
-  .card .back, .card .face { position: absolute; inset: 0; border-radius: var(--r-md); backface-visibility: hidden; box-shadow: 6px 10px 20px var(--lo); overflow: hidden; }
-  .card .back { display: grid; place-items: center; background: repeating-linear-gradient(45deg, var(--clay-up) 0 10px, color-mix(in oklab, var(--clay-up) 80%, black) 10px 20px); border: 8px solid var(--surface); }
-  .card .back b { font: 700 28px/1 var(--f-display); color: #fff; padding: var(--space-2) var(--space-3); border-radius: var(--r-sm); background: rgb(0 0 0 / 0.25); }
-  .card .face { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface); border: 8px solid var(--surface); }
-  .card .face :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); }
-  .card .cap { padding: var(--space-2) var(--space-1) 0; font: 700 15px/1.3 var(--f-body); color: var(--ink); text-align: left; }
-  .online { position: relative; display: block; height: 100%; width: auto; aspect-ratio: 3 / 4; margin: 0 auto; border-radius: var(--r-sm); }
+  .card .back, .card .face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 6px 12px 24px var(--lo); overflow: hidden; }
+  /* back: a lattice in two reds inside a white margin and a thin gold rule */
+  .card .back { background: #fbf6ec; padding: 9px; }
+  .card .back .lattice { position: absolute; inset: 9px; border-radius: 8px; background:
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.18) 0 2px, transparent 2.5px) 0 0 / 14px 14px,
+      repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 0.16) 6px 7px),
+      repeating-linear-gradient(-45deg, transparent 0 6px, rgb(255 255 255 / 0.16) 6px 7px),
+      linear-gradient(160deg, #c8433a, #8e2a25);
+    box-shadow: inset 0 0 0 2px #d9b45a, inset 0 0 0 5px #8e2a25, inset 0 0 0 6px rgb(217 180 90 / 0.7); }
+  .card .back .seal { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; gap: 2px; width: 58%; aspect-ratio: 4 / 5; border-radius: 50%; background: #fbf6ec; box-shadow: 0 0 0 3px #d9b45a, 0 0 0 7px #8e2a25, 0 0 0 8px #d9b45a; color: #8e2a25; }
+  .card .back .seal b { font: 700 clamp(18px, 2.4vw, 30px)/1 var(--f-display); letter-spacing: 0.04em; }
+  .card .back .seal small { font: 700 9px/1 var(--f-mono); letter-spacing: 0.12em; }
+  /* face: cream paper, corner indices, the photo in a framed window */
+  .card .face { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; padding: 30px 22px 12px; background: #fbf6ec; color: #1d2633; }
+  .card.red .face { color: #b8322a; }
+  .card .idx { position: absolute; display: grid; justify-items: center; line-height: 1; }
+  .card .idx b { font: 800 22px/1 var(--f-display); }
+  .card .idx i { font: 400 16px/1 var(--f-body); font-style: normal; margin-top: 1px; }
+  .card .idx.tl { left: 7px; top: 7px; }
+  .card .idx.br { right: 7px; bottom: 7px; rotate: 180deg; }
+  .card .art { position: relative; min-height: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px currentColor, 0 0 0 4px #fbf6ec, 0 0 0 5px color-mix(in oklab, currentColor 45%, transparent); }
+  .card .face :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card .cap { font: 700 14px/1.3 var(--f-body); color: #1d2633; text-align: center; text-wrap: balance; }
+  /* the hidden card: gold edge and a slow shine */
+  .card.wild .face { background: linear-gradient(160deg, #fff8e3, #f6e7bb); color: #9a7320; box-shadow: inset 0 0 0 3px #d9b45a, 6px 12px 24px var(--lo); }
+  .card.wild .face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); translate: -100% 0; pointer-events: none; }
+  .card.wild[aria-pressed='true'] .face::after { animation: shine 0.8s var(--ease-out) 0.5s both; }
+  @keyframes shine { to { translate: 100% 0; } }
+  .online { position: relative; display: block; width: 100%; height: 100%; min-height: 0; border-radius: var(--r-sm); }
+  .santa :global(picture) { position: absolute; inset: 0; display: block; }
   .online .status { position: absolute; left: var(--space-2); bottom: var(--space-2); padding: 4px 8px; border-radius: var(--r-full); background: rgb(0 0 0 / 0.6); color: #7fe0b0; }
   .card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--r-md); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -712,12 +855,15 @@ const jsonld = [{
   @media (max-width: 900px) {
     .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
     .body { max-width: none; }
-    .split > :global(picture), .split > :global(img) { position: static; }
+    .split > :global(picture), .split > :global(img), .deck { position: static; }
+    .deck { max-width: 420px; margin-inline: auto; width: 100%; }
     .split :global(.tall) { aspect-ratio: 4 / 3; }
     .ants { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .warn { grid-column: 1 / -1; }
-    [data-sky='night'] .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    [data-sky='night'] .mosaic .wide { grid-column: 1 / -1; grid-row: auto; }
+    [data-sky='night'] .mosaic { grid-template-columns: minmax(0, 1fr); }
+    [data-sky='night'] .mosaic .wide :global(picture) { contain: none; }
+    [data-sky='night'] .mosaic .wide :global(img) { aspect-ratio: 3 / 4; height: auto; }
+    .mosaic .leave :global(img) { aspect-ratio: 16 / 9; }
   }
   @media (max-width: 600px) {
     .console { grid-template-columns: minmax(0, 1fr) auto; }
@@ -725,12 +871,18 @@ const jsonld = [{
     .mute { align-self: start; height: 44px; }
     .say { grid-column: 1 / -1; }
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
-    .card .cap { font-size: 12px; }
+    .cards li { rotate: calc(var(--i) * 3deg); translate: 0 calc(var(--i) * var(--i) * 8px); }
+    .card .face { padding: 22px 8px 8px; }
+    .card .idx b { font-size: 15px; }
+    .card .idx i { font-size: 12px; }
+    .card .cap { font-size: 11px; }
+    .card .back .seal small { display: none; }
     .keeper { grid-template-columns: 132px minmax(0, 1fr); padding: var(--space-4); }
     .start { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .foe, .card, .tbc-tag, .bar i { animation: none; transition: none; }
+    .foe, .card, .tbc-tag, .bar i, .cards li { animation: none; transition: none; }
+    .card.wild[aria-pressed='true'] .face::after { animation: none; }
     .santa :global(img) { translate: none !important; rotate: none !important; transition: opacity var(--dur-fast); transition-delay: 0s; }
     .scoot, .sky, .sky::after, .trip { transition: none; }
     .cue i { animation: none; }
