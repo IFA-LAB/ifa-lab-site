@@ -443,7 +443,7 @@ const jsonld = [{
   // "To Be Continued" tag when the clip reaches its freeze frame
   for (const f of document.querySelectorAll<HTMLElement>('[data-tbc]')) {
     const v = f.querySelector('video')!;
-    v.addEventListener('timeupdate', () => f.classList.toggle('frozen', v.currentTime >= 5.2));
+    v.addEventListener('timeupdate', () => f.classList.toggle('frozen', v.currentTime >= 5.4));
   }
 
   // find the cats
