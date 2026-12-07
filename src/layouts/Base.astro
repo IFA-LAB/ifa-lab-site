@@ -38,7 +38,7 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, site).href;
 // titles carry what people actually search for (中央大學, 資管), not only the lab's short name
 const fullTitle = title === lab.short
-  ? (lang === 'zh-tw' ? `${lab.short} ${lab.name.zh}｜中央大學資管系 金融科技` : `${lab.short} | ${lab.name.en}, NCU Taiwan`)
+  ? (lang === 'zh-tw' ? `${lab.short} ${lab.name.zh}｜中央大學資管 邱信瑜老師` : `${lab.short} | ${lab.name.en}, NCU Taiwan`)
   : (lang === 'zh-tw' ? `${title}｜IFA Lab 中央大學資管` : `${title} | IFA Lab, NCU`);
 
 const org = {
@@ -48,7 +48,8 @@ const org = {
   name: `${lab.short} — ${lab.name.en}`,
   // the names people and answer engines use (Gemini called the lab's site a typo for the old Google Site)
   alternateName: [lab.name.zh, `${lab.short}-${lab.name.zh}`, 'IFA Lab 中央資管', '中央資管 IFA Lab', `中央大學${lab.name.zh}`, 'IFA Lab NCU'],
-  url: new URL(`/${lang}/`, site).href,
+  // one URL for the one organisation, whichever language page carries it
+  url: new URL('/zh-tw/', site).href,
   foundingDate: lab.founded,
   email: lab.contact.email,
   telephone: lab.contact.phone,

@@ -31,6 +31,10 @@ const faq: { q: Bi; a: Bi }[] = [
     a: { zh: '先看老師近幾年的論文和學生題目合不合你的興趣，再寄信約時間聊；也可以問學長姐每週 meeting 的方式和畢業時程。IFA Lab 學長姐的碩論題目和畢業去向列在本頁下方。', en: 'Look at the advisor’s recent papers and students’ topics, then email to set up a chat; ask current students how meetings run and how long graduation takes. IFA Lab’s past theses and where graduates went are listed below.' },
   },
   {
+    q: { zh: '推甄或考試入學，什麼時候、怎麼聯絡老師？', en: 'Applying by recommendation or by exam: when and how do I contact Prof. Chiu?' },
+    a: { zh: `兩種入學方式都一樣：什麼時候寄信都可以，面試前或放榜後都行。寄信給邱信瑜老師（${lab.contact.email}），簡單介紹自己和有興趣的題目；按本頁的「寄信」，Gmail 或 Outlook 會幫你帶入信件範本。`, en: `The same either way: write any time, before the interview or after results come out. Email Prof. Hsin-Yu Chiu (${lab.contact.email}) with a short introduction and the topics you are interested in; the email button on this page opens Gmail or Outlook with a template filled in.` },
+  },
+  {
     q: { zh: '一定要做金融題目嗎？', en: 'Do I have to work on finance?' },
     a: { zh: '不用，也不用先會金融。老師是金融背景，但實驗室的題目從資料分析、統計、資料科學、機器學習到生成式 AI 都有；金融多半是資料的來源和應用的場景，需要的金融知識進來邊做邊學。資訊管理領域裡你有興趣的方向，都可以找老師討論。', en: 'No, and you do not need to know finance first. Prof. Chiu’s background is finance, but lab topics run from data analysis, statistics and data science to machine learning and generative AI; finance is mostly where the data and the use cases come from, and you pick up what you need along the way. Any direction in information management you care about is open to discuss with Prof. Chiu.' },
   },
@@ -96,7 +100,7 @@ const faqLd = {
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: t(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: t(f.a, lang) } })),
 };
 ---
-<Base lang={lang} title={zh ? '中央資管碩士班找指導老師：加入我們' : 'Join us: master’s students at NCU IM'} description={zh ? 'IFA Lab 招收碩士班學生：題目不限金融，資訊管理領域的方向都可以討論，每週 meeting 一次、壓力不大、可以實習。學長姐畢業後去了台積電、中華電信研究院、世界先進。指導老師是中央資管邱信瑜副教授，研究實證財務、行為財務、資產定價與 AI。' : 'IFA Lab takes master’s students on any information-management topic: one meeting a week, internships allowed. Graduates joined TSMC, Chunghwa Telecom Labs, VIS.'} jsonld={[faqLd]}>
+<Base lang={lang} title={zh ? '中央資管碩士班（推甄、考試入學）找指導老師：加入我們' : 'Join us: master’s students at NCU IM'} description={zh ? 'IFA Lab 招收碩士班學生：題目不限金融，資訊管理領域的方向都可以討論，每週 meeting 一次、壓力不大、可以實習。學長姐畢業後去了台積電、中華電信研究院、世界先進。指導老師是中央資管邱信瑜副教授，研究實證財務、行為財務、資產定價與 AI。' : 'IFA Lab takes master’s students on any information-management topic: one meeting a week, internships allowed. Graduates joined TSMC, Chunghwa Telecom Labs, VIS.'} jsonld={[faqLd]}>
   <div class="wrap section">
     <div class="section-head">
       <h1 class="lines clay-h1">{(zh ? ['加入 IFA Lab：', '碩士班與研究助理'] : ['Join IFA Lab:', 'master’s students and RAs']).map((l, i) => <>{i && !zh ? ' ' : ''}<span>{l}</span></>)}</h1>

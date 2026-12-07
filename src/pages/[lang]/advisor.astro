@@ -27,22 +27,23 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': new URL('/#advisor', site).href,
-  name: advisor.name.en,
-  alternateName: advisor.name.zh,
+  name: zh ? advisor.name.zh : advisor.name.en,
+  alternateName: zh ? [advisor.name.en, `${advisor.name.zh}老師`, 'Chiu, Hsin-Yu'] : [advisor.name.zh, `${advisor.name.zh}老師`, 'Chiu, Hsin-Yu'],
   jobTitle: [advisor.title.en, advisor.office.en],
   image: new URL(share.src, site).href,
   email: lab.contact.email,
   url: new URL(href(lang, 'advisor'), site).href,
   worksFor: { '@id': new URL('/#org', site).href },
+  affiliation: { '@type': 'CollegeOrUniversity', name: zh ? '國立中央大學' : 'National Central University', alternateName: zh ? 'National Central University' : '國立中央大學', url: 'https://www.ncu.edu.tw/', department: { '@type': 'Organization', name: zh ? '資訊管理學系' : 'Department of Information Management', url: 'https://im.mgt.ncu.edu.tw/' } },
   knowsAbout: advisor.research,
-  sameAs: [advisor.facultyUrl, advisor.iTeacherUrl, advisor.scholarUrl, advisor.researchGateUrl],
+  sameAs: [advisor.iTeacherUrl, advisor.scholarUrl, advisor.researchGateUrl],
   award: advisor.awards.map((a) => a.zh),
   alumniOf: advisor.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school.en })),
 };
 // the description ends on what he researches (the bio's last sentence), not on the bio cut at 100 characters mid-word
 const focus = t(advisor.bio, lang).split(/(?<=[。.])\s*/).filter(Boolean).at(-1) ?? '';
 ---
-<Base lang={lang} title={zh ? `${advisor.name.zh}老師（中央資管副教授）` : `Prof. ${advisor.name.en}`} description={zh ? `中央資管${advisor.name.zh}老師：國立中央大學資訊管理學系${advisor.title.zh}，IFA Lab 主持人。${focus}政治大學金融學博士，曾任中央研究院經濟研究所博士後研究，也在宏泰人壽與元大銀行做過風險管理。` : `Prof. ${advisor.name.en} leads IFA Lab, NCU, researching ${focus.replace(/^His research focuses on /, '')}`} jsonld={[person]} ogType="profile" image={share.src}>
+<Base lang={lang} title={zh ? `${advisor.name.zh}老師（中央資管副教授）` : `${advisor.name.en}, Associate Professor, NCU Information Management`} description={zh ? `中央資管${advisor.name.zh}老師：國立中央大學資訊管理學系${advisor.title.zh}，IFA Lab 主持人。${focus}政治大學金融學博士，曾任中央研究院經濟研究所博士後研究，也在宏泰人壽與元大銀行做過風險管理。` : `Prof. ${advisor.name.en} leads IFA Lab, NCU, researching ${focus.replace(/^His research focuses on /, '')}`} jsonld={[person]} ogType="profile" image={share.src}>
   <article class="wrap section">
     <header class="head">
       <div class="portrait" data-face="photo">
