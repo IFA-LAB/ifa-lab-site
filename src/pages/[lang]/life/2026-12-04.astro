@@ -27,7 +27,6 @@ import cafeTable from '@/assets/life/2026-12-04/cafe-table.jpg';
 import cafeTea from '@/assets/life/2026-12-04/cafe-tea.jpg';
 import cafeLeave from '@/assets/life/2026-12-04/cafe-leave.jpg';
 import mainFeast from '@/assets/life/2026-12-04/main-feast.jpg';
-import mainYubin from '@/assets/life/2026-12-04/main-yubin.jpg';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -102,7 +101,6 @@ const catSpots = [[0.43, 0.386], [0.5, 0.396], [0.64, 0.376], [0.92, 0.386], [0.
 
 const cards: { img?: ImageMetadata; alt: Bi; cap: Bi; suit: string; rank: string; red?: boolean }[] = [
   { img: mainFeast, suit: '♠', rank: 'A', alt: { zh: '桌上兩大盤披薩和一大盤炸物拼盤，旁邊一杯冰飲', en: 'Two big pizzas and a fried platter on the table, with an iced drink' }, cap: { zh: '吃爆', en: 'Total feast' } },
-  { img: mainYubin, suit: '♥', rank: 'K', red: true, alt: { zh: `${name('yu-bin-chen')}拿著叉子準備開動，面前是披薩和點心`, en: `${name('yu-bin-chen')}, fork in hand, about to dig into pizza and snacks` }, cap: { zh: '昱斌大快朵頤', en: 'Yu-Bin digs in' } },
   { suit: '★', rank: 'S', alt: { zh: '', en: '' }, cap: { zh: '聖誕老人上線', en: 'Santa logs on' } },
 ];
 /** Santa's coat, beard and hat: cut from a Qwen-Image-Edit pass over 廖承偉's photo (Spark, 2026-12-07), full-frame layers that line up with it. */
@@ -356,7 +354,7 @@ const jsonld = [{
         : `Back near campus: a big meal, then Texas hold’em. The lab’s Santa, ${guest.en}, joined us. Turn over the three cards:`}</p>
       <ul class="cards">
         {cards.map((c, i) => (
-          <li style={`--i: ${i - 1}`}>
+          <li style={`--i: ${i - (cards.length - 1) / 2}`}>
             <button type="button" class:list={['card', { red: c.red, wild: !c.img }]} aria-pressed="false" data-card aria-label={`${c.rank}${c.suit} ${L(c.cap)}`}>
               <span class="back" aria-hidden="true">
                 <span class="lattice"></span>
@@ -811,7 +809,7 @@ const jsonld = [{
   .mosaic .leave :global(img) { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; }
 
   /* Main蛋 poker cards */
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); gap: var(--space-5); list-style: none; margin: var(--space-6) 0 0; padding: 0; perspective: 1200px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 230px)); gap: var(--space-5); list-style: none; margin: var(--space-6) 0 0; padding: 0; perspective: 1200px; }
   /* a hand of three, fanned; the middle card sits highest */
   .cards li { rotate: calc(var(--i) * 5deg); translate: 0 calc(var(--i) * var(--i) * 14px); transition: translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { .cards li:hover { translate: 0 calc(var(--i) * var(--i) * 14px - 14px); rotate: calc(var(--i) * 2deg); } }
@@ -892,7 +890,7 @@ const jsonld = [{
     .cmds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mute { align-self: start; height: 44px; }
     .say { grid-column: 1 / -1; }
-    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); max-width: 340px; }
     .cards li { rotate: calc(var(--i) * 3deg); translate: 0 calc(var(--i) * var(--i) * 8px); }
     .card .face { padding: 34px 9px 8px; gap: 6px; }
     .card .idx.br { display: none; }
