@@ -56,8 +56,10 @@ const school = { lat: 24.9682, lng: 121.1953, when: { zh: '出發', en: 'Start' 
 const loop = [school, ...stops, school];
 const K = 2100, LNG0 = 121.0434, LAT1 = 24.9652, COS = Math.cos((24.87 * Math.PI) / 180);
 const proj = (s: (typeof loop)[number]) => ({ ...s, x: Math.round(170 + (s.lng - LNG0) * COS * K), y: Math.round(34 + (LAT1 - s.lat) * K) });
-const lp = loop.map(proj);
-const pts = stops.map((s) => ({ ...s, x: Math.round(170 + (s.lng - LNG0) * COS * K), y: Math.round(34 + (LAT1 - s.lat) * K) }));
+// the trail and the cafe are only ~1.7 km apart: spread their pins so the numbers don't overlap (a sketch, not a survey)
+const nudge: [number, number][] = [[0, 0], [-20, 4], [20, -4], [0, 0]];
+const pts = stops.map((s, i) => { const q = proj(s); return { ...q, x: q.x + nudge[i][0], y: q.y + nudge[i][1] }; });
+const lp = loop.map((s, i) => (i >= 1 && i <= stops.length ? pts[i - 1] : proj(s)));
 const km = (a: (typeof stops)[number], b: (typeof stops)[number]) => {
   const R = 6371, r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2;
@@ -321,7 +323,7 @@ const jsonld = [{
         <p class="eyebrow">03 · {L(stops[2].when)}</p>
         <h2 id="s3">{L(stops[2].name)}</h2>
         <p class="body">{zh ? '天黑之後看夜景，長桌就排在欄杆邊。' : 'After dark, the night view, from a long table by the railing.'}</p>
-        <div class="mosaic">
+        <div class="mosaic cafe">
           <figure class="wide">
             <Picture src={cafeTable} alt={zh ? '夜裡的露天長桌，大家圍坐聊天' : 'The group around a long outdoor table at night'} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 760px" formats={['avif', 'webp']} />
           </figure>
@@ -355,7 +357,7 @@ const jsonld = [{
       <ul class="cards">
         {cards.map((c, i) => (
           <li style={`--i: ${i - 1}`}>
-            <button type="button" class:list={['card', { red: c.red, wild: !c.img }]} aria-pressed="false" data-card>
+            <button type="button" class:list={['card', { red: c.red, wild: !c.img }]} aria-pressed="false" data-card aria-label={`${c.rank}${c.suit} ${L(c.cap)}`}>
               <span class="back" aria-hidden="true">
                 <span class="lattice"></span>
                 <span class="seal"><b>IFA</b><small>LAB · 12.04</small></span>
@@ -627,7 +629,7 @@ const jsonld = [{
   .trip[data-sky='night'] .sky, .trip[data-sky='midnight'] .sky { background-color: #121a2b; }
   .trip[data-sky='midnight'] .sky { background-color: #0d1220; }
   .trip[data-sky='night'] .sky::after, .trip[data-sky='midnight'] .sky::after { opacity: 1; }
-  .trip { color: var(--ink); }
+  .trip { color: var(--ink); overflow-x: clip; }
   .trip[data-sky='night'], .trip[data-sky='midnight'] { --ink: #e8edf4; --ink-2: #a9b4c4; --surface: #232d3b; --surface-2: #2f3a4b; --lo: rgb(0 0 0 / 0.55); --hi: rgb(255 255 255 / 0.09); --accent: #94b5ec; --tint-warm: color-mix(in oklab, var(--clay-violet) 16%, #232d3b); }
   .trip[data-sky='night'] a, .trip[data-sky='midnight'] a { color: var(--accent); }
   /* the footer sits on the same night sky, so it takes the night palette too */
@@ -797,10 +799,10 @@ const jsonld = [{
   .flip input { flex: 1; min-width: 0; width: auto; padding-block: 14px; accent-color: var(--clay-sun); }
   .flip .chip { flex: none; }
   /* SummerCafé: the long table big on the left; the burst and the tea stacked to the same height on the right; leaving as a wide strip */
-  [data-sky='night'] .mosaic { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); max-width: 1000px; align-items: stretch; }
-  [data-sky='night'] .mosaic .wide { grid-column: 1; margin: 0; display: grid; }
-  [data-sky='night'] .mosaic .wide :global(picture) { contain: size; min-height: 100%; }
-  [data-sky='night'] .mosaic .wide :global(img) { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .mosaic.cafe { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); max-width: 1000px; align-items: stretch; }
+  .mosaic.cafe .wide { grid-column: 1; margin: 0; display: grid; }
+  .mosaic.cafe .wide :global(picture) { contain: size; min-height: 100%; }
+  .mosaic.cafe .wide :global(img) { height: 100%; aspect-ratio: auto; object-fit: cover; }
   .side { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; }
   .side figure { margin: 0; }
   .side .tea { display: grid; gap: var(--space-2); }
@@ -880,9 +882,9 @@ const jsonld = [{
     .split :global(.tall) { aspect-ratio: 4 / 3; }
     .ants { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .warn { grid-column: 1 / -1; }
-    [data-sky='night'] .mosaic { grid-template-columns: minmax(0, 1fr); }
-    [data-sky='night'] .mosaic .wide :global(picture) { contain: none; }
-    [data-sky='night'] .mosaic .wide :global(img) { aspect-ratio: 3 / 4; height: auto; }
+    .mosaic.cafe { grid-template-columns: minmax(0, 1fr); }
+    .mosaic.cafe .wide :global(picture) { contain: none; }
+    .mosaic.cafe .wide :global(img) { aspect-ratio: 3 / 4; height: auto; }
     .mosaic .leave :global(img) { aspect-ratio: 16 / 9; }
   }
   @media (max-width: 600px) {
