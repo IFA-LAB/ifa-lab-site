@@ -501,19 +501,20 @@ const jsonld = [{
       el.dataset.pos = String(pos);
       el.setAttribute('aria-hidden', String(pos !== 0));
     });
-    const go = (dir: 1 | -1) => {
+    const go = (dir: 1 | -1, side: 'left' | 'right' = 'left') => {
       if (busy) return;
       busy = true;
       if (dir === 1) {
         const out = sheets[top];
-        out.dataset.fly = 'left';
+        out.style.translate = out.style.rotate = '';
+        out.dataset.fly = side;
         setTimeout(() => { delete out.dataset.fly; top = (top + 1) % n; lay(); busy = false; }, 280);
         // the rest step up at once
         sheets.forEach((el, k) => { if (k !== top) el.dataset.pos = String((k - top - 1 + n) % n); });
       } else {
         top = (top - 1 + n) % n;
         const back = sheets[top];
-        back.dataset.fly = 'right';
+        back.dataset.fly = 'from-left';
         lay();
         requestAnimationFrame(() => requestAnimationFrame(() => { delete back.dataset.fly; busy = false; }));
       }
@@ -525,14 +526,25 @@ const jsonld = [{
     // swipe
     const pile = deckEl.querySelector<HTMLElement>('.pile')!;
     let x0: number | null = null;
-    pile.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    pile.addEventListener('pointerup', (e) => {
+    // the top photo follows the finger, then is tossed to the side it was dragged toward
+    pile.addEventListener('pointerdown', (e) => { if (busy) return; x0 = e.clientX; pile.setPointerCapture(e.pointerId); sheets[top].dataset.drag = ''; });
+    pile.addEventListener('pointermove', (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-      else go(1); // a tap also deals the next photo
+      sheets[top].style.translate = `${dx}px ${Math.abs(dx) * -0.04}px`;
+      sheets[top].style.rotate = `${dx * 0.06}deg`;
     });
+    const release = (e: PointerEvent) => {
+      if (x0 === null) return;
+      const dx = e.type === 'pointerup' ? e.clientX - x0 : 0;
+      const el = sheets[top];
+      x0 = null;
+      delete el.dataset.drag;
+      if (Math.abs(dx) > 40) go(1, dx < 0 ? 'left' : 'right');
+      else { el.style.translate = el.style.rotate = ''; if (e.type === 'pointerup' && Math.abs(dx) < 6) go(1); } // a tap deals the next photo
+    };
+    pile.addEventListener('pointerup', release);
+    pile.addEventListener('pointercancel', release);
     lay();
   }
 
@@ -697,7 +709,9 @@ const jsonld = [{
   .sheet[data-pos='2'] { z-index: 2; rotate: -5deg; translate: -10px 8px; scale: 0.94; }
   .sheet[data-pos='3'] { z-index: 1; rotate: 2deg; translate: 4px 12px; scale: 0.91; opacity: 0.8; }
   .sheet[data-fly='left'] { z-index: 5; translate: -120% -6%; rotate: -18deg; opacity: 0; }
-  .sheet[data-fly='right'] { z-index: 5; translate: 120% -6%; rotate: 18deg; opacity: 0; transition: none; }
+  .sheet[data-fly='right'] { z-index: 5; translate: 120% -6%; rotate: 18deg; opacity: 0; }
+  .sheet[data-fly='from-left'] { z-index: 5; translate: -120% -6%; rotate: -18deg; opacity: 0; transition: none; }
+  .sheet[data-drag] { transition: none; cursor: grabbing; }
   .deck figcaption { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
   .deck .nav { min-width: 44px; justify-content: center; font: 700 20px/1 var(--f-body); }
   .deck .count { font: 600 14px/1 var(--f-body); color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
@@ -715,13 +729,19 @@ const jsonld = [{
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 480px; }
   .pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
 
-  .ants { display: grid; grid-template-columns: minmax(0, 1fr) 220px 200px; gap: var(--space-5); align-items: start; margin-top: var(--space-8); }
+  .ants { display: grid; grid-template-columns: minmax(0, 1fr) 200px 200px; gap: var(--space-4); align-items: stretch; margin-top: var(--space-8); }
+  .ants .warn { display: flex; flex-direction: column; justify-content: center; padding: var(--space-5); }
+  .ants .warn-tag { position: static; margin-bottom: var(--space-3); flex: none; }
+  .ants .warn p { text-wrap: pretty; }
+  .ants video { aspect-ratio: 9 / 16; object-fit: cover; }
+  .ants > :global(picture) { display: block; contain: size; min-height: 100%; }
   .warn { position: relative; padding: var(--space-5); padding-left: 76px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--clay-sun) 18%, var(--surface)); border: 3px solid var(--clay-sun); }
   .warn h3 { margin: 0 0 var(--space-2); }
   .warn p { margin: 0 0 var(--space-2); line-height: 1.75; }
   .warn .strong { font-weight: 700; margin: 0; }
   .warn-tag { position: absolute; left: var(--space-4); top: var(--space-5); width: 44px; height: 40px; margin: 0; display: grid; place-items: center; padding-top: 8px; font: 800 22px/1 var(--f-display); color: var(--ink); background: var(--clay-sun); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .ants video, .ants :global(.ant-photo) { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 6px 10px 20px var(--lo); background: rgb(0 0 0 / 0.85); }
+  .ants :global(picture) :global(.ant-photo) { height: 100%; object-fit: cover; object-position: 70% 50%; }
 
   /* the battle */
   .battle { margin-top: var(--space-8); max-width: 900px; }
@@ -808,7 +828,7 @@ const jsonld = [{
   .card .back .seal b { font: 700 clamp(18px, 2.4vw, 30px)/1 var(--f-display); letter-spacing: 0.04em; }
   .card .back .seal small { font: 700 9px/1 var(--f-mono); letter-spacing: 0.12em; }
   /* face: cream paper, corner indices, the photo in a framed window */
-  .card .face { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; padding: 30px 22px 12px; background: #fbf6ec; color: #1d2633; }
+  .card .face { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 18px 36px 14px; background: #fbf6ec; color: #1d2633; }
   .card.red .face { color: #b8322a; }
   .card .idx { position: absolute; display: grid; justify-items: center; line-height: 1; }
   .card .idx b { font: 800 22px/1 var(--f-display); }
@@ -872,7 +892,8 @@ const jsonld = [{
     .say { grid-column: 1 / -1; }
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
     .cards li { rotate: calc(var(--i) * 3deg); translate: 0 calc(var(--i) * var(--i) * 8px); }
-    .card .face { padding: 22px 8px 8px; }
+    .card .face { padding: 34px 9px 8px; gap: 6px; }
+    .card .idx.br { display: none; }
     .card .idx b { font-size: 15px; }
     .card .idx i { font-size: 12px; }
     .card .cap { font-size: 11px; }
