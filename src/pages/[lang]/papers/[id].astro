@@ -44,10 +44,14 @@ const cover = (() => {
   const y = (x: number) => 8 + ((top - x) / (top - bot || 1)) * 84;
   return out.map((k, i) => ({ x: 6 + i * 17, up: k.c >= k.o, y0: y(Math.max(k.o, k.c)), y1: y(Math.min(k.o, k.c)), hi: y(k.hi), lo: y(k.lo), me: i === n - 1 }));
 })();
+const surname = (a: string) => a.trim().split(/\s+/).pop()!;
+const byline = d.authors.length === 1 ? surname(d.authors[0]) : d.authors.length === 2 ? `${surname(d.authors[0])} & ${surname(d.authors[1])}` : `${surname(d.authors[0])} et al.`;
+const cited = `${byline} (${d.status === 'forthcoming' ? 'forthcoming' : d.year})${d.venue ? `, ${d.venue}` : `, ${kindLabel.toLowerCase()}`}`;
 // 120–160 characters (describe): the plain summary, then facts the page shows: title, kind, year, venue, authors, area
 const description = zh
   ? describe([plain || d.title, plain && `論文原題：${d.title}。`, `${kindLabel}，${d.year} 年${d.venue ? `${d.status === 'forthcoming' ? '，即將刊登於' : '，刊於'} ${d.venue}` : ''}。`, `作者：${d.authors.join('、')}。`, `中央大學資管系 IFA Lab（邱信瑜老師）的${area.name.zh}研究。`], lang)
-  : describe([plain || d.title, `${kindLabel}, ${d.year}${d.venue ? `, ${d.status === 'forthcoming' ? 'forthcoming in' : 'in'} ${d.venue}` : ''}.`, `By ${d.authors.join(', ')}.`, `${area.name.en} research from IFA Lab at National Central University (Prof. Hsin-Yu Chiu).`, plain && `Title: ${d.title}.`], lang);
+  // English: opens like a citation (authors, year, journal) so someone searching the paper's title sees this is that paper
+  : describe([`${cited}: ${plain || `${d.title}.`}`, `By ${d.authors.join(', ')}.`, `${area.name.en} research from IFA Lab at National Central University (Prof. Hsin-Yu Chiu).`, plain && `Title: ${d.title}.`], lang);
 const jsonld = [{
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
