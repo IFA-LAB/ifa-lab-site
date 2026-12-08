@@ -37,13 +37,13 @@ const site = Astro.site!;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site).href;
 // titles carry what people actually search for (中央大學, 資管), not only the lab's short name
-// results cut a title near 60 Latin characters: a long Latin title (an English page, or a paper's own title on either
-// language) drops the lab suffix rather than lose its own end to it; the site name still shows from the WebSite node.
+// results cut a title near 60 Latin characters: a long Latin title on an English page (including a paper's own title)
+// drops the lab suffix rather than lose its own end to it; the site name still shows from the WebSite node. Chinese pages keep it even for a Latin paper title, or the two language versions of a paper share one title (dup-title audit, 2026-12-08).
 // Chinese titles always keep 「中央大學資管」, the words people search for.
 const suffixed = lang === 'zh-tw' ? `${title}｜IFA Lab 中央大學資管` : `${title} | IFA Lab, NCU`;
 const fullTitle = title === lab.short
   ? (lang === 'zh-tw' ? `${lab.short} ${lab.name.zh}｜中央大學資管 邱信瑜老師` : `${lab.short} | ${lab.name.en}, NCU Taiwan`)
-  : !/[㐀-鿿]/.test(title) && suffixed.length > 60 ? title : suffixed;
+  : lang !== 'zh-tw' && !/[㐀-鿿]/.test(title) && suffixed.length > 60 ? title : suffixed;
 
 const org = {
   '@context': 'https://schema.org',
