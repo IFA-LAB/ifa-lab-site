@@ -28,7 +28,9 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Research](${u('/en/research/')}): journal papers, working papers, theses, NSTC grants`,
     `- [Members](${u('/en/members/')}): members by cohort`,
     `- [Advisor](${u('/en/advisor/')})`,
-    `- [Join us](${u('/en/join/')})`,
+    `- [Join us](${u('/en/join/')}): master’s admissions and FAQ`,
+    `- [Collaboration](${u('/en/collaboration/')}): industry and academic collaboration, co-author map`,
+    `- [History](${u('/en/history/')}): timeline since August 2023`,
     '',
     '## Members',
     ...members.map((m) => {

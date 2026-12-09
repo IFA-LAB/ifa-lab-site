@@ -40,9 +40,11 @@ const canonical = new URL(path, site).href;
 // results cut a title near 60 Latin characters: a long Latin title on an English page (including a paper's own title)
 // drops the lab suffix rather than lose its own end to it; the site name still shows from the WebSite node. Chinese pages keep it even for a Latin paper title, or the two language versions of a paper share one title (dup-title audit, 2026-12-08).
 // Chinese titles always keep 「中央大學資管」, the words people search for.
+// English home: the field and the department ("fintech", "NCU Information Management"), as the Chinese home names 中央大學資管;
+// the full lab name moves to the description (2026-12-10: /en/ averaged position 25.5 vs 5.8 for /zh-tw/).
 const suffixed = lang === 'zh-tw' ? `${title}｜IFA Lab 中央大學資管` : `${title} | IFA Lab, NCU`;
 const fullTitle = title === lab.short
-  ? (lang === 'zh-tw' ? `${lab.short} ${lab.name.zh}｜中央大學資管 邱信瑜老師` : `${lab.short} | ${lab.name.en}, NCU Taiwan`)
+  ? (lang === 'zh-tw' ? `${lab.short} ${lab.name.zh}｜中央大學資管 邱信瑜老師` : `${lab.short} | Fintech & AI Finance Lab, NCU Information Management`)
   : lang !== 'zh-tw' && !/[㐀-鿿]/.test(title) && suffixed.length > 60 ? title : suffixed;
 
 const org = {
