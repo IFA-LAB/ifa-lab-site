@@ -210,7 +210,7 @@
     ],
     "plain": {
       "zh": "用機器學習預測中國 P2P 借貸平台會不會倒，並找出在各種變數篩選方法下都穩定重要的指標；模型 AUC 約 0.96。",
-      "en": "Machine learning predicts which Chinese P2P lending platforms will fail and finds indicators that stay important across variable-selection methods; AUC is about 0.96."
+      "en": "Machine learning predicts which Chinese P2P lending platforms will fail, AUC about 0.96; finds indicators that stay important across variable-selection methods."
     },
     "abstract": {
       "en": "This study employs machine learning models to predict the failure of Peer-to-Peer (P2P) lending platforms, specifically in China. By employing the filter method and wrapper method with forward selection and backward elimination, we establish a rigorous and practical procedure that ensures the robustness and importance of variables in predicting platform failures. The research identifies a set of robust variables that consistently appear in the feature subsets across different selection methods and models, suggesting their reliability and relevance in predicting platform failures. The study highlights that reducing the number of variables in the feature subset leads to an increase in the false acceptance rate while the performance metrics remain stable, with an AUC value of approximately 0.96 and an F1 score of around 0.88. The findings of this research provide significant practical implications for regulatory authorities and investors operating in the Chinese P2P lending industry."
