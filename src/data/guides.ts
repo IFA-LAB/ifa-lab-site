@@ -102,7 +102,7 @@ export const guides: Record<GuideSlug, Guide> = {
     title: { zh: '中央資管碩士修課：必修、選修與課表（115 學年度入學）', en: 'NCU IM master’s courses: required, electives, timetable' },
     description: {
       zh: '中央資管碩士班要修哪些課？共同必修 12 學分（軟體工程、管理資訊系統、研究方法、管理溝通、書報研討），管理組 33、資訊系統組 30 學分的組必修與應選修一次列出，含課號、學期與上課時段，以及想走金融科技或 AI 可以怎麼選。',
-      en: 'Courses in the NCU Information Management master’s (2026 entrants): the 12 core credits, both tracks’ required and elective courses with codes and times, and picks for fintech and AI.',
+      en: 'NCU Information Management master’s courses (2026 entrants): 12 core credits, both tracks’ required and elective courses, and picks for fintech and AI.',
     },
     h1: { zh: '中央資管碩士修課', en: 'Courses in the NCU IM master’s' },
     lede: {
@@ -189,10 +189,10 @@ export const guides: Record<GuideSlug, Guide> = {
     published: '2026-12-13',
   },
   careers: {
-    title: { zh: '中央資管碩士出路：IFA Lab 學長姐去了哪裡、實習過哪些地方', en: 'Where NCU IM master’s graduates go: IFA Lab’s record' },
+    title: { zh: '中央資管碩士出路：學長姐去了哪裡、實習過哪些地方', en: 'Where NCU IM master’s graduates go: IFA Lab’s record' },
     description: {
       zh: '中央資管碩士畢業去哪？IFA Lab 已畢業的碩士去了台積電、中華電信研究院（研替）、世界先進（研替）；成員實習或兼職過台積電、工研院、國網中心、兆豐證券、WorldQuant。附每位學長姐的碩論題目和去向，都是實驗室成員的真實紀錄。',
-      en: 'Where do NCU Information Management master’s graduates go? IFA Lab’s graduates joined TSMC, Chunghwa Telecom Labs and VIS; members interned at TSMC, ITRI, NCHC, Mega Securities and WorldQuant.',
+      en: 'Where NCU Information Management master’s graduates go: IFA Lab’s joined TSMC, Chunghwa Telecom Labs and VIS; members interned at TSMC, ITRI and WorldQuant.',
     },
     h1: { zh: '中央資管碩士出路', en: 'Where NCU IM graduates go' },
     lede: {
