@@ -1,0 +1,47 @@
+---
+/** The four applicant guides as clay cards: on the guide index and the join page. */
+import { t, href, type Locale } from '@/i18n/ui';
+import { guideSlugs, guideNav, guideBlurb, type GuideSlug } from '@/data/guides';
+interface Props { lang: Locale; skip?: GuideSlug }
+const { lang, skip } = Astro.props;
+const clay: Record<GuideSlug, string> = { recommendation: 'blue', exam: 'violet', 'two-years': 'sun', 'choosing-a-lab': 'down' };
+const step: Record<GuideSlug, { zh: string; en: string }> = {
+  recommendation: { zh: '報名', en: 'Apply' }, exam: { zh: '報名', en: 'Apply' },
+  'choosing-a-lab': { zh: '碩一', en: 'Year 1' }, 'two-years': { zh: '兩年', en: 'Two years' },
+};
+const order: GuideSlug[] = ['recommendation', 'exam', 'choosing-a-lab', 'two-years'];
+---
+<ul class="cards">
+  {order.filter((s) => s !== skip && guideSlugs.includes(s)).map((s) => (
+    <li style={`--c: var(--clay-${clay[s]})`}>
+      <a href={href(lang, `guide/${s}`)}>
+        <span class="tag">{t(step[s], lang)}</span>
+        <span class="h">{t(guideNav[s], lang)}</span>
+        <span class="d">{t(guideBlurb[s], lang)}</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-5); }
+  .cards a {
+    position: relative; display: grid; align-content: start; gap: var(--space-2); height: 100%; min-height: 168px;
+    padding: var(--space-5) var(--space-5) var(--space-6); border-radius: var(--r-lg); text-decoration: none; color: var(--ink);
+    background: color-mix(in oklab, var(--c) 14%, var(--surface));
+    box-shadow: 6px 10px 20px var(--lo), inset 0 2px 0 var(--hi), inset -4px -6px 10px rgb(0 0 0 / 0.04);
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .cards a::before { content: ''; position: absolute; top: 0; left: var(--space-5); right: var(--space-5); height: 6px; border-radius: 0 0 6px 6px; background: var(--c); }
+  .tag { font: 600 13px/1.4 var(--f-mono); color: var(--ink-2); letter-spacing: 0.04em; }
+  .h { font: 600 20px/1.35 var(--f-display); }
+  .d { font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+  .go { position: absolute; right: var(--space-5); bottom: var(--space-4); font: 600 18px/1 var(--f-display); color: var(--ink-2); transition: transform var(--dur-fast) var(--ease-out); }
+  .cards a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .cards a:hover { transform: translateY(-3px); box-shadow: 8px 14px 26px var(--lo), inset 0 2px 0 var(--hi); }
+    .cards a:hover .go { transform: translateX(4px); color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cards a, .go { transition: none; } .cards a:hover, .cards a:hover .go { transform: none; } }
+</style>

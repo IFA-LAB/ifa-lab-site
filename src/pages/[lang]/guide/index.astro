@@ -1,0 +1,51 @@
+---
+/** Index of the applicant guides: the one place the footer and the join page point to. */
+import Base from '@/layouts/Base.astro';
+import GuideCards from '@/components/GuideCards.astro';
+import LabCat from '@/components/LabCat.astro';
+import { t, href, ui, type Locale } from '@/i18n/ui';
+import { langPaths } from '@/lib/content';
+import { guides, guideSlugs } from '@/data/guides';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const zh = lang === 'zh-tw';
+const path = href(lang, 'guide');
+const title = zh ? '中央資管碩士班準研究生指南：推甄、考試、選實驗室與兩年畢業' : 'NCU IM master’s guides for applicants';
+const description = zh
+  ? '想讀中央大學資管所？推甄名額與口試、考試甲乙組考科、怎麼選實驗室與指導教授、兩年畢業的學分與門檻，四篇整理都附系上簡章與修業辦法的出處，由中央資管 IFA Lab 整理。'
+  : 'Applying to the NCU Information Management master’s? Four guides on admission by application and by exam, choosing a lab, and graduating in two years, sourced from the department’s documents.';
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  hasPart: guideSlugs.map((s) => ({ '@type': 'Article', headline: t(guides[s].title, lang), url: new URL(href(lang, `guide/${s}`), Astro.site).href })),
+}];
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld}
+  crumbs={[{ name: t(ui.nav.join, lang), path: href(lang, 'join') }, { name: zh ? '準研究生指南' : 'Guides for applicants', path }]}
+  ask={guideSlugs.slice(0, 3).map((s) => ({ label: t(guides[s].faq[0].q, lang), q: t(guides[s].faq[0].q, lang) }))}>
+  <div class="wrap section">
+    <div class="section-head head">
+      <div>
+        <h1 class="clay-h1">{zh ? '準研究生指南' : 'Guides for applicants'}</h1>
+        <p class="muted">{zh
+          ? '想讀中央資管碩士班？從報名到畢業，我們把系上簡章和修業辦法整理成四篇，每篇都附原始文件和查證日期。'
+          : 'Thinking about the NCU IM master’s? From applying to graduating, four guides drawn from the department’s brochures and regulations, each with its sources and the date it was checked.'}</p>
+      </div>
+      <LabCat lang={lang} size={64} bubble="left" lines={[{ zh: '先看推甄或考試，再看選實驗室。', en: 'Start with how to apply, then how to pick a lab.' }]} />
+    </div>
+    <GuideCards lang={lang} />
+    <p class="muted note">{zh
+      ? <>系上規定以最新公告為準。想加入 IFA Lab，看<a href={href(lang, 'join')}>加入我們</a>。</>
+      : <>The department’s latest notices have the final word. To join IFA Lab, see <a href={href(lang, 'join')}>Join us</a>.</>}</p>
+  </div>
+</Base>
+
+<style>
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); max-width: none; }
+  .head > div { max-width: 46em; }
+  .note { margin-top: var(--space-7); font-size: 15px; }
+  .note a { display: inline-block; padding-block: 10px; }
+  @media (max-width: 767px) { .head { flex-direction: column; align-items: flex-start; } }
+</style>

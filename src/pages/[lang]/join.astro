@@ -8,7 +8,8 @@ import { langPaths } from '@/lib/content';
 import { getCollection, getEntry } from 'astro:content';
 import BiText from '@/components/Bi.astro';
 import Mate from '@/components/Mate.astro';
-import { road, IM_COURSE_TABLE_115, guideNav } from '@/data/guides';
+import { road, IM_COURSE_TABLE_115 } from '@/data/guides';
+import GuideCards from '@/components/GuideCards.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -135,7 +136,11 @@ const faqLd = {
         </ol>
       </nav>
       <p class="muted src">{zh ? <>課名、學分和組別規定都照系上公告的<a href={IM_COURSE_TABLE_115} target="_blank" rel="noopener">碩士班必修及選修科目表（115 學年度入學適用，PDF）</a>；實際開課以每學期選課系統為準。</> : <>Course names, credits and track rules follow the department’s <a href={IM_COURSE_TABLE_115} target="_blank" rel="noopener" hreflang="zh-Hant">course table for students entering in 2026 (PDF, Chinese)</a>; the course system each semester has the final word.</>}</p>
-      <p class="more">{zh ? '完整版：' : 'In depth: '}<a href={href(lang, 'guide/two-years')}>{t(guideNav['two-years'], lang)}</a> · <a href={href(lang, 'guide/choosing-a-lab')}>{t(guideNav['choosing-a-lab'], lang)}</a></p>
+    </section>
+    <section class="guides-wrap" aria-labelledby="guides-h">
+      <h2 id="guides-h"><a href={href(lang, 'guide')}>{zh ? '準研究生指南' : 'Guides for applicants'}</a></h2>
+      <p class="muted">{zh ? '推甄、考試、選實驗室、兩年畢業：系上規定整理好、附出處。' : 'Applying, the exam, choosing a lab, graduating in two years: the department’s rules, with sources.'}</p>
+      <GuideCards lang={lang} />
     </section>
     <section class="faq-wrap" aria-labelledby="faq-h">
       <div class="cat-head">
@@ -295,8 +300,11 @@ const faqLd = {
   @media (hover: hover) and (pointer: fine) { .topics a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.1); } }
   @media (prefers-reduced-motion: reduce) { .topics a:hover, .you:hover, .you:focus-visible { transform: none; } }
   .src { margin-top: var(--space-4); font-size: 15px; max-width: 60em; }
-  .more { margin: 0; font-size: 16px; }
-  .more a { display: inline-block; padding-block: 10px; font-weight: 600; }
+  .guides-wrap { margin-top: var(--space-9); display: grid; gap: var(--space-4); }
+  .guides-wrap h2 { font-size: clamp(24px, 2.4vw, 32px); }
+  .guides-wrap h2 a { color: inherit; text-decoration: none; }
+  .guides-wrap h2 a:hover { color: var(--accent); }
+  .guides-wrap > p { margin: 0; }
 
   /* R101: the page's own K-meow sits at the end of this heading */
   .cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }

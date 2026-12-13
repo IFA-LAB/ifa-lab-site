@@ -31,13 +31,23 @@ export const road: { when: Bi; t: Bi; d: Bi; rule?: Bi }[] = [
     rule: { zh: '在校曆規定的期限內申請口試', en: 'Apply by the deadline in the academic calendar' } },
 ];
 
-export type GuideSlug = 'two-years' | 'choosing-a-lab';
-export const guideSlugs: GuideSlug[] = ['two-years', 'choosing-a-lab'];
+export type GuideSlug = 'recommendation' | 'exam' | 'two-years' | 'choosing-a-lab';
+export const guideSlugs: GuideSlug[] = ['recommendation', 'exam', 'two-years', 'choosing-a-lab'];
 
 /** Footer / cross-link labels. */
 export const guideNav: Record<GuideSlug, Bi> = {
+  recommendation: { zh: '中央資管碩士推甄', en: 'Admission by application' },
+  exam: { zh: '中央資管碩士考試與備取', en: 'Admission by exam' },
   'two-years': { zh: '碩士兩年怎麼畢業', en: 'Finishing the master’s in two years' },
   'choosing-a-lab': { zh: '中央資管實驗室怎麼選', en: 'Choosing a lab at NCU IM' },
+};
+
+/** One line under each card on the guide index and the join page. */
+export const guideBlurb: Record<GuideSlug, Bi> = {
+  recommendation: { zh: '50 名、不用推薦信、兩間試場各 25 分鐘的口試，和報名到報到的日期。', en: '50 places, no letters, two 25-minute interview rooms, and the dates.' },
+  exam: { zh: '甲乙組考科與名額、沒有面試、放榜和備取遞補怎麼走。', en: 'Tracks, papers and places, no interview, results and the waiting list.' },
+  'two-years': { zh: '畢業學分、英文、口試規定，和學長姐實際花了多久。', en: 'Credits, English, the defense, and how long graduates actually took.' },
+  'choosing-a-lab': { zh: '去哪查、要問的 8 件事、每位老師收幾位，附 IFA Lab 的回答。', en: 'Where to look, 8 questions, the advising quota, with IFA Lab’s answers.' },
 };
 
 export const IM_FACULTY = 'https://im.mgt.ncu.edu.tw/teacher';
@@ -48,6 +58,12 @@ export const IM_THESIS_QUALITY = 'https://im.mgt.ncu.edu.tw/download/course/rule
 /** 研究生決定指導教授時間辦法 (112.1.10). */
 export const IM_ADVISOR_DEADLINE = 'https://im.mgt.ncu.edu.tw/download/newpost/%E8%B3%87%E7%AE%A1%E7%B3%BB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%B1%BA%E5%AE%9A%E6%8C%87%E5%B0%8E%E6%95%99%E6%8E%88%E6%99%82%E9%96%93%E8%BE%A6%E6%B3%951120110.pdf';
 export const IM_RULES_PAGE = 'https://im.mgt.ncu.edu.tw/course/rule';
+/** NCU 116 (2027 entry) master's admission brochures, checked 2026-12-13 against the PDFs. */
+export const NCU_REC_116 = 'https://admission.ncu.edu.tw/static/file/24/1024/img/440/431136273.pdf';
+export const NCU_EXAM_116 = 'https://admission.ncu.edu.tw/static/file/24/1024/img/458/455320457.pdf';
+/** Department post on the 116 interview format (two rooms, 25 min each). */
+export const IM_REC_INTERVIEW_116 = 'https://im.mgt.ncu.edu.tw/enrollment/9603/post';
+export const IM_ENROLLMENT = 'https://im.mgt.ncu.edu.tw/enrollment';
 export const NCU_ETD = 'https://etd.lib.ncu.edu.tw/';
 export const NCU_IR = 'https://ir.lib.ncu.edu.tw/';
 
@@ -76,6 +92,132 @@ export type Guide = {
 const IFA_EMAIL = 'hychiu@ncu.edu.tw';
 
 export const guides: Record<GuideSlug, Guide> = {
+  recommendation: {
+    title: { zh: '中央資管碩士推甄：名額、書審、口試與時程（116 學年度）', en: 'NCU IM master’s admission by application: places, documents, interview' },
+    description: {
+      zh: '中央資管碩士班推甄（甄試入學）一次看懂：116 學年度不分組招 50 名，資料審查和口試各占一半，資管系不用推薦信，自傳表（含學習計畫）與簡介表必繳；口試兩間試場各 25 分鐘。附報名、口試、放榜日期與準備方向。',
+      en: 'The NCU Information Management master’s by application (2027 entry): 50 places, documents and interview weighted equally, no recommendation letters, two 25-minute interview rooms, key dates.',
+    },
+    h1: { zh: '中央資管碩士推甄', en: 'NCU IM master’s: admission by application' },
+    lede: {
+      zh: '116 學年度中央資管碩士班推甄不分組，招一般生 50 名。初試是資料審查、複試是口試，各占一半；資管系不用推薦信，必繳的是系上格式的自傳表（含碩士班學習計畫）和簡介表。初試成績特優的可直接錄取（最多名額的三分之一），其他人參加口試：兩間試場各 25 分鐘，每組 7–8 人。116 學年度是 115 年 9/30–10/7 報名、11/10 口試、12/10 報到；下一屆請看系上新公告的簡章。',
+      en: 'For 2027 entry, NCU IM took 50 master’s students by application, with no tracks. Stage one is a document review and stage two an interview, weighted equally. No recommendation letters are needed; the department’s own autobiography form (with a study plan) and summary form are required. Top scorers in stage one can be admitted directly (up to a third of the places); everyone else interviews in two rooms of 25 minutes each, in groups of 7–8. The 2027-entry round ran from applications on 30 Sep–7 Oct 2026 to the interview on 10 Nov and enrolment on 10 Dec; check the next brochure for new dates.',
+    },
+    blocks: [
+      { kind: 'table', id: 'facts', h: { zh: '116 學年度推甄重點', en: 'The 2027-entry round at a glance' },
+        head: [{ zh: '項目', en: 'Item' }, { zh: '內容', en: 'Details' }],
+        rows: [
+          [{ zh: '名額', en: 'Places' }, { zh: '不分組，一般生 50 名', en: '50, no tracks' }],
+          [{ zh: '甄試方式', en: 'Stages' }, { zh: '初試：資料審查（×1.0）；複試：口試（×1.0）；同分先比口試、再比資料審查', en: 'Document review (×1.0), then interview (×1.0); ties go to the interview score first' }],
+          [{ zh: '必繳資料', en: 'Required' }, { zh: '報名表、學歷證件、歷年成績單；系上格式的自傳表（含碩士班學習計畫）與簡介表', en: 'Application form, degree documents, transcripts; the department’s autobiography form (with a study plan) and summary form' }],
+          [{ zh: '選繳資料', en: 'Optional' }, { zh: '經歷（課外活動、競賽成果等）、其他有利證據（工作經驗、專案成果、GMAT、GRE、托福、全民英檢、著作等）', en: 'Experience (activities, competitions) and other evidence (work, projects, GMAT, GRE, TOEFL, GEPT, publications)' }],
+          [{ zh: '推薦信', en: 'Recommendation letters' }, { zh: '資管系不用（財金、經濟等系才要）', en: 'Not required by IM (some other departments ask for two)' }],
+          [{ zh: '英文門檻', en: 'English' }, { zh: '沒有門檻；英檢成績可當有利證據附上。部分課程英語授課', en: 'No minimum; test scores can be attached as evidence. Some courses are taught in English' }],
+          [{ zh: '直接錄取', en: 'Direct admission' }, { zh: '初試成績特優可免口試直接錄取，最多招生名額的 1/3，在第 1 梯次放榜公告', en: 'Top document scores can skip the interview, up to a third of the places, announced in the first release' }],
+          [{ zh: '口試形式', en: 'Interview' }, { zh: '分 A、B 試場各 8 組、每組 7–8 人；每人要跑 2 間試場，每間 25 分鐘（老師提問加回答），共約 50 分鐘', en: 'Rooms A and B, 8 groups each of 7–8 candidates; everyone does both rooms, 25 minutes each (questions and answers), about 50 minutes in all' }],
+          [{ zh: '二月提前入學', en: 'Early (February) entry' }, { zh: '資管系不開放', en: 'Not offered by IM' }],
+        ] },
+      { kind: 'table', id: 'dates', h: { zh: '時程（116 學年度）', en: 'Dates (2027 entry)' },
+        head: [{ zh: '階段', en: 'Step' }, { zh: '日期', en: 'Date' }],
+        rows: [
+          [{ zh: '網路報名', en: 'Online application' }, { zh: '115 年 9 月 30 日 9:00 – 10 月 7 日 15:30（審查資料上傳到當天 17:00）', en: '30 Sep 2026, 09:00 – 7 Oct, 15:30 (documents until 17:00 that day)' }],
+          [{ zh: '公告口試名單', en: 'Interview list' }, { zh: '115 年 11 月 3 日，公告在資管系網頁並寄信通知', en: '3 Nov 2026, on the department site and by email' }],
+          [{ zh: '第 1 梯次放榜（直接錄取）', en: 'First release (direct admits)' }, { zh: '115 年 11 月 6 日 16:00', en: '6 Nov 2026, 16:00' }],
+          [{ zh: '口試', en: 'Interview' }, { zh: '115 年 11 月 10 日', en: '10 Nov 2026' }],
+          [{ zh: '第 2 梯次放榜', en: 'Second release' }, { zh: '115 年 11 月 20 日 16:00', en: '20 Nov 2026, 16:00' }],
+          [{ zh: '正取生報到', en: 'Enrolment' }, { zh: '115 年 12 月 10 日；之後如有缺額，系網依序公告備取生報到時間', en: '10 Dec 2026; any open places then go to the waiting list in order, announced on the department site' }],
+        ],
+        note: { zh: '這是 116 學年度（2027 年入學）的時程，已經辦完。117 學年度請看資管系招生公告與學校新簡章。', en: 'These are the 2027-entry dates, now past. For 2028 entry, see the department’s admission news and the new brochure.' } },
+      { kind: 'list', id: 'prep', h: { zh: '準備方向', en: 'How to prepare' },
+        p: [{ zh: '以下是我們的建議，不是系上的評分標準。', en: 'Our suggestions, not the department’s scoring rules.' }],
+        items: [
+          { t: { zh: '學習計畫寫得具體', en: 'A concrete study plan' }, d: { zh: '自傳表裡的碩士班學習計畫，寫你想研究的問題和打算怎麼做，比列一串興趣有說服力。可以先翻系上老師近年的論文和學長姐的碩論找方向。', en: 'Say what problem you want to study and how, rather than listing interests. Recent papers by the faculty and past theses are good places to find a direction.' } },
+          { t: { zh: '把做過的東西變成證據', en: 'Turn what you built into evidence' }, d: { zh: '專題、實習、競賽、課堂專案，附上成果連結或說明你負責哪一塊；簡章明列「參與專案具體成果」是有利證據。', en: 'Projects, internships, competitions and course work, with links and your own part spelled out; the brochure lists concrete project results as evidence.' } },
+          { t: { zh: '口試是兩間、各 25 分鐘的團體口試', en: 'Two group interviews of 25 minutes' }, d: { zh: '一組 7–8 人，每人能講的時間不多：準備好一段短的自我介紹，和你最想被問到的一個專案。', en: 'With 7–8 people a group, each of you has little time: prepare a short introduction and the one project you most want to be asked about.' } },
+          { t: { zh: '先聯絡想找的老師', en: 'Write to the professors you are interested in' }, d: { zh: '推甄前後都可以寄信約時間聊題目；IFA Lab 什麼時候寄信都可以。', en: 'Before or after applying, email to talk about topics; IFA Lab welcomes emails any time.' } },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士推甄要推薦信嗎？', en: 'Does the NCU IM master’s application need recommendation letters?' },
+        a: { zh: '不用。116 學年度簡章的資管系分則沒有列推薦信；必繳的是報名表、學歷證件、歷年成績單，以及系上格式的自傳表（含碩士班學習計畫）和簡介表。', en: 'No. The IM section of the 2027-entry brochure lists no letters; it asks for the application form, degree documents, transcripts, and the department’s autobiography (with study plan) and summary forms.' } },
+      { q: { zh: '中央資管碩士推甄收幾個人？', en: 'How many students does NCU IM admit by application?' },
+        a: { zh: '116 學年度不分組，一般生 50 名。', en: '50 for 2027 entry, with no tracks.' } },
+      { q: { zh: '中央資管推甄怎麼算分？', en: 'How is the application scored?' },
+        a: { zh: '初試資料審查和複試口試各占 1.0；同分先比口試、再比資料審查。初試特優的可直接錄取，最多名額的三分之一。', en: 'Document review and interview count equally (×1.0 each); ties go to the interview first. Top document scores can be admitted directly, up to a third of the places.' } },
+      { q: { zh: '中央資管推甄面試怎麼進行？', en: 'What is the interview like?' },
+        a: { zh: '116 學年度分 A、B 兩個試場、各 8 組，每組 7–8 位考生；每位考生都要完成 2 間考場，每間 25 分鐘（含老師提問和回答），共約 50 分鐘。', en: 'For 2027 entry: rooms A and B, 8 groups each of 7–8 candidates; everyone does both rooms, 25 minutes each including questions and answers, about 50 minutes in all.' } },
+      { q: { zh: '推甄有英文門檻嗎？', en: 'Is there an English requirement?' },
+        a: { zh: '資管系推甄沒有英文門檻；托福、全民英檢等成績可以當有利證據附上。入學後碩士班要修一學年進修英文。', en: 'No minimum for IM; TOEFL or GEPT scores can be attached as evidence. After you start, there is a year of graduate English.' } },
+      { q: { zh: '推甄備取怎麼遞補？', en: 'How does the waiting list work?' },
+        a: { zh: '正取生報到後如果有缺額，資管系會在系網依序公告各梯次備取生的報到時間，要自己隨時留意，逾時不能補救。', en: 'If places open after enrolment, the department posts each waiting-list round’s enrolment time on its site in order; watch it yourself, late enrolment is not accepted.' } },
+    ],
+    sources: [
+      { t: { zh: '國立中央大學 116 學年度碩士班、博士班甄試入學招生簡章（PDF，資管系分則在簡章第 46 頁）', en: 'NCU 2027-entry master’s and PhD admission-by-application brochure (PDF, Chinese; IM on p. 46)' }, url: NCU_REC_116 },
+      { t: { zh: '資管系 116 學年度碩士班甄試複試公告（口試形式）', en: 'NCU IM notice on the 2027-entry interview format (Chinese)' }, url: IM_REC_INTERVIEW_116 },
+      { t: { zh: '資管系網：招生資訊', en: 'NCU IM admissions news (Chinese)' }, url: IM_ENROLLMENT },
+    ],
+    verified: '2026-12-13',
+    published: '2026-12-13',
+  },
+  exam: {
+    title: { zh: '中央資管碩士考試入學：甲乙組考科、名額與備取遞補（116 學年度）', en: 'NCU IM master’s admission by exam: tracks, subjects, waiting list' },
+    description: {
+      zh: '中央資管碩士班考試入學（116 學年度）：甲組 12 名考計算機概論＋資料結構，乙組 11 名考計算機概論＋管理資訊系統，屬「資訊管理暨大數據分析類」聯招，沒有面試。附筆試、放榜、報到日期、備取遞補方式，以及備取後什麼時候找指導教授。',
+      en: 'The NCU IM master’s by exam (2027 entry): Track A (12 places) and Track B (11), two written papers each, no interview; dates, the waiting list and when to find an advisor.',
+    },
+    h1: { zh: '中央資管碩士考試入學與備取', en: 'NCU IM master’s: admission by exam' },
+    lede: {
+      zh: '116 學年度中央資管碩士班考試入學分甲、乙兩組，都屬校內「資訊管理暨大數據分析類」聯合招生。甲組招 12 名，考計算機概論和資料結構；乙組招 11 名，考計算機概論和管理資訊系統；兩科各占 1.0，沒有面試。筆試在 116 年 1 月 29 日，2 月 18 日放榜，3 月 25 日報到；之後有缺額，系上會依序通知備取生。',
+      en: 'For 2027 entry, the NCU IM master’s by exam has Track A and Track B, both in NCU’s joint “Information Management and Big Data Analytics” group. Track A takes 12 students on Introduction to Computer Science and Data Structures; Track B takes 11 on Introduction to Computer Science and Management Information Systems. Both papers count equally and there is no interview. The written exam is on 29 Jan 2027, results on 18 Feb, enrolment on 25 Mar; the department then calls the waiting list in order.',
+    },
+    blocks: [
+      { kind: 'table', id: 'tracks', h: { zh: '甲組和乙組', en: 'Track A and Track B' },
+        head: [{ zh: '組別', en: 'Track' }, { zh: '名額', en: 'Places' }, { zh: '考科（各 ×1.0）', en: 'Papers (×1.0 each)' }, { zh: '同分參酌', en: 'Tie-break' }],
+        rows: [
+          [{ zh: '甲組（一般生）', en: 'Track A' }, { zh: '12', en: '12' }, { zh: '計算機概論、資料結構', en: 'Intro to Computer Science; Data Structures' }, { zh: '計算機概論 → 資料結構', en: 'Intro to CS, then Data Structures' }],
+          [{ zh: '乙組（一般生）', en: 'Track B' }, { zh: '11', en: '11' }, { zh: '計算機概論、管理資訊系統', en: 'Intro to Computer Science; Management Information Systems' }, { zh: '計算機概論 → 管理資訊系統', en: 'Intro to CS, then MIS' }],
+        ],
+        note: { zh: '同一聯招類裡，企管系大數據與智慧企業丁組（5 名）和工管所大數據組（5 名）也考計算機概論＋資料結構。資管系招生缺額要流用到哪一組由系上決定。', en: 'In the same joint group, the Business Administration big-data track and the Industrial Management big-data track (5 places each) also sit Intro to CS and Data Structures. IM decides which track takes over any unfilled places.' } },
+      { kind: 'table', id: 'dates', h: { zh: '時程（116 學年度）', en: 'Dates (2027 entry)' },
+        head: [{ zh: '階段', en: 'Step' }, { zh: '日期', en: 'Date' }],
+        rows: [
+          [{ zh: '網路報名', en: 'Online application' }, { zh: '115 年 11 月 17 日 9:00 – 11 月 26 日 15:30', en: '17 Nov 2026, 09:00 – 26 Nov, 15:30' }],
+          [{ zh: '考區公告', en: 'Exam venues' }, { zh: '115 年 12 月 16 日；試場分配表 116 年 1 月 27 日', en: '16 Dec 2026; room lists on 27 Jan 2027' }],
+          [{ zh: '筆試（資管系）', en: 'Written exam (IM)' }, { zh: '116 年 1 月 29 日', en: '29 Jan 2027' }],
+          [{ zh: '放榜', en: 'Results' }, { zh: '116 年 2 月 18 日 16:00（同時可查各科成績）', en: '18 Feb 2027, 16:00 (scores per paper too)' }],
+          [{ zh: '正取生報到', en: 'Enrolment' }, { zh: '116 年 3 月 25 日 9:00–16:00，管理二館 213 資管系辦公室', en: '25 Mar 2027, 09:00–16:00, IM office, Room 213, Management Building II' }],
+        ] },
+      { kind: 'text', id: 'waitlist', h: { zh: '備取怎麼遞補', en: 'How the waiting list works' },
+        p: [
+          { zh: '正取生報到後如果有缺額，資管系會依序通知備取生：主要公告在系網最新消息，另外寄電子郵件。系上提醒，電子郵件填錯而聯絡不到要自己負責，超過遞補期限也不能以沒收到通知要求補救，所以放榜後要常看系網。', en: 'If places open after enrolment, the department contacts the waiting list in order: mainly through news on its website, plus email. It warns that a wrong email address is the candidate’s responsibility and late responses are not accepted, so keep checking the site after results.' },
+          { zh: '推甄的缺額也會在系網公告備取報到時間；推甄和考試的名額怎麼互相流用，以簡章和系上公告為準。', en: 'The application round posts its waiting-list dates on the site too; how places move between rounds follows the brochure and department notices.' },
+        ] },
+      { kind: 'text', id: 'advisor', h: { zh: '考試入學、備取，什麼時候找指導教授', en: 'Admitted by exam or waiting: when to find an advisor' },
+        p: [
+          { zh: '系上規定論文指導同意書要在碩一下學期開學第二週結束前交，每位老師每屆以 3 點為原則（最多 4 點）。考試入學的同學 3 月才報到，比推甄晚，所以放榜後就可以開始寄信。', en: 'The advisor agreement is due by the end of week 2 of your second semester, and each professor takes 3 points per cohort as a rule (up to 4). Exam admits enrol in March, later than the application round, so start writing once results are out.' },
+          { zh: 'IFA Lab 推甄和考試都一樣：筆試前、放榜後、還在備取都可以寄信給邱信瑜老師聊題目。', en: 'For IFA Lab it is the same for every route: before the exam, after results or while on the waiting list, you can write to Prof. Hsin-Yu Chiu about topics.' },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士考試考哪些科目？', en: 'Which papers does the NCU IM master’s exam have?' },
+        a: { zh: '116 學年度甲組考計算機概論、資料結構；乙組考計算機概論、管理資訊系統。兩科各占 1.0。', en: 'For 2027 entry: Track A sits Intro to Computer Science and Data Structures; Track B sits Intro to Computer Science and Management Information Systems, equally weighted.' } },
+      { q: { zh: '中央資管碩士考試甲組和乙組差在哪？', en: 'What is the difference between Track A and Track B?' },
+        a: { zh: '考科不同：甲組考資料結構，乙組考管理資訊系統，計算機概論兩組都考。116 學年度名額甲組 12、乙組 11。', en: 'The second paper: Data Structures for Track A, Management Information Systems for Track B; both sit Intro to CS. 12 and 11 places for 2027 entry.' } },
+      { q: { zh: '中央資管碩士考試有面試嗎？', en: 'Is there an interview?' },
+        a: { zh: '沒有。116 學年度考試入學無複試，只看筆試成績。', en: 'No. For 2027 entry there is no second stage; only the written exam counts.' } },
+      { q: { zh: '中央資管碩士考試什麼時候放榜？', en: 'When are results out?' },
+        a: { zh: '116 學年度 116 年 2 月 18 日下午 4 點放榜，3 月 25 日正取生報到，之後有缺額會依序通知備取生。', en: '18 Feb 2027 at 16:00; enrolment on 25 Mar, then the waiting list in order.' } },
+      { q: { zh: '備取可以先找指導教授嗎？', en: 'Can I contact professors while on the waiting list?' },
+        a: { zh: '可以寄信問，各老師習慣不同。IFA Lab 不論正取、備取都可以寄信給邱信瑜老師。', en: 'You can ask; each professor differs. For IFA Lab, admitted or waiting, you can write to Prof. Hsin-Yu Chiu.' } },
+    ],
+    sources: [
+      { t: { zh: '國立中央大學 116 學年度碩士班考試入學招生簡章（PDF，資管系在簡章第 29 頁）', en: 'NCU 2027-entry master’s admission-by-exam brochure (PDF, Chinese; IM on p. 29)' }, url: NCU_EXAM_116 },
+      { t: { zh: '資管系研究生決定指導教授時間辦法（PDF）', en: 'NCU IM rule on when to choose an advisor (PDF, Chinese)' }, url: IM_ADVISOR_DEADLINE },
+      { t: { zh: '資管系網：招生資訊', en: 'NCU IM admissions news (Chinese)' }, url: IM_ENROLLMENT },
+    ],
+    verified: '2026-12-13',
+    published: '2026-12-13',
+  },
   'two-years': {
     title: { zh: '中央資管碩士兩年畢業：學分、門檻與時間表', en: 'Finishing the NCU IM master’s in two years' },
     description: {

@@ -5,8 +5,9 @@
  */
 import Base from '@/layouts/Base.astro';
 import { getCollection, getEntry } from 'astro:content';
-import { ui, t, href, locales, type Bi, type Locale } from '@/i18n/ui';
+import { t, href, locales, type Bi, type Locale } from '@/i18n/ui';
 import { guides, guideSlugs, guideNav, road, type GuideSlug } from '@/data/guides';
+import GuideCards from '@/components/GuideCards.astro';
 
 export function getStaticPaths() {
   return locales.flatMap((lang) => guideSlugs.map((slug) => ({ params: { lang, slug } })));
@@ -17,7 +18,6 @@ const zh = lang === 'zh-tw';
 const L = (b: Bi) => t(b, lang);
 const g = guides[slug];
 const path = href(lang, `guide/${slug}`);
-const others = guideSlugs.filter((s) => s !== slug);
 
 // graduates: the master's period from each member's education record, their thesis and where they went
 const grads = await Promise.all(
@@ -55,10 +55,10 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} title={L(g.title)} description={L(g.description)} jsonld={jsonld} ogType="article"
-  crumbs={[{ name: t(ui.nav.join, lang), path: href(lang, 'join') }, { name: L(guideNav[slug]), path }]}
+  crumbs={[{ name: zh ? '準研究生指南' : 'Guides for applicants', path: href(lang, 'guide') }, { name: L(guideNav[slug]), path }]}
   ask={g.faq.slice(0, 3).map((f) => ({ label: L(f.q), q: L(f.q) }))}>
   <article class="wrap section guide">
-    <p class="crumbs"><a href={href(lang, 'join')}>{t(ui.nav.join, lang)}</a> / {zh ? '準研究生指南' : 'For applicants'}</p>
+    <p class="crumbs"><a href={href(lang, 'guide')}>{zh ? '準研究生指南' : 'Guides for applicants'}</a></p>
     <header class="section-head">
       <h1 class="clay-h1">{L(g.h1)}</h1>
       <p class="muted small">{zh ? '系上規定最後查證：' : 'Department rules last checked: '}<time datetime={updated}>{updated}</time></p>
@@ -136,10 +136,11 @@ const jsonld = [
         : `The department’s latest documents have the final word; this page was checked against them on ${updated}. The IFA Lab parts are the lab’s own experience.`}</p>
     </section>
 
-    <nav class="next" aria-label={zh ? '相關頁面' : 'Related'}>
-      {others.map((s) => <a class="btn secondary" href={href(lang, `guide/${s}`)}>{L(guideNav[s])}</a>)}
-      <a class="btn" href={href(lang, 'join')}>{zh ? '加入 IFA Lab' : 'Join IFA Lab'}</a>
-    </nav>
+    <section class="blk" aria-labelledby="more-h">
+      <h2 id="more-h">{zh ? '其他指南' : 'More guides'}</h2>
+      <GuideCards lang={lang} skip={slug} />
+      <p class="next"><a class="btn" href={href(lang, 'join')}>{zh ? '加入 IFA Lab' : 'Join IFA Lab'}</a></p>
+    </section>
   </article>
 </Base>
 
@@ -188,7 +189,7 @@ const jsonld = [
   .qa p { margin: 0; line-height: 1.7; }
   .src ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
   .src a { display: inline-block; padding-block: 8px; }
-  .next { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .next { margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
   @media (max-width: 767px) {
     .faq { grid-template-columns: 1fr; }
     .lede { padding: var(--space-4) var(--space-5); font-size: 17px; }
