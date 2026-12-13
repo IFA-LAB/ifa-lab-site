@@ -70,16 +70,17 @@ export type Guide = {
   sources: { t: Bi; url: string }[];
   /** Date the department facts were last checked against the sources. */
   verified: string;
+  published: string;
 };
 
 const IFA_EMAIL = 'hychiu@ncu.edu.tw';
 
 export const guides: Record<GuideSlug, Guide> = {
   'two-years': {
-    title: { zh: '中央資管碩士兩年畢業：學分、門檻與時間表', en: 'Finishing the NCU IM master’s in two years: credits, rules and a timeline' },
+    title: { zh: '中央資管碩士兩年畢業：學分、門檻與時間表', en: 'Finishing the NCU IM master’s in two years' },
     description: {
       zh: '中央資管碩士班可以兩年畢業嗎？管理組 33、資訊系統組 30 學分，先修課、進修英文 70 分、論文指導同意書和口試規定一次看完；IFA Lab 已畢業的 5 位學長姐都在入學兩年後畢業，附各自的碩論與去向。',
-      en: 'Can you finish the NCU Information Management master’s in two years? Credits (33 management track, 30 information systems track), prerequisites, the graduate English course, the advisor agreement and the defense, in one page; all five IFA Lab graduates finished in two years.',
+      en: 'Can you finish the NCU Information Management master’s in two years? Credits, prerequisites, English, advisor and defense rules in one page; all five IFA Lab graduates did.',
     },
     h1: { zh: '中央資管碩士，兩年怎麼畢業', en: 'The NCU IM master’s in two years' },
     lede: {
@@ -135,12 +136,13 @@ export const guides: Record<GuideSlug, Guide> = {
       { t: { zh: '資管系碩士班必修及選修科目表（115 學年度入學適用，v1150609，PDF）', en: 'NCU IM master’s course table for 2026 entrants (v1150609, PDF, Chinese)' }, url: IM_COURSE_TABLE_115 },
     ],
     verified: '2026-12-13',
+    published: '2026-12-13',
   },
   'choosing-a-lab': {
-    title: { zh: '中央資管實驗室怎麼選：找指導教授前要問的 8 件事', en: 'Choosing a lab at NCU Information Management: 8 questions to ask' },
+    title: { zh: '中央資管實驗室怎麼選：找指導教授前要問的 8 件事', en: 'Choosing a lab at NCU IM: 8 questions to ask' },
     description: {
       zh: '中央資管碩士班怎麼選實驗室、什麼時候找指導教授？從老師近年論文、學長姐碩論、meeting 節奏、畢業時程和出路比較，附去哪裡查資料、寄信要寫什麼，以及 IFA Lab 自己對這 8 個問題的回答。',
-      en: 'How to choose a lab and an advisor in the NCU Information Management master’s: where to look, what to ask (topics, meetings, time to graduate, internships, funding, where graduates went), when to write, and IFA Lab’s own answers.',
+      en: 'Choosing a lab and advisor in the NCU Information Management master’s: where to look, 8 questions to ask, the advising quota, and IFA Lab’s own answers.',
     },
     h1: { zh: '中央資管實驗室怎麼選', en: 'Choosing a lab at NCU IM' },
     lede: {
@@ -211,5 +213,6 @@ export const guides: Record<GuideSlug, Guide> = {
       { t: { zh: '資管系碩士班必修及選修科目表（115 學年度入學適用，PDF）', en: 'NCU IM master’s course table for 2026 entrants (PDF, Chinese)' }, url: IM_COURSE_TABLE_115 },
     ],
     verified: '2026-12-13',
+    published: '2026-12-13',
   },
 };
