@@ -93,10 +93,10 @@ const IFA_EMAIL = 'hychiu@ncu.edu.tw';
 
 export const guides: Record<GuideSlug, Guide> = {
   recommendation: {
-    title: { zh: '中央資管碩士推甄：名額、書審、口試與時程（116 學年度）', en: 'NCU IM master’s admission by application: places, documents, interview' },
+    title: { zh: '中央資管碩士推甄：名額、書審、口試與時程（116 學年度）', en: 'NCU IM master’s by application: places, documents, interview' },
     description: {
       zh: '中央資管碩士班推甄（甄試入學）一次看懂：116 學年度不分組招 50 名，資料審查和口試各占一半，資管系不用推薦信，自傳表（含學習計畫）與簡介表必繳；口試兩間試場各 25 分鐘。附報名、口試、放榜日期與準備方向。',
-      en: 'The NCU Information Management master’s by application (2027 entry): 50 places, documents and interview weighted equally, no recommendation letters, two 25-minute interview rooms, key dates.',
+      en: 'NCU Information Management master’s by application (2027 entry): 50 places, no recommendation letters, two 25-minute interview rooms, key dates.',
     },
     h1: { zh: '中央資管碩士推甄', en: 'NCU IM master’s: admission by application' },
     lede: {
@@ -160,10 +160,10 @@ export const guides: Record<GuideSlug, Guide> = {
     published: '2026-12-13',
   },
   exam: {
-    title: { zh: '中央資管碩士考試入學：甲乙組考科、名額與備取遞補（116 學年度）', en: 'NCU IM master’s admission by exam: tracks, subjects, waiting list' },
+    title: { zh: '中央資管碩士考試入學：甲乙組考科與備取（116 學年度）', en: 'NCU IM master’s admission by exam: tracks, subjects, waiting list' },
     description: {
       zh: '中央資管碩士班考試入學（116 學年度）：甲組 12 名考計算機概論＋資料結構，乙組 11 名考計算機概論＋管理資訊系統，屬「資訊管理暨大數據分析類」聯招，沒有面試。附筆試、放榜、報到日期、備取遞補方式，以及備取後什麼時候找指導教授。',
-      en: 'The NCU IM master’s by exam (2027 entry): Track A (12 places) and Track B (11), two written papers each, no interview; dates, the waiting list and when to find an advisor.',
+      en: 'NCU IM master’s by exam (2027 entry): Track A (12 places) and Track B (11), two written papers, no interview; dates, the waiting list, finding an advisor.',
     },
     h1: { zh: '中央資管碩士考試入學與備取', en: 'NCU IM master’s: admission by exam' },
     lede: {
@@ -222,7 +222,7 @@ export const guides: Record<GuideSlug, Guide> = {
     title: { zh: '中央資管碩士兩年畢業：學分、門檻與時間表', en: 'Finishing the NCU IM master’s in two years' },
     description: {
       zh: '中央資管碩士班可以兩年畢業嗎？管理組 33、資訊系統組 30 學分，先修課、進修英文 70 分、論文指導同意書和口試規定一次看完；IFA Lab 已畢業的 5 位學長姐都在入學兩年後畢業，附各自的碩論與去向。',
-      en: 'Can you finish the NCU Information Management master’s in two years? Credits, prerequisites, English, advisor and defense rules in one page; all five IFA Lab graduates did.',
+      en: 'Can you finish the NCU Information Management master’s in two years? Credits, English, advisor and defense rules in one page; all five IFA Lab graduates did.',
     },
     h1: { zh: '中央資管碩士，兩年怎麼畢業', en: 'The NCU IM master’s in two years' },
     lede: {
