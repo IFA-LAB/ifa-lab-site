@@ -45,8 +45,8 @@ const faq: { q: Bi; a: Bi }[] = [
     a: { zh: '有程式基礎（Python、R 或類似語言）會比較快上手；修過程式或財務的課都可以來聊。', en: 'Some programming (Python, R or a similar language) helps you get going faster; a course in programming or in finance is enough to start a conversation.' },
   },
   {
-    q: { zh: '今年收了幾位碩士生？什麼時候寄信？', en: 'How many master’s students joined this year? When should I write?' },
-    a: { zh: '2026 年秋天收了 3 位碩士生。什麼時候寄信都可以，越早聊，越有時間想題目。', en: 'Three master’s students joined in fall 2026. Write any time; the earlier we talk, the more time there is to shape a topic.' },
+    q: { zh: '116 學年度收幾位碩士生？什麼時候寄信？', en: 'How many master’s students for 2027 entry? When should I write?' },
+    a: { zh: '116 學年度（2027 年 9 月入學）預計收 3 位碩士生，2026 年秋天也收了 3 位。什麼時候寄信都可以，越早聊，越有時間想題目。', en: 'The lab expects to take three for entry in September 2027; three joined in fall 2026. Write any time; the earlier we talk, the more time there is to shape a topic.' },
   },
   {
     q: { zh: '實驗室平常怎麼運作？', en: 'What is lab life like?' },
@@ -88,7 +88,7 @@ const faqLd = {
   <div class="wrap section">
     <div class="section-head">
       <h1 class="lines clay-h1">{(zh ? ['加入 IFA Lab：', '碩士班與研究助理'] : ['Join IFA Lab:', 'master’s students and RAs']).map((l, i) => <>{i && !zh ? ' ' : ''}<span>{l}</span></>)}</h1>
-      <p class="muted">{zh ? '2026 年秋天收了 3 位碩士生。' : 'Three master’s students joined in fall 2026.'}</p>
+      <p class="muted">{zh ? <>116 學年度（2027 年 9 月入學）預計收 3 位碩士生，推甄、考試入學都可以來信。<span class="upd">更新於 <time datetime="2026-12-13">2026-12-13</time></span></> : <>For entry in September 2027 the lab expects to take three master’s students, by application or by exam. <span class="upd">Updated <time datetime="2026-12-13">13 Dec 2026</time></span></>}</p>
       {/* jury 22: the button sat under the green block, the smallest of three things on the first screen; it comes first now */}
       <p class="cta top"><a class="btn" href="#yours-h">{zh ? `寄信給${advisor.name.zh}老師` : `Email Prof. ${advisor.name.en}`}</a></p>
       <div class="nofin">
@@ -300,6 +300,7 @@ const faqLd = {
   @media (hover: hover) and (pointer: fine) { .topics a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.1); } }
   @media (prefers-reduced-motion: reduce) { .topics a:hover, .you:hover, .you:focus-visible { transform: none; } }
   .src { margin-top: var(--space-4); font-size: 15px; max-width: 60em; }
+  .upd { margin-left: var(--space-2); font-size: 14px; white-space: nowrap; }
   .guides-wrap { margin-top: var(--space-9); display: grid; gap: var(--space-4); }
   .guides-wrap h2 { font-size: clamp(24px, 2.4vw, 32px); }
   .guides-wrap h2 a { color: inherit; text-decoration: none; }

@@ -1,0 +1,71 @@
+---
+/** All lab news, newest first: announcements plus the history events (src/lib/news.ts). Each item has an anchor. */
+import Base from '@/layouts/Base.astro';
+import LabCat from '@/components/LabCat.astro';
+import { getCollection } from 'astro:content';
+import { t, href, type Locale } from '@/i18n/ui';
+import { langPaths } from '@/lib/content';
+import { labNews, fmtDate, kindName } from '@/lib/news';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const zh = lang === 'zh-tw';
+const items = await labNews(lang);
+const members = await getCollection('members');
+const nameOf = (id: string) => members.find((m) => m.id === id);
+const clay: Record<string, string> = { news: 'violet', paper: 'blue', award: 'up', grant: 'sun', thesis: 'down', milestone: 'pink' };
+const latestDate = items.find((e) => e.date.length === 10)?.date;
+const title = zh ? '最新消息：招生、論文、計畫與實驗室動態' : 'News: admissions, papers, grants and lab life';
+const description = zh
+  ? `中央大學資管系 IFA Lab（邱信瑜老師）的最新消息：碩士班招生名額、期刊論文、國科會計畫、碩士論文、獎項與實驗室活動，依時間排列${latestDate ? `，最近更新 ${latestDate}` : ''}。`
+  : `News from IFA Lab, NCU Information Management: admissions, journal papers, NSTC grants, theses, awards and lab life, newest first.`;
+const rss = href(lang, 'news/rss.xml').replace(/\/$/, '');
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: items.slice(0, 20).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`${href(lang, 'news')}#${e.id}`, Astro.site).href, name: t(e.text, lang) })),
+}];
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} crumbs={[{ name: zh ? '消息' : 'News', path: href(lang, 'news') }]}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={zh ? 'IFA Lab 最新消息' : 'IFA Lab news'} href={rss} />
+  <div class="wrap section">
+    <div class="section-head head">
+      <div>
+        <h1 class="clay-h1">{zh ? '最新消息' : 'News'}</h1>
+        <p class="muted">{zh ? '招生、論文、計畫、獎項和實驗室生活，新的在上面。' : 'Admissions, papers, grants, awards and lab life, newest first.'}{' '}<a href={rss}>RSS</a></p>
+      </div>
+      <LabCat lang={lang} size={56} bubble="left" lines={[{ zh: '有新消息我會先知道。', en: 'I hear the news first.' }]} />
+    </div>
+    <ol class="feed">
+      {items.map((e) => (
+        <li id={e.id} style={`--c: var(--clay-${e.clay ?? clay[e.kind]})`}>
+          <p class="meta"><i aria-hidden="true"></i><span>{t(kindName[e.kind], lang)}</span> · <time datetime={e.date}>{fmtDate(e.date, lang)}</time><a class="perma" href={`#${e.id}`} aria-label={zh ? '這則消息的連結' : 'Link to this item'}>#</a></p>
+          <p class="say">{e.link ? <a href={e.link}>{t(e.text, lang)}</a> : t(e.text, lang)}</p>
+          {e.who?.length ? <p class="who muted">{e.who.map((id, i) => { const m = nameOf(id); return m ? <>{i > 0 && (zh ? '、' : ', ')}<a href={href(lang, `members/${id}`)}>{t(m.data.name, lang)}</a></> : null; })}</p> : null}
+        </li>
+      ))}
+    </ol>
+    <p class="muted note">{zh ? <>想看依年份疊起來的版本，到<a href={href(lang, 'history')}>沿革</a>。</> : <>For the year-by-year view, see <a href={href(lang, 'history')}>History</a>.</>}</p>
+  </div>
+</Base>
+
+<style>
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); max-width: none; }
+  .head > div { max-width: 46em; }
+  .head a { display: inline-block; padding-block: 10px; }
+  .feed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); max-width: 52em; }
+  .feed li { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-5); border-radius: var(--r-lg); background: var(--surface); box-shadow: 4px 8px 16px var(--lo), inset 0 2px 0 var(--hi); scroll-margin-top: 96px; }
+  .feed li:target { outline: 3px solid var(--c); outline-offset: 2px; }
+  .meta { margin: 0; max-width: none; display: flex; align-items: center; gap: var(--space-2); font: 600 14px/1.5 var(--f-body); color: var(--ink-2); }
+  .meta i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15); }
+  .perma { margin-left: auto; min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; color: var(--ink-2); text-decoration: none; margin-block: -12px; }
+  .perma:hover { color: var(--accent); }
+  .say { margin: 0; font-size: 17px; line-height: 1.7; }
+  .say a { color: var(--ink); text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent); text-underline-offset: 4px; }
+  .say a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .who { margin: 0; font-size: 15px; }
+  .note { margin-top: var(--space-7); font-size: 15px; }
+  .note a { display: inline-block; padding-block: 10px; }
+  @media (max-width: 767px) { .head { flex-direction: column; align-items: flex-start; } .feed li { padding: var(--space-4); } }
+</style>

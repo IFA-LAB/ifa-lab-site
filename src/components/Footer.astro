@@ -15,6 +15,7 @@ const built = new Date().toISOString().slice(0, 10);
       <h2 class="eyebrow">{lang === 'zh-tw' ? '網站' : 'Site'}</h2>
       <ul class="map">
         {(['research', 'members', 'advisor', 'join', 'collaboration', 'history'] as const).map((k) => <li><a href={href(lang, k)}>{t(ui.nav[k], lang)}</a></li>)}
+        <li><a href={href(lang, 'news')}>{lang === 'zh-tw' ? '最新消息' : 'News'}</a></li>
         <li><a href={href(lang, 'guide')}>{lang === 'zh-tw' ? '準研究生指南' : 'Applicant guides'}</a></li>
       </ul>
     </nav>

@@ -88,7 +88,7 @@ const shown = KINDS.filter((k) => total(k.key) > 0);
               <li class="ev" data-kind={e.kind}>
                 <i class="stud" data-k={e.kind} style={e.clay && `--c: var(--clay-${e.clay})`} aria-hidden="true"></i>
                 <div>
-                  <p class="meta mono">{e.date.length > 4 ? e.date.replace('-', '/') : e.date} · {zh ? kindOf(e.kind).name.zh : kindOf(e.kind).one}</p>
+                  <p class="meta mono">{e.date.replaceAll('-', '/')} · {zh ? kindOf(e.kind).name.zh : kindOf(e.kind).one}</p>
                   <p class="txt">{(() => { const x = e.link ? splitTitle(t(e.text, lang)) : null; return x ? <>{x.before}<a href={e.link}>{x.title}</a>{x.after}</> : e.link ? <a href={e.link}>{t(e.text, lang)}</a> : t(e.text, lang); })()}</p>
                   {e.who && e.who.length > 0 && (
                     <p class="who">{e.who.map((id, i) => <>{i > 0 && (zh ? '、' : ', ')}<a class="nw" href={href(lang, `members/${id}`)}>{t(nameOf(id), lang)}</a></>)}</p>

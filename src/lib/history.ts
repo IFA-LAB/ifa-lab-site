@@ -4,7 +4,8 @@ import { areas } from '@/data/lab';
 
 /** The lab's timeline, built from the data files (so it grows as members add data) plus a few hand-written milestones.
     Used by the history page and the "latest" row on the home page. */
-export type Kind = 'milestone' | 'paper' | 'grant' | 'thesis' | 'award';
+/** 'news' is only used by the news feed (src/lib/news.ts), never by labEvents. */
+export type Kind = 'milestone' | 'paper' | 'grant' | 'thesis' | 'award' | 'news';
 export type Event = { date: string; kind: Kind; text: Bi; link?: string; who?: string[]; photo?: 'ched'; /** clay colour of the research area (papers, theses) */ clay?: string };
 
 const clayOf = (area?: string) => areas.find((a) => a.key === area)?.clay;
@@ -24,7 +25,7 @@ export async function labEvents(lang: Locale): Promise<Event[]> {
     { date: '2023-02', kind: 'milestone', text: { zh: '邱信瑜老師到中央大學資訊管理學系任教。', en: 'Prof. Hsin-Yu Chiu joins NCU Information Management.' } },
     { date: '2023-08', kind: 'milestone', text: { zh: 'IFA Lab 在志希館 712 室成立。', en: 'IFA Lab was founded in Room 712, Zhixi Building.' }, who: founders.map((m) => m.id) },
     { date: '2024-10', kind: 'award', text: { zh: 'Ched.AI（財報分析與徵信風險評估）獲國科會 GenAI Stars 創意創客組優選。', en: 'Ched.AI (financial-statement analysis and credit-risk assessment) won a Merit Award at NSTC GenAI Stars.' }, who: ['yun-cheng-chiang', 'dao-en-liu', 'chia-en-tsai', 'ju-shen-huang'], link: href(lang, 'research#s-h'), photo: 'ched' },
-    { date: '2026-12', kind: 'milestone', text: { zh: '第三、四屆一起出遊：工研院機械所、畚箕窩溪步道、SummerCafé 夜景，半夜在 Main蛋 收尾。', en: 'The third and fourth cohorts’ day out: ITRI’s mechanical labs, the Benjiwo Creek trail, the night view at SummerCafé, and a midnight finish at Main蛋.' }, who: ['wei-hua-hou', 'yu-bin-chen', 'yu-ming-hsieh', 'hong-jie-tseng', 'ju-shen-huang', 'sheng-le-wu'], link: href(lang, 'life/2026-12-04') },
+    { date: '2026-12-04', kind: 'milestone', text: { zh: '第三、四屆一起出遊：工研院機械所、畚箕窩溪步道、SummerCafé 夜景，半夜在 Main蛋 收尾。', en: 'The third and fourth cohorts’ day out: ITRI’s mechanical labs, the Benjiwo Creek trail, the night view at SummerCafé, and a midnight finish at Main蛋.' }, who: ['wei-hua-hou', 'yu-bin-chen', 'yu-ming-hsieh', 'hong-jie-tseng', 'ju-shen-huang', 'sheng-le-wu'], link: href(lang, 'life/2026-12-04') },
   ];
 
   // 2. The rest comes from the data files, so the history grows when members add data.

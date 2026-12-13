@@ -29,6 +29,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Members](${u('/en/members/')}): members by cohort`,
     `- [Advisor](${u('/en/advisor/')})`,
     `- [Join us](${u('/en/join/')}): master’s admissions and FAQ`,
+    `- [最新消息 News](${u('/zh-tw/news/')}) / [English](${u('/en/news/')}): admissions announcements (2027 entry: 3 master’s places), papers, grants, lab life; RSS at ${u('/zh-tw/news/rss.xml')}`,
     `- [準研究生指南 Guides for applicants](${u('/zh-tw/guide/')}): index of the six guides below`,
     `- [中央資管碩士推甄](${u('/zh-tw/guide/recommendation/')}) / [English](${u('/en/guide/recommendation/')}): admission by application (places, documents, no letters, interview, dates)`,
     `- [中央資管碩士考試與備取](${u('/zh-tw/guide/exam/')}) / [English](${u('/en/guide/exam/')}): admission by exam (tracks, papers, dates, waiting list)`,

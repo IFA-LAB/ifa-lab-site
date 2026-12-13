@@ -10,7 +10,8 @@ import advisorPhoto from '@/assets/advisor.jpg';
 import { lab, areas, advisor } from '@/data/lab';
 import { ui, t, href, type Locale } from '@/i18n/ui';
 import { langPaths, membersByCohort } from '@/lib/content';
-import { labEvents, newestFirst, type Kind } from '@/lib/history';
+import { type Kind } from '@/lib/history';
+import { labNews, fmtDate as fmtNewsDate } from '@/lib/news';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -39,16 +40,17 @@ const stats = [
   { n: grants.length, label: zh ? t(ui.pubs.grants, lang) : 'NSTC grants', to: 'g-h' },
   { n: theses.length, label: zh ? t(ui.pubs.theses, lang) : 'Master’s theses', to: 't-h' },
 ];
-// latest news: the newest event of each kind, three cards
-const latest = (await labEvents(lang)).sort(newestFirst).filter((e, i, all) => all.findIndex((x) => x.kind === e.kind) === i).slice(0, 3);
+// latest news: the newest item of each kind (announcements included), three cards, each linking to its place in the feed
+const latest = (await labNews(lang)).filter((e, i, all) => all.findIndex((x) => x.kind === e.kind) === i).slice(0, 3);
 const kindLook: Record<Kind, { clay: string; name: { zh: string; en: string } }> = {
   paper: { clay: 'blue', name: { zh: '論文', en: 'Paper' } },
   award: { clay: 'up', name: { zh: '獎項', en: 'Award' } },
   grant: { clay: 'sun', name: { zh: '計畫', en: 'Grant' } },
   thesis: { clay: 'down', name: { zh: '碩士論文', en: 'Thesis' } },
   milestone: { clay: 'pink', name: { zh: '里程碑', en: 'Milestone' } },
+  news: { clay: 'violet', name: { zh: '公告', en: 'News' } },
 };
-const fmtDate = (d: string) => (d.length === 4 ? (zh ? `${d} 年` : d) : zh ? `${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月` : new Date(`${d}-01`).toLocaleString('en', { month: 'short', year: 'numeric' }));
+const fmtDate = (d: string) => fmtNewsDate(d, lang);
 // timeline for the board: works per area counted up to each year; accepted papers join at "now"
 const dated = [
   ...pubs.map((p) => ({ area: p.data.area, year: p.data.status === 'forthcoming' ? Infinity : p.data.year })),
@@ -168,7 +170,7 @@ const description = zh
       <div>
         <h2 id="news-h">{zh ? '最新動態' : 'Latest'}</h2>
       </div>
-      <a class="more" href={href(lang, 'history')}>{zh ? '看完整沿革 →' : 'Full history →'}</a>
+      <a class="more" href={href(lang, 'news')}>{zh ? '全部消息 →' : 'All news →'}</a>
     </div>
     <ul class="news">
       {latest.map((e) => (
