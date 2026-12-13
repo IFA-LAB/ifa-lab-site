@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { lab, advisor, areas, studentProjects } from '@/data/lab';
+import { guides, guideSlugs } from '@/data/guides';
 
 /** llms-full.txt: everything llms.txt points to, written out in both languages, so an assistant that reads one file
     can say what the lab is and who does what without guessing from older pages elsewhere. */
@@ -62,6 +63,12 @@ export const GET: APIRoute = async ({ site }) => {
   for (const g of grants) L.push(`- ${g.data.title.zh}（${g.data.title.en}），${g.data.period}，${g.data.kind.zh}，主持人 PI: ${g.data.pi}`);
   L.push('', '## 學生專案 Student projects');
   for (const p of studentProjects) L.push(`- ${p.name}（${p.year}）：${p.desc.zh}${p.award ? `；${p.award.zh}` : ''}`);
+  L.push('', '## 準研究生指南 Guides for applicants');
+  for (const s of guideSlugs) {
+    const g = guides[s];
+    L.push('', `### ${g.title.zh} / ${g.title.en}`, `${u(`/zh-tw/guide/${s}/`)} · ${u(`/en/guide/${s}/`)}（系上規定查證於 checked ${g.verified}）`, g.lede.zh, g.lede.en ?? '');
+    for (const f of g.faq) L.push(`- Q: ${f.q.zh} A: ${f.a.zh}`);
+  }
   L.push('');
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

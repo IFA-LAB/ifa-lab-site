@@ -1,0 +1,341 @@
+﻿keyword	demand	lab_fit	difficulty	intent	cluster	top3	serp	gap	source
+中央資管 推甄 簡章	stem-in-autocomplete	P	hard	nav	Admissions/推甄	ncu.edu.tw, get.com.tw, dcard.tw	AIO, forum	缺乏歷年格式變動對照與表單填寫實務提醒	A
+中央資管 推甄 報名 時間	stem-in-autocomplete	N	hard	info	Admissions/推甄	ncu.edu.tw, tkbgo.com.tw	AIO	僅列公告日期，缺推甄準備與各階段檢查清單	A
+中央資管 推甄 報名費 報名系統	stem-in-autocomplete	N	mid	nav	Admissions/推甄	ncu.edu.tw, dcard.tw	AIO, forum	缺乏系統操作常見錯誤與複試免再繳費提醒	A
+中央資管 推甄 成績 門檻 系排	stem-in-autocomplete	P	hard	info	Admissions/推甄	dcard.tw, ncu.edu.tw	AIO, forum	討論多為零散個案，缺不同校系背景綜合落點	A
+中央資管 推甄 逕行錄取 一階 直接錄取	stem-in-autocomplete	P	mid	info	Admissions/推甄	get.com.tw, dcard.tw, nthu.edu.tw	AIO, forum	缺少逕錄後提早聯繫實驗室與找教授實務時機	A
+中央資管 推甄 錄取率 備取	stem-in-autocomplete	P	hard	info	Admissions/推甄	dcard.tw, ncu.edu.tw	AIO, forum	缺乏近年正取重榜與實質遞補區間統整	A
+中央資管 推甄 備取 遞補 到幾	stem-in-autocomplete	P	mid	info	Admissions/推甄	dcard.tw, ncu.edu.tw	AIO, forum	僅有零散回報，缺遞補時間軸與找教授並進策略	A
+中央資管 推甄 科大 私立	stem-in-autocomplete	Y	mid	compare	Admissions/推甄	dcard.tw, 1111.com.tw, get.com.tw	AIO, forum	缺乏教授端如何評估科大專題與實習的實質標準	A
+中央資管 五年一貫 預研生 申請	stem-in-autocomplete	P	easy	info	Admissions/推甄	ncu.edu.tw	AIO	規定分散於辦法PDF，缺預研生提早進實驗室指引	A
+中央資管 推甄 延後報到 放棄錄取	stem-in-autocomplete	N	mid	transactional	Admissions/時程與報到	ncu.edu.tw, dcard.tw	AIO, forum	缺應屆延繳切結與放棄後對備取生權益時程說明	A
+中央資管 推甄 書審 準備	stem-in-autocomplete	Y	hard	info	Admissions/書審	get.com.tw, blogspot.com, ncu.edu.tw	AIO, forum, video, blog	多為通用模板，缺對準中央資管AI/FinTech研究焦點	A
+中央資管 推甄 自傳表 簡介表 下載	stem-in-autocomplete	P	easy	transactional	Admissions/書審	ncu.edu.tw	AIO	缺少一頁上限與ODT排版不跑版的實務避坑提醒	A
+中央資管 推甄 研究計畫 怎麼寫	stem-in-autocomplete	Y	hard	info	Admissions/書審	tkbgo.com.tw, twmbavoyage.com, medium.com	AIO, blog	缺乏如何將研究計畫對齊中央資管實驗室實務方向	A
+中央資管 推甄 推薦信 幾封	stem-in-autocomplete	P	mid	info	Admissions/書審	dcard.tw, get.com.tw	AIO, forum	部分補習班資訊仍誤寫需兩封，缺免推薦信明確澄清	A
+中央資管 推甄 多益 英文 門檻	stem-in-autocomplete	P	hard	info	Admissions/書審	tkbgo.com.tw, ynso.com.tw, dcard.tw	AIO, forum	常混淆推甄無門檻與入學後管院英文畢業門檻	A
+中央資管 推甄 專題 重要嗎	stem-in-autocomplete	Y	mid	info	Admissions/書審	ncu.edu.tw, dcard.tw, wordpress.com	AIO, forum, blog	缺教授審查專題時如何拆解個人貢獻與管理價值	A
+中央資管 推甄 沒做專題 怎麼辦	stem-in-autocomplete	Y	easy	info	Admissions/書審	url.tw, dcard.tw	AIO, forum	缺乏用課程專案或資料分析作品替代專題的範例	A
+中央資管 推甄 實習 加分	stem-in-autocomplete	Y	mid	info	Admissions/書審	ncu.edu.tw, dcard.tw	AIO, forum	少說明技術實習與BA實習在資管教授眼中的差異	A
+中央資管 大專生研究計畫 加分	gemini-only	Y	mid	info	Admissions/書審	dcard.tw, ncu.edu.tw, mcu.edu.tw	AIO, forum	缺申請時程與在實驗室執行大專生計畫的銜接建議	A
+中央資管 推甄 面試 考古題	stem-in-autocomplete	Y	hard	info	Admissions/面試	1111.com.tw, dcard.tw, get.com.tw	AIO, forum, blog	題目零散未分類，缺乏AI/FinTech時事題答題架構	A
+中央資管 推甄 團體面試 時間 流程	stem-in-autocomplete	Y	mid	info	Admissions/面試	ncu.edu.tw, dcard.tw	AIO, forum	缺乏兩關換場節奏與輪流回答防撞題實戰策略	A
+中央資管 推甄 兩間 關卡 問題	stem-in-autocomplete	Y	mid	info	Admissions/面試	ncu.edu.tw, dcard.tw	AIO, forum	少解析兩關教授提問側重差異(個人規劃vs專題技術)	A
+中央資管 推甄 一分鐘 自我介紹	stem-in-autocomplete	Y	mid	info	Admissions/面試	1111.com.tw, dcard.tw, blogspot.com	AIO, forum, blog	範本偏制式，缺30秒與1分鐘雙版本壓縮與亮點取捨	A
+中央資管 推甄 面試 英文	stem-in-autocomplete	Y	mid	info	Admissions/面試	dcard.tw, blogspot.com	AIO, forum, blog	缺乏英文突襲提問機率的真實觀察與核心科技詞彙	A
+中央資管 推甄 穿什麼 服裝	stem-in-autocomplete	P	easy	info	Admissions/面試	cake.me, luckertw.com, dcard.tw	AIO, forum	通用穿搭文多，少區分碩甄與大學部面試服裝期待	A
+中央資管 考試 簡章 名額	stem-in-autocomplete	P	hard	nav	Admissions/一般考試	pallas-interview.com, chennmis.com, tkbgo.com.tw	AIO, blog	資訊分散補習班頁面，缺回流名額與組別整合說明	A
+中央資管 考試 報名 時間	stem-in-autocomplete	N	hard	info	Admissions/一般考試	pallas-interview.com, ncu.edu.tw, tkbgo.com.tw	AIO	僅列單年日程，缺報名至考試備戰時間軸整合	A
+中央資管 考試 考科 分數	stem-in-autocomplete	P	hard	info	Admissions/一般考試	ncu.edu.tw, www.com.tw, unews.com.tw	AIO, forum	混雜學士班分科與碩士班考試，缺明確學制分流	A
+中央資管 考試 錄取率 報名人數	stem-in-autocomplete	P	hard	info	Admissions/一般考試	ncu.edu.tw, blogspot.com, tkbgo.com.tw	AIO, blog	官方統計PDF不易讀，缺甲乙組與聯招名額拆解	A
+中央資管 考試 備取 遞補	stem-in-autocomplete	P	mid	info	Admissions/一般考試	ncu.edu.tw, dcard.tw, vercel.app	AIO, forum	缺備取遞補時間曲線與等待期間先找教授實務做法	A
+中央資管 考試 不用面試 純筆試	stem-in-autocomplete	Y	mid	info	Admissions/一般考試	pallas-interview.com, daso.com.tw, dcard.tw	AIO, forum, blog	少說明純筆試入學後找教授與實驗室適應的差異	A
+中央資管 考試 單科 門檻 標準差	stem-in-autocomplete	P	easy	info	Admissions/一般考試	daso.com.tw	AIO	僅重述減0.5標準差規定，缺計概難度波動風險提醒	A
+中央資管 考試 英文 門檻	stem-in-autocomplete	P	mid	info	Admissions/一般考試	pallas-interview.com, ncu.edu.tw	AIO	缺乏入學後免修標準(如多益785)與進修英文細節	A
+中央資管 考古題 解答 下載	stem-in-autocomplete	P	hard	nav	Admissions/一般考試	tkbgo.com.tw, blogspot.com, get.com.tw	AIO, forum, blog, ecommerce	官方無解答且民間詳解分散付費，缺官方入口彙整	A
+中央資管 計算機概論 考古題 難度	gemini-only	P	mid	info	Admissions/一般考試	dcard.tw, v123582.tw, chennmis.com	AIO, forum, blog	缺近年OS/DB/OOP手寫程式題比重與得分底線分析	A
+中央資管 MIS 考古題 準備	gemini-only	Y	mid	info	Admissions/一般考試	get.com.tw, dcard.tw, chenwei.com.tw	AIO, forum	缺結合近年AI/FinTech趨勢的MIS申論作答架構	A
+中央資管 資料結構 考古題	gemini-only	P	mid	info	Admissions/一般考試	get.com.tw, chennmis.com, shop-teachmart.com	AIO, ecommerce	缺非選擇題手寫trace與虛擬碼給分重點說明	A
+中央資管 跨考 非本科 準備	gemini-only	Y	hard	info	Admissions/一般考試	pallas-interview.com, tkbtv.com.tw, get.com.tw	AIO, forum, blog	缺乏跨考生入學後補修先修與進AI實驗室銜接建議	A
+中央資管 考試 補習 自讀	stem-in-autocomplete	P	hard	compare	Admissions/一般考試	pallas-interview.com, get.com.tw, dcard.tw	AIO, forum, blog	缺不同背景(本科vs跨考)自讀與補習的具體取捨指標	A
+中央資管 甲組 乙組 丙組 差別	gemini-only	P	hard	compare	Admissions/分組差異	tkbtv.com.tw, pallas-interview.com, daso.com.tw	AIO, forum, blog	未釐清舊制丙丁組已整合且入學後選教授不分組別	A
+中央資管 甲組 乙組 哪個好考	gemini-only	P	mid	compare	Admissions/分組差異	tkbgo.com.tw, daso.com.tw, pallas-interview.com	AIO, forum, blog	缺乏錄取率數字與申論vs程式題型風險的客觀對照	A
+中央資管 聯招 大數據 組別	gemini-only	P	mid	info	Admissions/分組差異	ncu.edu.tw, pixnet.net, pallas-interview.com	AIO, forum, blog	未講清資管甲組與企管/工管大數據聯招志願差異	A
+中央資管 碩士 管理組 系統組 差別	stem-in-autocomplete	Y	hard	compare	Admissions/分組差異	ncu.edu.tw, dcard.tw, daso.com.tw	AIO, forum, blog	缺修業學分(42vs36)與實際進實驗室研究差異對照	A
+中央資管 推甄 一階 放榜 時間	stem-in-autocomplete	N	easy	info	Admissions/時程與報到	ncu.edu.tw	AIO	僅有官方日程表，缺一階放榜後各類結果行動清單	A
+中央資管 考試 放榜 時間 報到	stem-in-autocomplete	P	mid	info	Admissions/時程與報到	pallas-interview.com, tkbgo.com.tw, ncu.edu.tw	AIO	未說明無面試組別於統一複試放榜日的報到銜接	A
+中央資管 放榜 報到 流程	stem-in-autocomplete	N	easy	transactional	Admissions/時程與報到	ncu.edu.tw	AIO	官方PDF繁瑣，缺正取/備取/委託代辦圖解步驟	A
+中央資管 碩士班 畢業學分 論文 發表	stem-in-autocomplete	Y	mid	info	Admissions/時程與報到	ncu.edu.tw, ntcu.edu.tw	AIO	缺乏系所無強制發表規定與各實驗室內規差異說明	A
+中央資管 找指導教授 時間 推甄 考試	gemini-only	Y	hard	info	Admissions/找指導教授	dcard.tw, gamer.com.tw, wordpress.com	AIO, forum, blog	缺乏推甄與考試兩批學生卡位時程與保留名額實況	A
+中央資管 推甄 備取 找教授	stem-in-autocomplete	Y	mid	info	Admissions/找指導教授	1111.com.tw, dcard.tw, gamer.com.tw	AIO, forum	缺備取安全名次範圍與何時禮貌跟進的具體建議	A
+中央資管 考試 備取 什麼時候 找教授	stem-in-autocomplete	Y	mid	info	Admissions/找指導教授	rubybymurmurin.com, gamer.com.tw, dcard.tw	AIO, forum, blog	缺乏考試放榜後熱門實驗室滿額現況與備案策略	A
+中央資管 找教授 寄信 範本 面談	gemini-only	Y	hard	info	Admissions/找指導教授	dcard.tw, pixnet.net, vista.tw	AIO, forum, blog	範本偏通用，缺針對資管AI/FinTech實驗室面談提問	A
+中央資管 實驗室 名額 幾人	stem-in-autocomplete	Y	easy	info	Admissions/找指導教授	ncu.edu.tw	AIO	搜尋僅顯示系所總名額，缺單一實驗室常見收人規模	A
+中央資管 實驗室 兩年 畢業 門檻	stem-in-autocomplete	Y	mid	info	Admissions/找指導教授	ncu.edu.tw, cycu.edu.tw	AIO	僅列系所學分規定，缺影響兩年畢業的實驗室關鍵節奏	A
+中央資管 兩年 畢業	gemini-only	Y	hard	info	Admissions/找指導教授	dcard.tw, ncu.edu.tw, 1111.com.tw	AIO, forum	缺乏先修擋修負擔與實習/論文時間衝突的具體排程	A
+中央大學資管所 兩年畢業 實驗室	gemini-only	Y	easy	info	Admissions/找指導教授	1111.com.tw	AIO	內容泛談研究所生態，缺中央資管碩一碩二具體時間軸	A
+中央資管 兩年 畢業 比例	gemini-only	Y	easy	info	Admissions/找指導教授	none_cited	AIO	搜尋無直接來源，缺對實驗室修業年限分布的客觀說明	A
+中央資管 碩士 兩年 畢業 找指導教授	stem-in-autocomplete	Y	mid	info	Admissions/找指導教授	dcard.tw, ncu.edu.tw, moe.edu.tw	AIO, forum	缺乏在面談階段確認研究題目與畢業時程的可行問法	A
+中央資管 實驗室 先修 暑期進實驗室	stem-in-autocomplete	Y	easy	info	Admissions/找指導教授	dcard.tw	AIO, forum	缺入學前暑期進實驗室的具體學習路徑與先修工具清單	A
+中央資管 邱信瑜 指導教授 實驗室	gemini-only	Y	easy	nav	Admissions/找指導教授	ncu.edu.tw, ifalab-ncu.com	AIO	缺IFA Lab招生期待、面談準備方式與近年畢業生去向	A
+中央資管 碩專 碩士在職專班 簡章	gemini-only	N	mid	nav	Admissions/碩專	ncu.edu.tw, tkbgo.com.tw, dcard.tw	AIO, forum	簡章散落各年度，缺重要門檻與時程一頁式懶人包	A
+中央資管 碩專 報考資格 工作年資	gemini-only	N	mid	info	Admissions/碩專	ncu.edu.tw, embabank.com.tw	AIO	缺乏實習/服役不計入與年資計算截止日常見誤區提醒	A
+中央資管 碩專 筆試 還是 口試	gemini-only	P	mid	info	Admissions/碩專	daso.com.tw, dcard.tw, ncu.edu.tw	AIO, forum, blog	缺碩專多關限時口試問答實例與職場結合題型說明	A
+中央資管 碩專 錄取率 面試	gemini-only	P	mid	info	Admissions/碩專	pixnet.net, ncu.edu.tw, dcard.tw	AIO, forum, blog	缺乏近年約三成錄取率背後競爭者背景結構分析	A
+中央資管 碩專 學費 上課時間	gemini-only	N	mid	info	Admissions/碩專	ceip.tw, dcard.tw, ncu.edu.tw	AIO, forum	學分費數字來源混雜，缺官方標準與在職通勤安排參考	A
+中央資管 碩專 兩年 畢業 論文	gemini-only	P	easy	info	Admissions/碩專	ncu.edu.tw	AIO	僅列39學分修業辦法，缺在職生拚兩年畢業與論文節奏	A
+中央資管 博士班 申請 招生	gemini-only	P	mid	info	Admissions/博士班	ncu.edu.tw, get.com.tw	AIO	缺乏博士班甄試研究計畫簡報(10分鐘)準備指引	A
+中央資管 博士班 招生 名額	gemini-only	N	easy	info	Admissions/博士班	ncu.edu.tw	AIO	名額分散於流用統計PDF，缺近年甄試與考試名額對照	A
+中央資管 博士班 資格考 科目	gemini-only	N	easy	info	Admissions/博士班	ncu.edu.tw	AIO	辦法條文冗長，缺系統組5科與管理/產業組2科清楚對比	A
+中央資管 博士班 畢業門檻 獎學金	gemini-only	P	mid	info	Admissions/博士班	ncu.edu.tw, nycu.edu.tw	AIO	獎學金辦法分散，缺博一至博四可申請補助與發表彙整	A
+中央資管 博士班 在職 讀幾年	gemini-only	N	easy	info	Admissions/博士班	moe.edu.tw, ncu.edu.tw	AIO	缺乏博士在職生修業上限(7+1年)與資格考期限說明	A
+中央資管 逕行攻讀博士 直升博士	gemini-only	P	easy	info	Admissions/博士班	ncu.edu.tw, moe.gov.tw	AIO	缺學士/碩士直升博班名額上限(40%)與提前找教授建議	A
+中央資管 轉學考 簡章 考科 名額	stem-in-autocomplete	N	hard	info	Admissions/轉學考	ncu.edu.tw, pixnet.net, tkbgo.com.tw	AIO, blog	缺乏台聯大A4聯招志願選填與中央資管無寒轉提醒	A
+中央資管 轉學考 書審 錄取率	stem-in-autocomplete	N	mid	info	Admissions/轉學考	long-men.com.tw, ncu.edu.tw, nycu.edu.tw	AIO, forum	常誤傳有書審，缺台聯大純筆試配分與資管實際錄取率	A
+中央資管 轉學考 考古題 下載	stem-in-autocomplete	N	mid	nav	Admissions/轉學考	peiwei.com.tw, dcard.tw, get.com.tw	AIO, forum	考古題解答分散，缺近五年考點整理與官方入口彙整	A
+中央資管 雙主修 輔系 申請 門檻	stem-in-autocomplete	N	mid	info	Admissions/雙主修與輔系	ncu.edu.tw, nptu.edu.tw	AIO	門檻散落法規文件，缺雙主修前20%與輔系80分清晰對照	A
+中央資管 雙主修 學分 規定	stem-in-autocomplete	N	easy	info	Admissions/雙主修與輔系	ncu.edu.tw	AIO	缺75學分與必選程式/微積分科目抵免與擋修順序說明	A
+中央資管 輔系 課表 必選修	gemini-only	N	mid	info	Admissions/雙主修與輔系	ncu.edu.tw, nccu.edu.tw, dcard.tw	AIO, forum	搜尋易混入他校科目表，缺中央資管最新輔系必選修清單	A
+中央資管 轉系 條件 成績	gemini-only	N	mid	info	Admissions/雙主修與輔系	ncu.edu.tw, dcard.tw	AIO, forum	缺大一先修資管課程對轉系書審加分的具體經驗	A
+中央資管 個人申請 面試 備審	gemini-only	P	hard	info	Admissions/學士班	104.com.tw, ncu.edu.tw, medium.com	AIO, blog	缺乏高中生區分資管與資工差異的具體面試答題示範	A
+中央資管 推甄 繁星 名額	stem-in-autocomplete	N	mid	info	Admissions/學士班	ldkrsi.men, unews.com.tw, ncu.edu.tw	AIO	詞彙混雜大學繁星與碩士推甄，缺依身分分流導引	A
+中央資管 僑生 外籍生 申請 管道	gemini-only	N	mid	info	Admissions/國際生	ncu.edu.tw, ncnu.edu.tw, scribd.com	AIO	缺海聯會、單招與OIA系統依身分別的快速對照表	A
+中央資管 國際生 申請 獎學金	gemini-only	P	easy	info	Admissions/國際生	ncu.edu.tw	AIO	獎學金辦法分散校級與系級，缺碩博新生每月補助統整	A
+NCU IM master admission international students	gemini-only	P	easy	info	Admissions/國際生	ncu.edu.tw, ncnu.edu.tw, ncu.edu.cn	AIO	缺IM一般碩士班全中文授課與lab英語研究實況說明	A
+NCU IM PhD admission English taught	gemini-only	P	easy	info	Admissions/國際生	standyou.com, ncu.edu.tw, ncu.edu.cn	AIO	未說明博班修課能否全英語完成及如何先聯繫指導教授	A
+NCU Information Management graduate admission	stem-in-autocomplete	P	mid	info	Admissions/國際生	ncu.edu.tw, pallas-interview.com, tkbgo.com.tw	AIO, video	缺乏給外籍申請者的簡明英文申請流程與實驗室連結	A
+NCU IM acceptance rate graduate	gemini-only	P	easy	info	Admissions/國際生	ncu.edu.tw, blogspot.com, tkbgo.com.tw	AIO, blog	缺乏英文版近年報考人數與甲乙組/聯招錄取率解讀	A
+中央資管 教授	autocomplete	P	hard	info	Academics & Research / Faculty	moe.edu.tw, ncu.edu.tw	AIO	僅列職稱與專長關鍵字，缺各領域近年研究題目與收生方向比較	B
+中央大學 資管 師資	autocomplete	P	hard	info	Academics & Research / Faculty	ncu.edu.tw, moe.edu.tw	AIO	只有靜態名單與簡短專長，未說明實驗室訓練模式與跨域背景	B
+中央資管 老師 推薦	stem-in-autocomplete	P	hard	info	Academics & Research / Faculty	dcard.tw, ncu.edu.tw, moe.edu.tw	AIO, forum	論壇主觀討論零散且年份不一，缺乏依研究方法與職涯對齊的選室框架	B
+中央資管 實驗室	autocomplete	Y	hard	info	Academics & Research / Labs & Advisor Selection	ncu.edu.tw, collego.edu.tw, dcard.tw	AIO, forum	系網無完整實驗室目錄，搜尋僅見少數獨立建站實驗室	B
+中央資管 找教授	gemini-only	Y	hard	info	Academics & Research / Labs & Advisor Selection	dcard.tw, pttweb.cc, ncu.edu.tw	AIO, forum	僅泛談早寄信與問學長姐，缺面談必問清單與研究題目匹配指南	B
+中央資管 課程地圖	autocomplete	P	hard	info	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	只有PDF課表總覽，未解析金融科技或AI方向該如何搭配選修	B
+中央資管 金融科技	gemini-only	Y	mid	info	Academics & Research / FinTech & Quant	moe.edu.tw, ifalab-ncu.com, ncu.edu.tw	AIO	系網資訊分散，缺乏FinTech研究方法、實證資料與AI模型應用範例	B
+中央資管 邱信瑜	gemini-only	Y	easy	nav	Academics & Research / Faculty	ncu.edu.tw, ifalab-ncu.com, 1111opt.com.tw	AIO, forum, UGC	官方履歷偏簡短，可補充指導風格、實驗室定位與研究主題脈絡	B
+智能金融分析實驗室 中央大學	gemini-only	Y	easy	nav	Academics & Research / Labs & Advisor Selection	ifalab-ncu.com	AIO	目前摘要偏簡介，尚可擴充成員日常、設備資源與詳細發表解讀	B
+中央資管 碩士論文	stem-in-autocomplete	P	hard	info	Academics & Research / Thesis & Graduation	ncl.edu.tw, ncku.edu.tw, nycu.edu.tw	AIO, video	僅提供論文系統連結與格式規範，缺實際題目發想與研究方法入門	B
+中央資管 研究領域	gemini-only	P	mid	info	Academics & Research / Research Areas	unews.com.tw, weebly.com, moe.edu.tw	AIO	三大領域描述較抽象，缺乏近年AI與FinTech落地專案及跨領域範例	B
+NCU information management faculty	stem-in-autocomplete	P	mid	info	Academics & Research / English Queries	ncu.edu.tw, moe.edu.tw	AIO	英文頁面僅列姓名與簡短關鍵字，缺實驗室英文介紹與招生資訊	B
+NCU fintech lab	gemini-only	Y	easy	nav	Academics & Research / English Queries	ifalab-ncu.com, researchgate.net, ncu.edu.tw	AIO	英文結果已涵蓋IFA Lab，但缺英文版新生指南與公開專案細節	B
+中央資管 研究生 日常	gemini-only	Y	mid	info	Academics & Research / Grad Life & Projects	ncu.edu.tw, moe.edu.tw, life.tw	AIO	內容偏泛論校園環境與修課壓力，缺實驗室Meeting與實作研究真實作息	B
+中央資管 實驗室 推薦	stem-in-autocomplete	P	hard	info	Academics & Research / Labs & Advisor Selection	dcard.tw, ncu.edu.tw, 1111.com.tw	AIO, forum	論壇偏主觀心得與特定年份討論，缺乏透明的實驗室研究產出指標	B
+中央資管 實驗室 風氣	stem-in-autocomplete	Y	mid	info	Academics & Research / Labs & Advisor Selection	dcard.tw, 1111.com.tw, 1111opt.com.tw	AIO, forum	僅粗分偏資與偏管風氣，未說明指導方式、同儕協作與自律要求差異	B
+中央資管 系統組 管理組 差別	gemini-only	P	hard	compare	Academics & Research / Research Areas	ncu.edu.tw, get.com.tw, 1111.com.tw	AIO, forum	多聚焦考科與學分差異，少說明兩組能否跨選FinTech或AI導向實驗室	B
+中央資管 碩士 學分 規定	stem-in-autocomplete	P	hard	info	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	法規條文分散於不同PDF，缺乏新生入學選課與實習學分認列整理	B
+中央資管 碩士 必修 課程	stem-in-autocomplete	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	僅列科目與學分數，未說明24學分共同必修對碩一時間規劃的影響	B
+中央資管 碩士 選修 課程	stem-in-autocomplete	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, collego.edu.tw	AIO	僅有選修清單，未依AI、資料科學或金融分析職涯給出選課組合建議	B
+中央資管 跨考 先修課	gemini-only	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, dcard.tw	AIO, forum	擋修與抵免規則分散於辦法與論壇，缺跨考生入學前自學補強路徑	B
+中央資管 英文 畢業門檻	autocomplete	N	hard	info	Academics & Research / Thesis & Graduation	scribd.com, ncu.edu.tw, dcard.tw	AIO, forum	搜尋多混入大學部多益700分規定，碩士班進修英文與免修標準較模糊	B
+中央資管 EMI 全英語授課	gemini-only	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, twaea.org.tw	AIO	僅列EMI課表名單，缺乏實際課堂互動、作業語言與評分經驗分享	B
+中央資管 人工智慧 AI 實驗室	gemini-only	Y	mid	info	Academics & Research / AI & Data Science	moe.edu.tw, ifalab-ncu.com, ncu.edu.tw	AIO	結果混入大量資工系實驗室，未清楚區分資管系內AI應用實驗室差異	B
+中央資管 資料科學 資料探勘	gemini-only	P	mid	info	Academics & Research / AI & Data Science	ncu.edu.tw, collego.edu.tw	AIO	僅概括介紹商業智慧概念，缺實際使用資料集、工具鏈與專案成果	B
+中央資管 機器學習 深度學習	gemini-only	Y	mid	info	Academics & Research / AI & Data Science	ncu.edu.tw, ncuai.com	AIO	僅列跨院學程與部分師資，缺ML與DL應用於金融時序或財報預測實例	B
+中央資管 自然語言處理 NLP	gemini-only	Y	mid	info	Academics & Research / AI & Data Science	1111.com.tw, dcard.tw, youtube.com	AIO, forum, video	多指向資工系資源，未介紹資管在金融文本情緒分析與LLM的應用	B
+中央資管 生成式AI 課程	gemini-only	Y	mid	info	Academics & Research / AI & Data Science	ncu.edu.tw, cheers.com.tw, ncuai.com	AIO	偏大學部與ERP中心推廣班資訊，缺研究所LLM微調與Agent研究應用	B
+中央資管 量化金融	gemini-only	Y	easy	info	Academics & Research / FinTech & Quant	moe.edu.tw, ncu.edu.tw, nycu.edu.tw	AIO	多為財金系與資管系概念比較，未深入介紹資產定價與因子投資實作	B
+中央資管 財務管理 行為財務	gemini-only	Y	easy	info	Academics & Research / FinTech & Quant	collego.edu.tw, ncu.edu.tw, nccu.edu.tw	AIO	僅為概念拼湊與管院簡介，缺處分效應與投資人情緒實證研究案例	B
+中央資管 區塊鏈 資安 實驗室	gemini-only	N	mid	info	Academics & Research / AI & Data Science	google.com	AIO	僅出現單一實驗室舊站點，非IFA Lab主軸且缺完整系上資安比較	B
+中央資管 醫療資訊 實驗室	gemini-only	N	mid	info	Academics & Research / Research Areas	moe.edu.tw, ncu.edu.tw	AIO	已涵蓋醫療資訊師資與資工跨域團隊，非金融科技實驗室擅長領域	B
+中央資管 產學合作 金融	gemini-only	Y	mid	info	Academics & Research / Grad Life & Projects	ncu.edu.tw, cathayholdings.com, cna.com.tw	AIO	新聞多聚焦管院與國泰金控合作，缺乏實驗室層級的金融產學實戰說明	B
+中央資管 國科會 計畫	gemini-only	P	mid	info	Academics & Research / Grad Life & Projects	url.tw, ncu.edu.tw, nstc.gov.tw	AIO	多為行政報帳與大專生收件公告，缺研究生參與國科會計畫的訓練內容	B
+中央資管 碩士 論文題目	stem-in-autocomplete	Y	mid	info	Academics & Research / Thesis & Graduation	ncu.edu.tw, yamol.tw, get.com.tw	AIO	僅列獲獎人名與大方向分類，缺乏近年FinTech、XAI與LLM論文範例	B
+中央資管 優秀畢業論文	gemini-only	P	easy	nav	Academics & Research / Thesis & Graduation	ncu.edu.tw, google.com	AIO	官方只列姓名與年份PDF，缺乏得獎論文摘要亮點與研究方法整理	B
+中央資管 碩士 修業辦法	stem-in-autocomplete	N	hard	nav	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	純法規條文結構，新生不易快速對照不同入學年度的學分與門檻差異	B
+中央資管 碩士 口試 畢業流程	stem-in-autocomplete	P	mid	info	Academics & Research / Thesis & Graduation	ncu.edu.tw, nchu.edu.tw, chu.edu.tw	AIO	僅列行政表單與時程，缺乏口試簡報準備重點與審查常見提問提醒	B
+中央資管 實驗室 什麼時候找教授	stem-in-autocomplete	Y	mid	info	Academics & Research / Labs & Advisor Selection	dcard.tw, medium.com, gamer.com.tw	AIO, forum, UGC	僅指出11月與2月兩個放榜時間點，缺面談前準備作品集與聯絡節奏建議	B
+中央資管 找教授 寄信	gemini-only	Y	mid	transactional	Academics & Research / Labs & Advisor Selection	dcard.tw, ncu.edu.tw, moe.edu.tw	AIO, forum, UGC	多為通用寄信模板，未教申請者如何針對特定研究領域寫出亮點	B
+中央資管 實驗室 meeting 頻率	stem-in-autocomplete	Y	easy	info	Academics & Research / Grad Life & Projects	dcard.tw	AIO, forum	論壇僅泛稱一週一次或兩次，缺乏實際Meeting進行方式與Paper報告節奏	B
+中央資管 研究生 助學金 薪水	gemini-only	P	mid	info	Academics & Research / Grad Life & Projects	ncu.edu.tw, ppnet.tw, dcard.tw	AIO, forum	僅給數千至上萬模糊區間，未清楚說明RA、TA與產學津貼的實際分工	B
+中央資管 國科會 大專生計畫	gemini-only	Y	mid	info	Academics & Research / Grad Life & Projects	mcu.edu.tw, dcard.tw, ncu.edu.tw	AIO, forum	僅列資格與補助金額，缺大學部加入實驗室寫C802計畫書的實作經驗	B
+中央資管 產學合作 企業實習	gemini-only	P	mid	info	Academics & Research / Grad Life & Projects	ncu.edu.tw, cathayholdings.com	AIO	偏企業徵才公告彙整，缺產學專案如何銜接碩士研究與正職錄取的經驗	B
+中央資管 雙聯學位 交換學生	gemini-only	N	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, cgu.edu.tw, dcard.tw	AIO, forum	屬校級國際處與管院AACSB行政業務，研究實驗室網站較少能直接處理	B
+中央資管 博士班 研究領域	gemini-only	N	mid	info	Academics & Research / Research Areas	ncu.edu.tw, moe.edu.tw, weebly.com	AIO	官網已涵蓋系統、管理、產業三組架構，由系辦與招生簡章說明較精確	B
+中央資管 大學部 畢業專題	gemini-only	P	mid	info	Academics & Research / Curriculum & Courses	url.tw, collego.edu.tw, ncu.edu.tw	AIO, video	僅說明專題時程與評量形式，缺大學部跟隨實驗室做FinTech或AI專題指南	B
+中央資管 IFA Lab	gemini-only	Y	easy	nav	Academics & Research / Labs & Advisor Selection	ifalab-ncu.com, ogmatcha.com	AIO	官方網站已覆蓋核心簡介，可再強化FAQ、實驗室手冊與最新發表索引	B
+邱信瑜 教授 研究方向	gemini-only	Y	easy	info	Academics & Research / Faculty	ifalab-ncu.com, ncu.edu.tw	AIO	摘要偏條列學術關鍵字，缺少給準研究生的白話研究主題與應用說明	B
+邱信瑜 金融科技 論文	gemini-only	Y	easy	info	Academics & Research / FinTech & Quant	ifalab-ncu.com, ncu.edu.tw	AIO	尚未完整呈現近年指導碩士論文題目與期刊發表的中文導讀	B
+中央資管 資產定價 AI	gemini-only	Y	easy	info	Academics & Research / FinTech & Quant	pairlabs.ai, accounting.org.tw	AIO	結果非中央資管專屬頁面，完全未對應到系上資產定價與AI研究團隊	B
+中央資管 金融大數據	gemini-only	Y	mid	info	Academics & Research / FinTech & Quant	moe.edu.tw, ncu.edu.tw, collego.edu.tw	AIO	僅列出師資名單與管院合作新聞，缺乏金融大數據實務使用的資料源介紹	B
+中央資管 企業資源規劃 ERP	gemini-only	N	hard	info	Academics & Research / Curriculum & Courses	cust.edu.tw, ncu.edu.tw, collego.edu.tw	AIO	高度集中於中央ERP中心與學分學程官網，屬管院核心招牌不需lab搶答	B
+中央資管 數位行銷 電子商務	gemini-only	N	mid	info	Academics & Research / Research Areas	ncu.edu.tw, collego.edu.tw, ccu.edu.tw	AIO	已有系網與專長模組介紹，且非金融科技AI實驗室核心研究範疇	B
+中央資管所 一定要寫程式嗎	gemini-only	Y	mid	info	Academics & Research / Curriculum & Courses	dcard.tw, get.com.tw, 1111.com.tw	AIO, forum, UGC	僅概括說視組別而定，未具體說明Python、計量或AI建模的最低門檻	B
+中央資管 實驗室 怎麼選	stem-in-autocomplete	Y	mid	info	Academics & Research / Labs & Advisor Selection	pixnet.net, dcard.tw, ncu.edu.tw	AIO, forum, UGC	論壇經驗談分散，缺依自身技術底子、目標職涯與研究節奏的自評清單	B
+中央資管 碩士 備取 找教授	stem-in-autocomplete	Y	mid	info	Academics & Research / Labs & Advisor Selection	medium.com, dcard.tw, gamer.com.tw	AIO, forum, UGC	多談卡位焦慮與廣寄信策略，缺備取生面談時如何展現研究潛力與誠意	B
+中央資管 跨選 資工 課程	gemini-only	P	mid	compare	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	僅列理論課程名稱與上限提醒，缺乏資管生實際跨修AI與深度學習的平衡建議	B
+中央資管 畢業論文 英文撰寫	gemini-only	P	mid	info	Academics & Research / Thesis & Graduation	ncu.edu.tw, oryn.tw, maiyajiaoan.com	AIO	僅轉述全校條例以中文為原則，缺投稿國際期刊型實驗室寫英文論文的好處	B
+中央資管 指導教授 更換	stem-in-autocomplete	N	mid	info	Academics & Research / Labs & Advisor Selection	ncu.edu.tw, ntsu.edu.tw, dcard.tw	AIO, forum	已有系網互動準則與終止書表單規範，行政程序應以系辦公告為準	B
+中央資管 統計學 邱信瑜	gemini-only	Y	easy	info	Academics & Research / Faculty	ifalab-ncu.com, ncu.edu.tw, 1111opt.com.tw	AIO, forum, UGC	論壇偏給分與考試難易討論，未說明統計學如何銜接計量與資料科學研究	B
+中央資管 Python 課程	gemini-only	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, collego.edu.tw, ncuai.com	AIO	搜尋混入大量ERP中心付費推廣班，未清楚介紹資管系內Python到AI進階路徑	B
+中央資管 論文計畫書 發表會	stem-in-autocomplete	P	easy	info	Academics & Research / Thesis & Graduation	yuntech.edu.tw, ncu.edu.tw	AIO	僅見零星獲獎公告與他校法規混入，缺計畫書口試準備節點與評審重點	B
+中央資管 在職專班 論文	stem-in-autocomplete	N	mid	info	Academics & Research / Thesis & Graduation	ncl.edu.tw, nycu.edu.tw, ncu.edu.tw	AIO	屬在職專班修業規定與圖書館檢索範圍，由系辦提供官方文件最準確	B
+中央資管 商業智慧 課程	gemini-only	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw, 1111opt.com.tw, ntub.edu.tw	AIO	僅列課程大綱與學分學程清單，未說明與金融數據分析及AI應用的差異	B
+中央資管 金融科技 出路	gemini-only	Y	mid	info	Academics & Research / FinTech & Quant	daso.com.tw, dcard.tw	AIO, forum	多為補習班或泛泛職缺列舉，缺真實實驗室學長姐進入科技與金融業的去向	B
+中央資管 碩士 必選修 學程	stem-in-autocomplete	P	mid	info	Academics & Research / Curriculum & Courses	ncu.edu.tw	AIO	僅列管理與系統學程科目表，未說明如何兼顧必修與實驗室研究主軸	B
+NCU information management curriculum	stem-in-autocomplete	P	mid	info	Academics & Research / English Queries	ncu.edu.tw	AIO	系網英文介紹偏概要，缺給外籍生與交換生的具體選課與研究搭配指引	B
+NCU IM master thesis	gemini-only	P	mid	info	Academics & Research / English Queries	nycu.edu.tw, ncu.edu.tw, overleaf.com	AIO	僅連結論文系統與Overleaf模板，缺英文撰寫碩士論文的研究主題範例	B
+NCU information management research areas	stem-in-autocomplete	Y	mid	info	Academics & Research / English Queries	ncu.edu.tw	AIO	官網英文分類較傳統，未能突顯近年FinTech、XAI與LLM等前沿實驗室成果	B
+Hsin-Yu Chiu NCU	gemini-only	Y	easy	nav	Academics & Research / English Queries	google.com, ncu.edu.tw, ifalab-ncu.com	AIO	英文資料分散於系網與個人站，缺乏針對國際學生申請實驗室的英文FAQ	B
+NCU IM AI data science lab	gemini-only	Y	easy	info	Academics & Research / English Queries	ifalab-ncu.com, buglenewsnet.com, google.com	AIO	結果混入資工與工管所實驗室，需更清楚的資管系AI與金融數據實驗室定位	B
+NCU information management EMI courses	stem-in-autocomplete	P	easy	info	Academics & Research / English Queries	ncu.edu.tw	AIO	僅列EMI課表名稱，缺乏國際生修課負荷與全英語研究環境的真實描述	B
+NCU IM advisor selection lab	gemini-only	Y	easy	info	Academics & Research / English Queries	ncu.edu.tw, dcard.tw, moe.edu.tw	AIO, forum	英文搜尋仍高度依賴中文論壇轉譯，缺乏給外籍或英語使用者的選室流程指南	B
+中央資管 碩士 指導教授 名額	stem-in-autocomplete	N	mid	info	Academics & Research / Labs & Advisor Selection	ncu.edu.tw	AIO	系網僅公告總量管制原則與開放加收名單，未說明各領域年度實際剩餘彈性	B
+中央資管 實驗室 一定要進嗎	stem-in-autocomplete	P	mid	info	Academics & Research / Labs & Advisor Selection	ncu.edu.tw, 1111opt.com.tw, dcard.tw	AIO, forum	僅說明碩士需找指導教授寫論文，未比較大學部進實驗室與畢業專題的差別	B
+中央資管 可解釋AI XAI 金融	gemini-only	Y	easy	info	Academics & Research / FinTech & Quant	cio.com.tw, ncu.edu.tw, cathayholdings.com	AIO	結果多為金管會指引與金控新聞，未見中央資管實驗室在XAI資產定價的實作	B
+中央資管 研究生 實習 可以嗎	gemini-only	Y	mid	info	Academics & Research / Grad Life & Projects	ncu.edu.tw, 1111.com.tw	AIO	僅知需指導教授同意且可抵3學分，缺實習與兩年畢業、論文進度如何取捨	B
+NCU Department of Information Management lab list	gemini-only	P	easy	nav	Academics & Research / English Queries	google.com, moe.edu.tw, ncu.edu.tw	AIO	系網無正式英文實驗室清單，搜尋引擎只能回退抓取教育部師資專長頁	B
+中央資管 出路 薪水	stem-in-autocomplete	P	hard	info	就業出路與薪水	sir.tw, jobsalary.com.tw, 104.com.tw	AIO, forum	缺乏碩士各細分實驗室研究方向對應的實際起薪與FinTech職缺案例	C
+中央資管 畢業 出路	gemini-only	P	hard	info	就業出路與薪水	dcard.tw, daso.com.tw, sir.tw	AIO, forum	多為籠統職務列舉，缺乏近年AI與金融數據方向畢業生真實去向	C
+中央資管 研究所 出路	stem-in-autocomplete	P	hard	info	就業出路與薪水	daso.com.tw, 1111.com.tw, ncu.edu.tw	AIO, forum	少見不同研究主題（如FinTech、實證財務AI）如何銜接特定產業的細節	C
+中央資管 碩士 起薪 年薪	stem-in-autocomplete	P	mid	info	就業出路與薪水	ncu.edu.tw, daso.com.tw, dcard.tw	AIO, forum	缺少第一手應屆畢業生技術能力（Python/ML/計量）與薪資區間的對照	C
+中央資管 台積電 IT	gemini-only	Y	mid	info	就業出路與薪水	dcard.tw, ncu.edu.tw, medium.com	AIO, forum	缺乏從非純資工實驗室進入半導體IT或研替所需的具體專題與技能建議	C
+中央資管 金融業 出路	gemini-only	Y	mid	info	就業出路與薪水	cathayholdings.com, unews.com.tw, 104.com.tw	AIO	未詳述資管背景進金控數數發、量化或FinTech團隊與純財金系的競爭差異	C
+中央資管 軟體工程師	gemini-only	P	mid	info	就業出路與薪水	dcard.tw, collego.edu.tw, 104.com.tw	AIO, forum	缺乏實驗室專案如何補強後端/ML工程能力以通過純軟或研發面試的實例	C
+中央資管 實習 機會	stem-in-autocomplete	Y	mid	info	就業出路與薪水	ncu.edu.tw	AIO	僅見系辦徵才公告，缺乏碩士班在學期間實習與論文進度如何兼顧的規範說明	C
+中央資管 校友 評價	gemini-only	P	mid	info	就業出路與薪水	dcard.tw, gvm.com.tw, 104.com.tw	AIO, forum	缺乏具名且可驗證的近期碩士校友職涯追蹤與產學連結案例	C
+中央大學 資管系 好找工作嗎	gemini-only	P	hard	info	就業出路與薪水	dcard.tw, 104.com.tw, collego.edu.tw	AIO, forum	偏重大學部概括心得，少見針對跨考碩士生就業競爭力的真實評估	C
+中央資管 大數據 碩士班 出路	gemini-only	Y	mid	info	就業出路與薪水	daso.com.tw, sir.tw, tkb.com.tw	AIO, forum	補習班文居多，缺乏金融大數據、時間序列與GenAI實戰出路的具體說明	C
+中央資管 金融科技 實驗室	gemini-only	Y	easy	info	實驗室與金融科技	ifalab-ncu.com, ncu.edu.tw, google.com	AIO	已可直達IFA Lab，但可再補充近期研究題目範例、必備先修技能與招生Q&A	C
+中央資管哪個實驗室做金融科技	gemini-only	Y	easy	info	實驗室與金融科技	ifalab-ncu.com, ncu.edu.tw	AIO	AI已直接點名IFA Lab，缺點是尚未有專頁對比資管FinTech與純財金研究的差異	C
+中央資管 邱信瑜 實驗室 評價	gemini-only	Y	easy	info	實驗室與金融科技	ifalab-ncu.com, ncu.edu.tw, dcard.tw	AIO, forum	論壇多為大學部修課評價，缺乏研究生日常meeting、指導風格與題目自由度細節	C
+ifalab ncu	gemini-only	Y	easy	nav	實驗室與金融科技	ifalab-ncu.com	AIO	中文新生常見的跨領域招生流程、預先聯繫信件格式與專案作品集要求尚可補齊	C
+中央資管 研究所 值得讀嗎	stem-in-autocomplete	Y	mid	info	排名與評價	blogspot.com, 1111.com.tw, 1111opt.com.tw	AIO, forum	缺少從「兩年機會成本vs.跨域訓練報酬」出發的第一手實驗室觀點分析	C
+中央資管 排名	autocomplete	N	hard	info	排名與評價	blogspot.com, youtube.com, tkblearning.com.tw	AIO, video, forum	多偏重入學分數或補習班熱度，缺乏學術期刊產出與跨域研究能量脈絡	C
+中央資管 台灣 排名	gemini-only	N	hard	info	排名與評價	dcard.tw, daso.com.tw, tkbgo.com.tw	AIO, forum	各榜單梯隊說法不一，缺少客觀指標（產學、研究產出、國際評比）整理	C
+中央資管 Dcard	autocomplete	P	hard	nav	就讀心得與畢業	dcard.tw, youtube.com	AIO, forum, video	論壇資訊零散且多匿名情緒文，缺乏系統化、具名負責的研究所真實日常	C
+中央資管 研究所 Dcard	stem-in-autocomplete	P	hard	nav	就讀心得與畢業	dcard.tw	AIO, forum	新生找教授資訊不透明，缺乏實驗室公開透明的期待與訓練標準說明	C
+中央資管 PTT	autocomplete	P	hard	nav	就讀心得與畢業	pttweb.cc, moptt.tw	AIO, forum	PTT貼文年份偏舊，未能反映近年AI、GenAI與FinTech研究與就業趨勢	C
+中央資管 心得	gemini-only	Y	mid	info	就讀心得與畢業	104.com.tw, medium.com, youtube.com	AIO, video, forum	多聚焦考研或大學部社團生活，缺乏「從進Lab到口試畢業」的完整碩班紀錄	C
+中央資管 準時畢業	gemini-only	Y	mid	info	就讀心得與畢業	ncu.edu.tw, dcard.tw, moe.edu.tw	AIO, forum	只說「看指導教授」，缺乏跨考生補修學分與碩二口試時程如何排程的實務經驗	C
+中央資管 風氣 Loading	gemini-only	Y	mid	info	就讀心得與畢業	dcard.tw, youtube.com, ncu.edu.tw	AIO, forum, video	僅提及碩一必修重，缺乏每週實驗室meeting頻率、程式工作量與研究節奏說明	C
+中央資管 好讀嗎	gemini-only	P	mid	info	就讀心得與畢業	104.com.tw, 1111.com.tw, dcard.tw	AIO, forum	偏重高中生選系視角，未針對跨領域研究生（商管轉資管）的學習曲線說明	C
+中央資管 跨考 好上嗎	gemini-only	P	mid	info	就讀心得與畢業	get.com.tw, dcard.tw, pallas-interview.com	AIO, forum	多談筆試技巧，缺乏錄取後跨考生如何快速銜接Python、資料處理與實證研究	C
+中央資管 企業最愛	gemini-only	N	hard	info	排名與評價	cheers.com.tw, udn.com, youtube.com	AIO, video	僅見全校綜合排名，缺乏資管系所產學與金融/科技業招募偏好細節	C
+中央資管 碩士 評價	stem-in-autocomplete	P	mid	info	排名與評價	dcard.tw, 1111.com.tw, 104.com.tw	AIO, forum	缺乏近期AI與FinTech浪潮下中央資管碩士訓練與實務接軌度的具體案例	C
+台灣 資管研究所 排名	gemini-only	N	hard	info	排名與評價	blogspot.com, daso.com.tw, pttweb.cc	AIO, forum	補習班依報考人數排序，缺乏各校專攻領域（如FinTech、AI、ERP）對照	C
+中央資管 vs 政大資管	gemini-only	P	mid	compare	校際比較	dcard.tw, pttweb.cc, disp.cc	AIO, forum	常簡化為「政大金融、中央資工向」，忽略中央資管亦有專攻FinTech與實證財務的Lab	C
+中央資管 vs 台大資管	gemini-only	N	mid	compare	校際比較	dcard.tw, ncu.edu.tw, daso.com.tw	AIO, forum	幾乎全以校名與台北實習便利性定論，缺乏特定研究子領域師資與訓練密度比較	C
+中央資管 vs 成大資管	gemini-only	P	mid	compare	校際比較	youtube.com, dcard.tw, daso.com.tw	AIO, video, forum	多停留在四大vs四中與南北生活比較，缺乏實驗室研究產出與北部FinTech連結分析	C
+中央資管 vs 中山資管	gemini-only	P	mid	compare	校際比較	youtube.com, dcard.tw, ioh.tw	AIO, video, forum	常討論環境與交換名額，缺乏兩校在資管AI與金融科技研究資源的實質比較	C
+中央資管 vs 交大資管	gemini-only	P	mid	compare	校際比較	youtube.com, daso.com.tw, blogspot.com	AIO, video, forum	著重純軟/電資光環差異，缺乏對想兼顧財務金融與AI應用的研究生選校分析	C
+中央資管 vs 交大資財	gemini-only	Y	mid	compare	校際比較	dcard.tw, nycu.edu.tw, collego.edu.tw	AIO, forum	對FinTech志向學生極關鍵，但網路多只比較大學部課程而缺研究所FinTech路線比較	C
+中央資管 vs 清大資應	gemini-only	P	mid	compare	校際比較	dcard.tw, moptt.tw	AIO, forum	多強調資工定位與選教授風險，缺乏資管跨域商業/金融應用場景的差異分析	C
+中央資管 vs 清大計財	gemini-only	Y	mid	compare	校際比較	dcard.tw, collego.edu.tw, unews.com.tw	AIO, forum	將資管簡化為寫系統而忽略資管也能做資產定價、行為財務與量化AI研究	C
+中央資管 vs 中興資管	gemini-only	P	easy	compare	校際比較	youtube.com, 1111.com.tw, ncu.edu.tw	AIO, video, forum	缺乏北部實習/金融總部通勤可近性與研究主題細分的比較	C
+中央資管 vs 中正資管	gemini-only	N	easy	compare	校際比較	dcard.tw, pttweb.cc, youtube.com	AIO, forum, video	多比較地理位置與校名熱度，缺乏實驗室產學與北部科技/金融業銜接度數據	C
+中央資管 vs 中央資工	gemini-only	P	mid	compare	校際比較	dcard.tw, unews.com.tw, collego.edu.tw	AIO, forum	偏重大學部選系，缺乏研究所階段「資管做AI應用/FinTech vs 資工做底層」的選組建議	C
+中央資管 中山資管 怎麼選	gemini-only	P	mid	compare	校際比較	dcard.tw, youtube.com, pixnet.net	AIO, forum, video	缺乏針對未來想進雙北金融業或竹科IT者的實習通勤與校友網絡實務對比	C
+中央資管 成大資管 研究所 比較	gemini-only	P	mid	compare	校際比較	dcard.tw, 1111.com.tw	AIO, forum	只比較必修學分數與四大光環，未說明如何依研究主題與實習規劃做最後取捨	C
+中央大學 宿舍 研究所 費用	gemini-only	N	mid	info	校園生活與宿舍	ncu.edu.tw	AIO	官方表格完整但分散，缺乏對比曦望居與校外中壢租屋含水電的實質花費試算	C
+中央大學 研究所 宿舍 抽籤	gemini-only	N	mid	transactional	校園生活與宿舍	ncu.edu.tw, dcard.tw	AIO, forum	官網條文繁瑣，缺乏新生從學籍登錄、抽籤中籤率體感到候補備案的懶人包	C
+中央大學 宿舍 環境 Dcard	gemini-only	P	mid	info	校園生活與宿舍	dcard.tw	AIO, forum	討論偏重女二/女四大學部宿舍，缺乏管院研究生常用宿舍（如曦望居、男5）最新實況	C
+中央大學 租屋 中壢	gemini-only	P	hard	info	校園生活與宿舍	nfu.edu.tw, 591.com.tw, ncu.edu.tw	AIO, forum	僅列租屋平台與安全名冊，缺乏研究生通勤管院/實驗室的熱門路段與租金行情	C
+中央大學 生活機能 美食	gemini-only	N	hard	info	校園生活與宿舍	jfsblog.com, dcard.tw, ncu.edu.tw	AIO, forum	多為觀光或大學部食記，缺乏研究生日常在管院周邊快速用餐與自習空間推薦	C
+中央大學 到台北 通勤	gemini-only	P	mid	info	校園生活與宿舍	ncu.edu.tw, nkut.edu.tw, dcard.tw	AIO, forum	列有9025A、高鐵172/173與台鐵方案，缺乏碩二生每週2–3天台北實習的實際體感與成本	C
+中央大學 附近 交通 公車	gemini-only	N	mid	info	校園生活與宿舍	nkut.edu.tw, ncu.edu.tw, asia.edu.tw	AIO	僅列132/133/172/173路線，缺乏尖峰時段候車狀況與無機車研究生生活建議	C
+中壢 生活費 一個月	gemini-only	P	mid	info	校園生活與宿舍	dcard.tw, udn.com, gamer.com.tw	AIO, forum	數據混雜上班族與大學生，缺乏研究生扣掉宿舍/租屋與RA/TA津貼後的收支估算	C
+中央大學 校園 環境 評價	gemini-only	P	mid	info	校園生活與宿舍	gvm.com.tw, dailyview.tw, dcard.tw	AIO, forum	多為校園風景與氣候吐槽，缺乏管院與資管系館周邊研究空間的實際環境介紹	C
+中央大學 研究所 生活 Dcard	gemini-only	P	mid	info	校園生活與宿舍	dcard.tw	AIO, forum	常流於「生活圈變小」的焦慮文，缺乏有制度的實驗室社群與研討活動實例	C
+中央大學 女研14舍 男5舍	gemini-only	N	mid	info	校園生活與宿舍	ncu.edu.tw, universitymeow.com.tw, wikipedia.org	AIO, forum	多為校史或外觀介紹，缺乏最新整修後研究生實際入住的空間與網路體驗	C
+中央大學 曦望居 評價	gemini-only	P	mid	info	校園生活與宿舍	high.edu.tw, google.com, dcard.tw	AIO, forum, video	集中於2022啟用初期負評，缺乏近年穩定營運後對管院研究生的真實便利性評價	C
+中央大學 研究所 學費 學雜費	gemini-only	N	mid	info	學費與獎助學金	ncu.edu.tw, scribd.com	AIO	基數與學分費規定正確但容易與一般管院混淆（資管屬工/資電費率約13,310元），易看錯	C
+中央資管 學分費 多少	stem-in-autocomplete	N	easy	info	學費與獎助學金	ncu.edu.tw, scribd.com	AIO	一般生每學分1,570元與在職專班費率混雜，缺少兩年總學費試算表	C
+中央大學 研究所 獎學金	gemini-only	N	hard	info	學費與獎助學金	ncu.edu.tw, ppnet.tw	AIO	多列校級辦法條文，缺乏新生實際能申請到的總額與管院/系所名額透明度	C
+中央資管 獎學金	gemini-only	P	mid	info	學費與獎助學金	ncu.edu.tw, nsysu.edu.tw	AIO	有列出甄試前三名與書卷獎金額，但缺乏與RA/TA併用時的總資助規劃說明	C
+中央大學 研究生 助學金	gemini-only	N	mid	info	學費與獎助學金	ncu.edu.tw, ppnet.tw	AIO	只有校規原則（70%以上助學金與資格限制），缺乏各系所實際核發金額與工時期待	C
+中央大學 TA 助教 薪水	gemini-only	P	mid	info	學費與獎助學金	ncu.edu.tw, dcard.tw, conf.asia	AIO, forum	僅見法規上限（碩士最高15,000元/月），未說明資管系實務上每門課TA實際領多少與工作量	C
+中央大學 RA 研究助理 薪水	gemini-only	P	mid	info	學費與獎助學金	ncu.edu.tw, scribd.com	AIO	列出專任樓地板41,500元與兼任上限42,000元，但缺乏資管實驗室碩士兼任RA常見區間	C
+中央資管 國科會 計畫 薪水	gemini-only	Y	easy	info	學費與獎助學金	ncu.edu.tw, utaipei.edu.tw, scu.edu.tw	AIO	僅見一般國科會與他校標準，缺乏中央資管執行國科會計畫時對碩士生的實際津貼與訓練內容	C
+中央大學 碩士 獎學金 申請	gemini-only	N	mid	transactional	學費與獎助學金	ncu.edu.tw, scribd.com, ppnet.tw	AIO, forum	資訊分散在註冊組、生輔組與系辦，缺乏從錄取到入學前必看的時間軸清單	C
+中央資管 產學合作 津貼	gemini-only	Y	easy	info	學費與獎助學金	ncu.edu.tw	AIO	僅見全校性實習與企業獎學金公告，缺乏資管實驗室產學案如何支薪與累積履歷的實例	C
+NCU Information Management ranking	stem-in-autocomplete	P	mid	info	英文長尾	dcard.tw, tkblearning.com.tw, edurank.org	AIO, forum	英文結果混入中文論壇與通用世界排名，缺乏資管系研究領域與FinTech專長的英文介紹	C
+National Central University MIS graduate career	gemini-only	P	easy	info	英文長尾	ncu.edu.tw, sir.tw, 104.com.tw	AIO, forum	多靠中文網站翻譯支撐，缺乏針對國際生或外商招募者的英語系友職涯案例頁面	C
+NCU IM Taiwan reputation	gemini-only	P	easy	info	英文長尾	ncu.edu.tw, csti.tw, my-university.pro	AIO	多只談中大整體理工聲譽，缺乏管理學院與資管AI/FinTech研究亮點的英文實證	C
+NCU dormitory graduate cost	gemini-only	N	easy	info	英文長尾	ncu.edu.tw	AIO	雖引用中大官方費用表，但缺乏英文版的宿舍房型體驗與管院通勤距離說明	C
+NCU Taiwan tuition fee graduate	gemini-only	N	mid	info	英文長尾	taiwanstudy.in, ncu.edu.tw, topuniversities.com	AIO	多引第三方留學網站或IMBA收費，缺乏資管碩士英語/雙語申請者的明確費率整理	C
+National Central University scholarship graduate	gemini-only	P	mid	info	英文長尾	ncu.edu.tw, nccu.edu.tw, icdf.org.tw	AIO, video	偏重OIA外籍生獎學金與政府獎學金，缺乏實驗室RA補助（advisor funding）說明	C
+中央資管	autocomplete	?			(autocomplete only)				S
+中央資管所	autocomplete	?			(autocomplete only)				S
+中央資管分數	autocomplete	?			(autocomplete only)				S
+中央資管推甄	autocomplete	?			(autocomplete only)				S
+中央資管所dcard	autocomplete	?			(autocomplete only)				S
+中央資管所考古題	autocomplete	?			(autocomplete only)				S
+中央資管借教室	autocomplete	?			(autocomplete only)				S
+中央資管 老師	autocomplete	?			(autocomplete only)				S
+中央資管 必修	autocomplete	?			(autocomplete only)				S
+中央資管 許文錦	autocomplete	?			(autocomplete only)				S
+中央資管 考古題	autocomplete	?			(autocomplete only)				S
+中央資管 陳以錚	autocomplete	?			(autocomplete only)				S
+中央資管 轉學考	autocomplete	?			(autocomplete only)				S
+中央資管 分科	autocomplete	?			(autocomplete only)				S
+中央資管 分科分數	autocomplete	?			(autocomplete only)				S
+中央資管 出路	autocomplete	?			(autocomplete only)				S
+中央資管 電話	autocomplete	?			(autocomplete only)				S
+中央資管 大學問	autocomplete	?			(autocomplete only)				S
+中央資管 推甄 dcard	autocomplete	?			(autocomplete only)				S
+中央資管 教授 dcard	autocomplete	?			(autocomplete only)				S
+中央資管 英文	autocomplete	?			(autocomplete only)				S
+中央資管 胡雅涵	autocomplete	?			(autocomplete only)				S
+中央資管 erp	autocomplete	?			(autocomplete only)				S
+中央資管 五年一貫	autocomplete	?			(autocomplete only)				S
+中央資管 評價	autocomplete	?			(autocomplete only)				S
+中央資管 放榜	autocomplete	?			(autocomplete only)				S
+中央資管 研究所	autocomplete	?			(autocomplete only)				S
+中央資管 課程	autocomplete	?			(autocomplete only)				S
+中央資管 考古	autocomplete	?			(autocomplete only)				S
+中央資管 個申	autocomplete	?			(autocomplete only)				S
+中央資管 系辦	autocomplete	?			(autocomplete only)				S
+中央資管 面試	autocomplete	?			(autocomplete only)				S
+中央資管 學測分數	autocomplete	?			(autocomplete only)				S
+中央資管 學測	autocomplete	?			(autocomplete only)				S
+中央資管 學分	autocomplete	?			(autocomplete only)				S
+中央資管 實習	autocomplete	?			(autocomplete only)				S
+中央資管 學分班	autocomplete	?			(autocomplete only)				S
+中央資管 學院	autocomplete	?			(autocomplete only)				S
+中央資管 修課	autocomplete	?			(autocomplete only)				S
+中央資管 論文	autocomplete	?			(autocomplete only)				S
+中央資管 劉子源	autocomplete	?			(autocomplete only)				S
+中央資管 繁星	autocomplete	?			(autocomplete only)				S
+中央資管 碩士	autocomplete	?			(autocomplete only)				S
+中央資管 薪水	autocomplete	?			(autocomplete only)				S
+中央資管 選修	autocomplete	?			(autocomplete only)				S
+中央資管 選課	autocomplete	?			(autocomplete only)				S
+中央資管 政大資科	autocomplete	?			(autocomplete only)				S
+中央資管 指導教授	autocomplete	?			(autocomplete only)				S
+中央資管 申請	autocomplete	?			(autocomplete only)				S
+中央資管 指導教授同意書	autocomplete	?			(autocomplete only)				S
+中央資管 台科資管	autocomplete	?			(autocomplete only)				S
+中央資管 特殊選才	autocomplete	?			(autocomplete only)				S
+中央資管 陳奕明	autocomplete	?			(autocomplete only)				S
+中央資管 陳彥良	autocomplete	?			(autocomplete only)				S
+中央資管 在職專班	autocomplete	?			(autocomplete only)				S
+中央資管 在職	autocomplete	?			(autocomplete only)				S
+中央資管 推甄面試	autocomplete	?			(autocomplete only)				S
+中央資管 考試	autocomplete	?			(autocomplete only)				S
+中央資管 考試報名	autocomplete	?			(autocomplete only)				S
+中央資管 考科	autocomplete	?			(autocomplete only)				S
+中央資管 教室預約	autocomplete	?			(autocomplete only)				S
+中央資管 教室借用	autocomplete	?			(autocomplete only)				S
+中央資管 課表	autocomplete	?			(autocomplete only)				S
+中央資管 畢業門檻	autocomplete	?			(autocomplete only)				S
+中央資管 畢業學分	autocomplete	?			(autocomplete only)				S
+中央資管 備取	autocomplete	?			(autocomplete only)				S
+中央資管 備審	autocomplete	?			(autocomplete only)				S
+中央資管 研究室	autocomplete	?			(autocomplete only)				S
+中央資管 簡章	autocomplete	?			(autocomplete only)				S
+中央資管 轉學	autocomplete	?			(autocomplete only)				S
+中央資管 雙主修	autocomplete	?			(autocomplete only)				S
+中央資管所考試	autocomplete	?			(autocomplete only)				S
+中央資管所簡章	autocomplete	?			(autocomplete only)				S
+中央資管所推甄	autocomplete	?			(autocomplete only)				S
+中央資管所考古	autocomplete	?			(autocomplete only)				S
+中央資管所考古題解答	autocomplete	?			(autocomplete only)				S
+中央資管所推甄116	autocomplete	?			(autocomplete only)				S
+中央資管所報名	autocomplete	?			(autocomplete only)				S
+中央資管所 考科	autocomplete	?			(autocomplete only)				S
+中央資管所 課程	autocomplete	?			(autocomplete only)				S
+中央資管所 推薦信	autocomplete	?			(autocomplete only)				S
+中央資管所 教授	autocomplete	?			(autocomplete only)				S
+中央資管所 出路	autocomplete	?			(autocomplete only)				S
+中央資管所 放榜	autocomplete	?			(autocomplete only)				S
+中央資管所 報名人數	autocomplete	?			(autocomplete only)				S
+中央資管所 面試	autocomplete	?			(autocomplete only)				S
+中央資管所 修課	autocomplete	?			(autocomplete only)				S
+中央資管所 在職	autocomplete	?			(autocomplete only)				S
+中央資管所 在職專班	autocomplete	?			(autocomplete only)				S
+中央資管所 推甄dcard	autocomplete	?			(autocomplete only)				S
+中央資管所 錄取分數	autocomplete	?			(autocomplete only)				S
+中央資管所 備取	autocomplete	?			(autocomplete only)				S
+中央大學資管系系辦	autocomplete	?			(autocomplete only)				S
+中央資管碩士畢業門檻	autocomplete	?			(autocomplete only)				S
+中央資管碩士考試	autocomplete	?			(autocomplete only)				S
+中央資管碩士推甄	autocomplete	?			(autocomplete only)				S
+中央資管碩士在職專班	autocomplete	?			(autocomplete only)				S
+ncu im	autocomplete	?			(autocomplete only)				S
+ncu imba	autocomplete	?			(autocomplete only)				S
+imba ncu taiwan	autocomplete	?			(autocomplete only)				S
+ncu information management	autocomplete	?			(autocomplete only)				S
+national central university information management	autocomplete	?			(autocomplete only)				S
+national central university department of information management	autocomplete	?			(autocomplete only)				S
+資管所 推薦	autocomplete	?			(autocomplete only)				S
+中央資管分數 分科	autocomplete	?			(autocomplete only)				S

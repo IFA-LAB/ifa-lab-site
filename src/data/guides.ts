@@ -1,0 +1,215 @@
+import type { Bi } from '@/i18n/ui';
+
+/**
+ * Guide pages for prospective NCU IM master's students (/<lang>/guide/<slug>/).
+ * Built from the 2026-12-13 keyword map (docs/seo/keyword-map-2026-12-13.tsv): each page answers one cluster of
+ * real searches (Google autocomplete) with what the lab knows first-hand, and links the department's documents
+ * for the rules. Department facts carry their source; lab facts come from member data or were approved by the owner.
+ * Linked from the footer and the join page, not the main nav.
+ */
+
+export const IM_COURSE_TABLE_115 =
+  'https://im.mgt.ncu.edu.tw/download/newpost/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%85%A5%E5%AD%B8%E9%81%A9%E7%94%A8-%E8%B3%87%E7%AE%A1%E7%B3%BB%E7%A2%A9%E5%A3%AB%E7%8F%AD%E5%BF%85%E4%BF%AE%E5%8F%8A%E9%81%B8%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8-v1150609.pdf';
+
+// Department rules are from the NCU IM master's regulations (2025-06-18 version) and the course table for 115 entrants (v1150609);
+// the lab-side pace (when topics settle, internships) was approved by the owner on 2026-11-27.
+export const road: { when: Bi; t: Bi; d: Bi; rule?: Bi }[] = [
+  { when: { zh: 'M0 · 入學前', en: 'M0 · Before you start' }, t: { zh: '先認識、先補課', en: 'Meet us, fill the gaps' },
+    d: { zh: '來 712 聊聊，讀幾篇學長姐的碩論。資管所的先修是資料庫管理、系統分析與設計；管理組另要經濟、會計、統計三選二，資訊系統組要程式設計 6 學分和資料結構 3 學分。沒修過的要先排進課表。', en: 'Visit Room 712 and read a few past theses. The department (not the lab) sets the prerequisites: database management and systems analysis & design for everyone; two of economics, accounting and statistics for the management track; 6 credits of programming and 3 of data structures for the information systems track. Plan in any you have not taken.' },
+    rule: { zh: '先修課不列入畢業學分', en: 'Prerequisites do not count toward the degree' } },
+  { when: { zh: 'M1 · 上學期', en: 'M1 · Fall' }, t: { zh: '修課，跟著開會', en: 'Courses and weekly meetings' },
+    d: { zh: '修第一學期的所必修（軟體工程、管理資訊系統）和組必修，先聽學長姐報告，從一個小資料集開始動手。畢業學分：管理組 33、資訊系統組 30。', en: 'Take the first-semester core courses (software engineering, management information systems) and your track’s required courses, sit in on the weekly meeting, and start on a small dataset. Credits to graduate: 33 on the management track, 30 on the information systems track.' },
+    rule: { zh: '學分抵免在第一或第二學期辦', en: 'Credit transfer: first or second semester only' } },
+  { when: { zh: 'M1 · 下學期', en: 'M1 · Spring' }, t: { zh: '定下題目', en: 'Settle on a topic' },
+    d: { zh: '修研究方法；選定研究領域和題目，讀文獻、跑第一版實驗。暑假可以去實習，學長姐去過台積電、工研院。', en: 'Take research methods; pick an area and a topic, read the literature and run a first experiment. The summer is open for internships; past members interned at TSMC and ITRI.' },
+    rule: { zh: '開學第二週結束前交論文指導同意書', en: 'Advisor agreement due by the end of week 2' } },
+  { when: { zh: 'M2 · 上學期', en: 'M2 · Fall' }, t: { zh: '做實驗、開始寫', en: 'Experiments and writing' },
+    d: { zh: '修管理溝通；完成主要實驗，開始寫論文，輪到自己報告進度。有興趣的話可以把成果整理成工作論文。', en: 'Take management communication; finish the main experiments and start writing; now you report at the meeting. If it works out, the results can become a working paper.' },
+    rule: { zh: '碩士班進修英文一學年，70 分以上才能申請口試', en: 'One year of graduate English, 70 or above, before the defense' } },
+  { when: { zh: 'M2 · 下學期', en: 'M2 · Spring' }, t: { zh: '口試、畢業', en: 'Defend and graduate' },
+    d: { zh: '修書報研討；交論文初稿、論文比對報告和學術倫理課程證明，申請口試；口試委員 3–5 位，三分之一以上來自校外。', en: 'Take the seminar course; submit the draft, a similarity report and the research-ethics course record to apply for the defense; the committee has 3–5 members, at least a third from outside NCU.' },
+    rule: { zh: '在校曆規定的期限內申請口試', en: 'Apply by the deadline in the academic calendar' } },
+];
+
+export type GuideSlug = 'two-years' | 'choosing-a-lab';
+export const guideSlugs: GuideSlug[] = ['two-years', 'choosing-a-lab'];
+
+/** Footer / cross-link labels. */
+export const guideNav: Record<GuideSlug, Bi> = {
+  'two-years': { zh: '碩士兩年怎麼畢業', en: 'Finishing the master’s in two years' },
+  'choosing-a-lab': { zh: '中央資管實驗室怎麼選', en: 'Choosing a lab at NCU IM' },
+};
+
+export const IM_FACULTY = 'https://im.mgt.ncu.edu.tw/teacher';
+/** 碩士班研究生修業辦法, 114.06.18 教務會議核備, applies from AY 114 (checked 2026-12-13). */
+export const IM_REGS = 'https://im.mgt.ncu.edu.tw/download/course/rules/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E8%B3%87%E8%A8%8A%E7%AE%A1%E7%90%86%E5%AD%B8%E7%B3%BB%E7%A2%A9%E5%A3%AB%E7%8F%AD%E7%A0%94%E7%A9%B6%E7%94%9F%E4%BF%AE%E6%A5%AD%E8%BE%A6%E6%B3%95(%E4%BF%AE%E6%AD%A3%E5%BE%8C).pdf';
+/** 精進學位論文品質實施要點 (113.10.01): similarity limits and advising quota. */
+export const IM_THESIS_QUALITY = 'https://im.mgt.ncu.edu.tw/download/course/rules/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E8%B3%87%E8%A8%8A%E7%AE%A1%E7%90%86%E5%AD%B8%E7%B3%BB%E7%B2%BE%E9%80%B2%E5%AD%B8%E4%BD%8D%E8%AB%96%E6%96%87%E5%93%81%E8%B3%AA%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E-1131001%E9%99%A2%E5%8B%99%E6%9C%83%E8%AD%B0%E5%AF%A9%E8%AD%B0%E9%80%9A%E9%81%8E.pdf';
+/** 研究生決定指導教授時間辦法 (112.1.10). */
+export const IM_ADVISOR_DEADLINE = 'https://im.mgt.ncu.edu.tw/download/newpost/%E8%B3%87%E7%AE%A1%E7%B3%BB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%B1%BA%E5%AE%9A%E6%8C%87%E5%B0%8E%E6%95%99%E6%8E%88%E6%99%82%E9%96%93%E8%BE%A6%E6%B3%951120110.pdf';
+export const IM_RULES_PAGE = 'https://im.mgt.ncu.edu.tw/course/rule';
+export const NCU_ETD = 'https://etd.lib.ncu.edu.tw/';
+export const NCU_IR = 'https://ir.lib.ncu.edu.tw/';
+
+type Row = Bi[];
+export type Block =
+  | { kind: 'text'; id: string; h: Bi; p: Bi[] }
+  | { kind: 'table'; id: string; h: Bi; head: Row; rows: Row[]; note?: Bi }
+  | { kind: 'list'; id: string; h: Bi; items: { t: Bi; d?: Bi; url?: string }[]; ordered?: boolean; p?: Bi[] }
+  | { kind: 'road'; id: string; h: Bi }
+  | { kind: 'grads'; id: string; h: Bi; p?: Bi[] };
+
+export type Guide = {
+  title: Bi;
+  description: Bi;
+  h1: Bi;
+  /** The answer, first: what a search result or an AI answer should quote. */
+  lede: Bi;
+  blocks: Block[];
+  faq: { q: Bi; a: Bi }[];
+  sources: { t: Bi; url: string }[];
+  /** Date the department facts were last checked against the sources. */
+  verified: string;
+};
+
+const IFA_EMAIL = 'hychiu@ncu.edu.tw';
+
+export const guides: Record<GuideSlug, Guide> = {
+  'two-years': {
+    title: { zh: '中央資管碩士兩年畢業：學分、門檻與時間表', en: 'Finishing the NCU IM master’s in two years: credits, rules and a timeline' },
+    description: {
+      zh: '中央資管碩士班可以兩年畢業嗎？管理組 33、資訊系統組 30 學分，先修課、進修英文 70 分、論文指導同意書和口試規定一次看完；IFA Lab 已畢業的 5 位學長姐都在入學兩年後畢業，附各自的碩論與去向。',
+      en: 'Can you finish the NCU Information Management master’s in two years? Credits (33 management track, 30 information systems track), prerequisites, the graduate English course, the advisor agreement and the defense, in one page; all five IFA Lab graduates finished in two years.',
+    },
+    h1: { zh: '中央資管碩士，兩年怎麼畢業', en: 'The NCU IM master’s in two years' },
+    lede: {
+      zh: '可以兩年畢業（修業年限是一到四年）。系上的門檻是：修滿畢業學分（管理組 33、資訊系統組 30，先修課不算）、碩一下學期開學第二週結束前交論文指導同意書、碩士班進修英文一學年 70 分以上，再帶著論文初稿、論文比對報告和學術倫理課程證明申請口試。IFA Lab 已畢業的 5 位學長姐，都是入學兩年後畢業。',
+      en: 'Yes (the program allows one to four years). The department asks for: the credits to graduate (33 on the management track, 30 on the information systems track; prerequisites do not count), the advisor agreement by the end of week 2 of your second semester, one year of graduate English passed at 70 or above, and then a defense application with the thesis draft, a similarity report and the research-ethics course record. All five IFA Lab graduates so far finished two years after they started.',
+    },
+    blocks: [
+      { kind: 'table', id: 'rules', h: { zh: '畢業門檻一覽', en: 'What the department requires' },
+        head: [{ zh: '項目', en: 'Item' }, { zh: '規定', en: 'Rule' }, { zh: '什麼時候', en: 'When' }],
+        rows: [
+          [{ zh: '畢業學分', en: 'Credits' }, { zh: '管理組 33 學分、資訊系統組 30 學分；先修課不列入', en: '33 (management track) or 30 (information systems track); prerequisites do not count' }, { zh: '碩一到碩二', en: 'Years 1–2' }],
+          [{ zh: '必修', en: 'Required courses' }, { zh: '共同必修 12 學分：管理資訊系統、研究方法、軟體工程、書報研討、管理溝通（英語授課）；管理組另有組必修 12 學分，資訊系統組 6 學分', en: '12 common credits: management information systems, research methods, software engineering, seminar, management communication (in English); plus 12 track credits (management) or 6 (information systems)' }, { zh: '碩一到碩二', en: 'Years 1–2' }],
+          [{ zh: '先修課', en: 'Prerequisites' }, { zh: '資料庫管理、系統分析與設計；管理組另修經濟、會計、統計三選二，資訊系統組另修程式設計 6 學分、資料結構 3 學分', en: 'Database management, systems analysis & design; plus two of economics, accounting and statistics (management track) or 6 credits of programming and 3 of data structures (information systems track)' }, { zh: '入學前或碩一', en: 'Before you start or in year 1' }],
+          [{ zh: '學分抵免', en: 'Credit transfer' }, { zh: '只能在第一或第二學期辦', en: 'First or second semester only' }, { zh: '碩一', en: 'Year 1' }],
+          [{ zh: '論文指導同意書', en: 'Advisor agreement' }, { zh: '開學第二週結束前交', en: 'Due by the end of week 2' }, { zh: '碩一下學期', en: 'Year 1, spring' }],
+          [{ zh: '碩士班進修英文', en: 'Graduate English' }, { zh: '修一學年，70 分以上才能申請口試', en: 'One year, 70 or above to apply for the defense' }, { zh: '口試前', en: 'Before the defense' }],
+          [{ zh: '企業實習', en: 'Internship credit' }, { zh: 'MT 課號的企業實習課最多抵 3 學分選修，修之前要有指導教授同意書', en: 'MT-coded internship courses count for up to 3 elective credits, with the advisor’s written consent first' }, { zh: '任何學期或暑假', en: 'Any term or summer' }],
+          [{ zh: '學位口試', en: 'Defense' }, { zh: '交指導教授推薦函、論文比對報告、學術倫理課程證明、論文提要和初稿；口試委員 3–5 位，三分之一以上來自校外', en: 'Advisor’s recommendation, similarity report, research-ethics course record, abstract and draft; a committee of 3–5, at least a third from outside NCU' }, { zh: '碩二下學期，校曆期限內', en: 'Year 2, spring, by the calendar deadline' }],
+          [{ zh: '論文相似度', en: 'Similarity limit' }, { zh: '任一單一來源 ≤ 5%；排除目錄和參考文獻後整體 ≤ 25%', en: 'No single source above 5%; 25% or less overall, excluding the table of contents and references' }, { zh: '申請口試時', en: 'At the defense application' }],
+          [{ zh: '修業年限', en: 'Time limit' }, { zh: '一到四年', en: 'One to four years' }, { zh: '—', en: '—' }],
+        ],
+        note: { zh: '規定以系上公告的最新版本為準，來源列在本頁最下方。', en: 'The department’s latest documents have the final word; sources are at the bottom of this page.' } },
+      { kind: 'road', id: 'timeline', h: { zh: '兩年時間表', en: 'The two years, stop by stop' } },
+      { kind: 'grads', id: 'graduates', h: { zh: '學長姐實際花了多久', en: 'How long it actually took' },
+        p: [{ zh: 'IFA Lab 2023 年 8 月成立，到現在畢業 5 位碩士，都是入學兩年後畢業：', en: 'IFA Lab started in August 2023. Five master’s students have graduated so far, each two years after starting:' }] },
+      { kind: 'list', id: 'pace', h: { zh: '在實驗室裡怎麼兩年做完', en: 'How the lab keeps it to two years' },
+        items: [
+          { t: { zh: '每週 meeting 一次', en: 'One meeting a week' }, d: { zh: '碩一先聽學長姐報告，碩二輪到自己報告進度，問題每週就會被看到。', en: 'In year 1 you listen to the seniors; in year 2 you report your own progress, so problems surface every week.' } },
+          { t: { zh: '碩一下學期就定題目', en: 'A topic by spring of year 1' }, d: { zh: '先用一個小資料集做做看，再決定要不要擴大；學長姐的題目從推薦系統、圖神經網路到生成式 AI 都有。', en: 'Start on a small dataset before scaling up; past topics run from recommender systems and graph networks to generative AI.' } },
+          { t: { zh: '沒有硬性的發表門檻', en: 'No fixed publication bar' }, d: { zh: '畢業標準跟老師討論著走；成果好的可以整理成工作論文。', en: 'You agree the bar with Prof. Chiu; results that work out can become a working paper.' } },
+          { t: { zh: '暑假可以實習', en: 'Summers are open for internships' }, d: { zh: '謝子尉碩一升碩二的暑假在台積電實習，隔年照樣兩年畢業。', en: 'Zi-Wei Xie interned at TSMC in the summer between his two years and still graduated on time.' } },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士班可以兩年畢業嗎？', en: 'Can you finish the NCU IM master’s in two years?' },
+        a: { zh: '可以。修滿畢業學分（管理組 33、資訊系統組 30）、通過碩士班進修英文（70 分以上）、按時交論文指導同意書並通過口試，就能在兩年內畢業。IFA Lab 已畢業的 5 位碩士都是兩年畢業。', en: 'Yes: finish the credits (33 or 30 depending on the track), pass graduate English at 70 or above, hand in the advisor agreement on time and pass the defense. All five IFA Lab graduates finished in two years.' } },
+      { q: { zh: '中央資管碩士最快幾年、最久幾年？', en: 'What is the shortest and longest time allowed?' },
+        a: { zh: '修業年限是一到四年；因懷孕、分娩、撫育三歲以下子女或修雙主修，可再延長一年。', en: 'One to four years; one more year for pregnancy, childbirth, caring for a child under three, or a double major.' } },
+      { q: { zh: '中央資管碩士畢業要幾學分？', en: 'How many credits does the NCU IM master’s need?' },
+        a: { zh: '管理組 33 學分、資訊系統組 30 學分。先修課（資料庫管理、系統分析與設計，以及各組的先修）不列入畢業學分。', en: '33 on the management track and 30 on the information systems track. Prerequisites (database management, systems analysis & design and the track’s own) do not count toward them.' } },
+      { q: { zh: '中央資管碩士班的英文畢業門檻是什麼？', en: 'What is the English requirement for graduating?' },
+        a: { zh: '要修一學年的碩士班進修英文，成績 70 分以上才能申請口試。', en: 'One year of the graduate English course, passed at 70 or above, before you can apply for the defense.' } },
+      { q: { zh: '跨考生要補哪些先修課？', en: 'Which prerequisites do students from other majors need?' },
+        a: { zh: '所有人都要有資料庫管理、系統分析與設計；管理組另要經濟、會計、統計三選二，資訊系統組另要程式設計 6 學分和資料結構 3 學分。沒修過的要排進課表，而且不算畢業學分。', en: 'Everyone needs database management and systems analysis & design; the management track adds two of economics, accounting and statistics, the information systems track 6 credits of programming and 3 of data structures. Missing ones go into your timetable and do not count toward the degree.' } },
+      { q: { zh: '去實習會延畢嗎？', en: 'Will an internship delay graduation?' },
+        a: { zh: '不一定。系上的 MT 企業實習課最多可抵 3 學分選修（修之前要有指導教授同意書）。IFA Lab 可以實習，學長姐去過台積電、工研院；謝子尉碩一升碩二的暑假在台積電實習，仍然兩年畢業。', en: 'Not necessarily. MT-coded internship courses count for up to 3 elective credits (with the advisor’s consent first). Internships are fine in IFA Lab and members have interned at TSMC and ITRI; Zi-Wei Xie interned at TSMC between his two years and still graduated in two.' } },
+      { q: { zh: '一定要發表論文才能畢業嗎？', en: 'Do I have to publish a paper to graduate?' },
+        a: { zh: '不用。系上的修業辦法沒有要求期刊或研討會發表，只要寫碩士論文、通過口試；IFA Lab 也沒有硬性規定，成果好的可以整理成工作論文。', en: 'No. The department’s regulations ask for a thesis and a defense, not a journal or conference paper; IFA Lab has no fixed rule either, and good results can become a working paper.' } },
+    ],
+    sources: [
+      { t: { zh: '國立中央大學資訊管理學系碩士班研究生修業辦法（114 學年度起適用，114.06.18 教務會議核備，PDF）', en: 'NCU IM master’s regulations (from AY 2025, PDF, Chinese)' }, url: IM_REGS },
+      { t: { zh: '資管系精進學位論文品質實施要點（113.10.01 院務會議通過，PDF）', en: 'NCU IM rules on thesis quality: similarity limits and advising quota (PDF, Chinese)' }, url: IM_THESIS_QUALITY },
+      { t: { zh: '資管系碩士班必修及選修科目表（115 學年度入學適用，v1150609，PDF）', en: 'NCU IM master’s course table for 2026 entrants (v1150609, PDF, Chinese)' }, url: IM_COURSE_TABLE_115 },
+    ],
+    verified: '2026-12-13',
+  },
+  'choosing-a-lab': {
+    title: { zh: '中央資管實驗室怎麼選：找指導教授前要問的 8 件事', en: 'Choosing a lab at NCU Information Management: 8 questions to ask' },
+    description: {
+      zh: '中央資管碩士班怎麼選實驗室、什麼時候找指導教授？從老師近年論文、學長姐碩論、meeting 節奏、畢業時程和出路比較，附去哪裡查資料、寄信要寫什麼，以及 IFA Lab 自己對這 8 個問題的回答。',
+      en: 'How to choose a lab and an advisor in the NCU Information Management master’s: where to look, what to ask (topics, meetings, time to graduate, internships, funding, where graduates went), when to write, and IFA Lab’s own answers.',
+    },
+    h1: { zh: '中央資管實驗室怎麼選', en: 'Choosing a lab at NCU IM' },
+    lede: {
+      zh: '先看題目，再問節奏，最後看出路。系上老師的名單和專長在資管系網的師資介紹；老師近年的論文查 Google Scholar，學長姐的碩論查中央大學博碩士論文系統。看完再寄信約時間，也問在學的學長姐 meeting 怎麼開、大家幾年畢業。論文指導同意書要在碩一下學期開學第二週結束前交，所以碩一上學期就該開始聊。',
+      en: 'Look at topics first, then pace, then outcomes. The department’s faculty page lists every professor and their fields; check recent papers on Google Scholar and past students’ theses in the NCU thesis system. Then email to meet, and ask current students how meetings run and how long people take to graduate. The advisor agreement is due by the end of week 2 of your second semester, so start talking in your first.',
+    },
+    blocks: [
+      { kind: 'list', id: 'where', h: { zh: '去哪裡查', en: 'Where to look' },
+        items: [
+          { t: { zh: '資管系網：師資介紹', en: 'Department faculty page' }, d: { zh: '每位老師的研究專長和聯絡方式，名單以這裡為準。', en: 'Every professor’s fields and contact details; the authoritative list.' }, url: IM_FACULTY },
+          { t: { zh: '中央大學博碩士論文系統', en: 'NCU thesis system' }, d: { zh: '用指導教授姓名查學長姐的碩論題目，看你有沒有興趣。', en: 'Search by advisor to see what their students wrote.' }, url: NCU_ETD },
+          { t: { zh: '中央大學機構典藏', en: 'NCU institutional repository' }, d: { zh: '已公開的論文全文和摘要。', en: 'Theses and papers with public full text or abstracts.' }, url: NCU_IR },
+          { t: { zh: 'Google Scholar 與實驗室網站', en: 'Google Scholar and lab websites' }, d: { zh: '老師近三年發表什麼，比簡介上的專長更能看出現在在做的題目。', en: 'What a professor published in the last three years says more than a list of fields.' } },
+        ] },
+      { kind: 'list', id: 'questions', ordered: true, h: { zh: '找指導教授前要問的 8 件事', en: 'Eight questions to ask before you choose' },
+        p: [{ zh: '每間實驗室的答案都不同，沒有標準答案，重點是合不合你。', en: 'Every lab answers differently; what matters is whether the answers fit you.' }],
+        items: [
+          { t: { zh: '老師近三年的題目，你有興趣嗎？', en: 'Do the professor’s recent topics interest you?' } },
+          { t: { zh: '碩論題目可以自己帶，還是跟老師的計畫走？', en: 'Can you bring your own thesis topic, or do you work on the professor’s projects?' } },
+          { t: { zh: 'meeting 多久一次、怎麼進行？', en: 'How often are meetings, and how do they run?' } },
+          { t: { zh: '已畢業的學長姐，幾年畢業？', en: 'How long did past students take to graduate?' } },
+          { t: { zh: '畢業前有沒有要求發表論文？', en: 'Is a publication required before graduating?' } },
+          { t: { zh: '可以去實習嗎？什麼時候？', en: 'Are internships allowed, and when?' } },
+          { t: { zh: '有沒有助學金（助教、研究計畫）？', en: 'Is there funding (teaching or project assistantships)?' } },
+          { t: { zh: '學長姐畢業後去哪裡？', en: 'Where did graduates go?' } },
+        ] },
+      { kind: 'text', id: 'quota', h: { zh: '每位老師能收幾位', en: 'How many students a professor can take' },
+        p: [
+          { zh: '系上規定碩士班每位老師每屆以指導 3 點為原則（1 位學生 1 點，共同指導 0.5 點），經每學年第一學期第一次系務會議通過，才能收第 4 位，最多 4 點。所以熱門的老師可能很早就額滿，越早聯絡越好。', en: 'Department rules give each professor 3 points per master’s cohort (one student is 1 point, a co-supervised student 0.5); a 4th needs approval at the first department meeting of the year, up to 4 points. Popular advisors can fill up early, so write early.' },
+          { zh: '論文指導同意書要在碩一下學期開學第二週結束前交到系辦（表單要附成績單、給指導教授審閱）。', en: 'The advisor agreement goes to the department office by the end of week 2 of your second semester, with your transcript attached for the advisor to review.' },
+        ] },
+      { kind: 'table', id: 'ifa', h: { zh: 'IFA Lab 的回答', en: 'IFA Lab’s answers' },
+        head: [{ zh: '問題', en: 'Question' }, { zh: 'IFA Lab', en: 'IFA Lab' }],
+        rows: [
+          [{ zh: '題目', en: 'Topics' }, { zh: '實證財務、行為財務、資產定價、AI 與機器學習、財務預測、應用與視覺化；不懂金融也可以來', en: 'Empirical and behavioral finance, asset pricing, AI and machine learning, forecasting, applications and visualization; no finance background needed' }],
+          [{ zh: '自己帶題目', en: 'Own topic' }, { zh: '可以，資訊管理領域的方向都能跟老師討論', en: 'Yes, any information-management direction is open to discuss' }],
+          [{ zh: 'meeting', en: 'Meetings' }, { zh: '每週一次，報告進度、一起討論', en: 'Once a week, progress and discussion' }],
+          [{ zh: '畢業時間', en: 'Time to graduate' }, { zh: '已畢業的 5 位都是兩年', en: 'All five graduates took two years' }],
+          [{ zh: '發表要求', en: 'Publication' }, { zh: '沒有硬性規定，跟老師討論', en: 'No fixed rule; agreed with Prof. Chiu' }],
+          [{ zh: '實習', en: 'Internships' }, { zh: '可以，學長姐去過台積電、工研院', en: 'Yes; members interned at TSMC and ITRI' }],
+          [{ zh: '助學金', en: 'Funding' }, { zh: '有：助教或國科會計畫；研究設備和出國發表也有支援', en: 'Yes: TA or NSTC project work; equipment and conference travel supported' }],
+          [{ zh: '畢業去向', en: 'Graduates' }, { zh: '台積電、中華電信研究院（研替）、世界先進（研替）', en: 'TSMC, Chunghwa Telecom Labs, Vanguard International Semiconductor' }],
+        ] },
+      { kind: 'text', id: 'email', h: { zh: '寄信給老師要寫什麼', en: 'What to put in the email' },
+        p: [
+          { zh: '三五句話就好：你是誰、修過哪些相關的課、對哪個題目好奇，再問能不能約時間聊。附上成績單或做過的專案連結會更清楚。', en: 'A few lines: who you are, the relevant courses you took, the topic you are curious about, and whether you can meet. A transcript or a link to a project helps.' },
+          { zh: `想找邱信瑜老師的話，寄到 ${IFA_EMAIL}；加入我們頁面的「寄信」按鈕會幫你帶入信件範本。`, en: `To write to Prof. Hsin-Yu Chiu, use ${IFA_EMAIL}; the email button on the Join page fills in a template for you.` },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士班什麼時候要找指導教授？', en: 'When do NCU IM master’s students choose an advisor?' },
+        a: { zh: '系上規定論文指導同意書要在碩一下學期開學第二週結束前交，所以碩一上學期就該開始和老師聊；每位老師每屆名額以 3 位為原則，越早聯絡越好。也可以入學前、甚至推甄或考試前就先寄信。', en: 'The advisor agreement is due by the end of week 2 of the second semester, so start talking in the first. Writing before you start, or even before applying, is fine too.' } },
+      { q: { zh: '推甄備取或考試入學，什麼時候可以聯絡老師？', en: 'On the waiting list or admitted by exam: when can I contact a professor?' },
+        a: { zh: '各實驗室習慣不同，直接寄信問最快。IFA Lab 兩種入學方式都一樣：面試前、放榜後都可以寄信給邱信瑜老師。', en: 'Each lab differs; asking by email is quickest. For IFA Lab it is the same either way: write to Prof. Chiu before the interview or after results.' } },
+      { q: { zh: '中央資管一位老師可以收幾個碩士生？', en: 'How many master’s students can one NCU IM professor take?' },
+        a: { zh: '每屆以 3 點為原則（1 位學生 1 點、共同指導 0.5 點），系務會議通過可收到 4 點。', en: '3 points per cohort as a rule (1 per student, 0.5 if co-supervised), up to 4 with department approval.' } },
+      { q: { zh: '中央資管有哪些實驗室？', en: 'Which labs does NCU IM have?' },
+        a: { zh: '以資管系網的師資介紹為準，那裡列出每位老師和研究專長；有些實驗室另外有自己的網站，例如做金融科技與 AI 的 IFA Lab（邱信瑜老師）。', en: 'The department faculty page is the authoritative list of professors and their fields; some labs also have their own sites, such as IFA Lab (Prof. Hsin-Yu Chiu) for fintech and AI.' } },
+      { q: { zh: '中央資管做金融科技的是哪個實驗室？', en: 'Which NCU IM lab works on fintech?' },
+        a: { zh: 'IFA Lab（智能金融分析實驗室）由邱信瑜副教授主持，研究實證財務、行為財務、資產定價、AI 與機器學習、財務預測，以及應用與視覺化。', en: 'IFA Lab (Intelligent Finance Analytics Lab), led by Associate Professor Hsin-Yu Chiu, works on empirical and behavioral finance, asset pricing, AI and machine learning, forecasting, and applications and visualization.' } },
+      { q: { zh: '寄信給教授要寫什麼？', en: 'What should the email to a professor say?' },
+        a: { zh: '三五句話介紹自己、修過的相關課程和好奇的題目，再約時間聊；附成績單或專案連結更好。', en: 'A few lines on who you are, relevant courses and the topic you are curious about, then ask to meet; a transcript or project link helps.' } },
+    ],
+    sources: [
+      { t: { zh: '資管系網：師資介紹', en: 'NCU IM faculty page (Chinese)' }, url: IM_FACULTY },
+      { t: { zh: '資管系研究生決定指導教授時間辦法（112.1.10 系務會議通過，PDF）', en: 'NCU IM rule on when to choose an advisor (PDF, Chinese)' }, url: IM_ADVISOR_DEADLINE },
+      { t: { zh: '資管系精進學位論文品質實施要點（指導點數，PDF）', en: 'NCU IM thesis-quality rules, incl. advising quota (PDF, Chinese)' }, url: IM_THESIS_QUALITY },
+      { t: { zh: '資管系碩士班必修及選修科目表（115 學年度入學適用，PDF）', en: 'NCU IM master’s course table for 2026 entrants (PDF, Chinese)' }, url: IM_COURSE_TABLE_115 },
+    ],
+    verified: '2026-12-13',
+  },
+};

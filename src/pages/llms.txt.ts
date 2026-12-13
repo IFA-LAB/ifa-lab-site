@@ -29,6 +29,8 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Members](${u('/en/members/')}): members by cohort`,
     `- [Advisor](${u('/en/advisor/')})`,
     `- [Join us](${u('/en/join/')}): master’s admissions and FAQ`,
+    `- [中央資管碩士兩年怎麼畢業](${u('/zh-tw/guide/two-years/')}) / [English](${u('/en/guide/two-years/')}): credits, graduation rules, timeline, how long IFA Lab graduates took`,
+    `- [中央資管實驗室怎麼選](${u('/zh-tw/guide/choosing-a-lab/')}) / [English](${u('/en/guide/choosing-a-lab/')}): choosing a lab and advisor at NCU IM, with IFA Lab’s answers`,
     `- [Collaboration](${u('/en/collaboration/')}): industry and academic collaboration, co-author map`,
     `- [History](${u('/en/history/')}): timeline since August 2023`,
     '',
