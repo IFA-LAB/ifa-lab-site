@@ -1,15 +1,16 @@
 ---
-/** The four applicant guides as clay cards: on the guide index and the join page. */
+/** The applicant guides as clay cards: on the guide index and the join page. */
 import { t, href, type Locale } from '@/i18n/ui';
 import { guideSlugs, guideNav, guideBlurb, type GuideSlug } from '@/data/guides';
 interface Props { lang: Locale; skip?: GuideSlug }
 const { lang, skip } = Astro.props;
-const clay: Record<GuideSlug, string> = { recommendation: 'blue', exam: 'violet', 'two-years': 'sun', 'choosing-a-lab': 'down' };
+const clay: Record<GuideSlug, string> = { recommendation: 'blue', exam: 'violet', 'choosing-a-lab': 'down', courses: 'pink', 'two-years': 'sun', careers: 'up' };
 const step: Record<GuideSlug, { zh: string; en: string }> = {
   recommendation: { zh: '報名', en: 'Apply' }, exam: { zh: '報名', en: 'Apply' },
-  'choosing-a-lab': { zh: '碩一', en: 'Year 1' }, 'two-years': { zh: '兩年', en: 'Two years' },
+  'choosing-a-lab': { zh: '碩一', en: 'Year 1' }, courses: { zh: '碩一', en: 'Year 1' },
+  'two-years': { zh: '兩年', en: 'Two years' }, careers: { zh: '畢業後', en: 'After' },
 };
-const order: GuideSlug[] = ['recommendation', 'exam', 'choosing-a-lab', 'two-years'];
+const order: GuideSlug[] = ['recommendation', 'exam', 'choosing-a-lab', 'courses', 'two-years', 'careers'];
 ---
 <ul class="cards">
   {order.filter((s) => s !== skip && guideSlugs.includes(s)).map((s) => (
@@ -25,7 +26,9 @@ const order: GuideSlug[] = ['recommendation', 'exam', 'choosing-a-lab', 'two-yea
 </ul>
 
 <style>
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-5); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  @media (max-width: 999px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .cards { grid-template-columns: 1fr; } }
   .cards a {
     position: relative; display: grid; align-content: start; gap: var(--space-2); height: 100%; min-height: 168px;
     padding: var(--space-5) var(--space-5) var(--space-6); border-radius: var(--r-lg); text-decoration: none; color: var(--ink);

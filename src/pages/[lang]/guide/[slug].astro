@@ -31,6 +31,14 @@ const grads = await Promise.all(
     }),
 );
 
+// internships and industry work members list themselves (the lab's own RA posts and student clubs left out)
+const work = (await getCollection('members'))
+  .filter((m) => !m.data.placeholder)
+  .flatMap((m) => (m.data.experience ?? [])
+    .filter((x) => /實習|Intern|產學|顧問/i.test(x.title.zh + ' ' + (x.title.en ?? '')))
+    .map((x) => ({ m, x })))
+  .sort((a, b) => b.x.period.localeCompare(a.x.period));
+
 const clay = ['grey', 'blue', 'violet', 'sun', 'up'];
 const updated = g.verified;
 const jsonld = [
@@ -108,6 +116,18 @@ const jsonld = [
             </li>
           ))}</ol>
         )}
+        {b.kind === 'work' && (
+          <>
+            {b.p?.map((p) => <p>{L(p)}</p>)}
+            <ul class="grads work">{work.map(({ m, x }) => (
+              <li>
+                <p class="who">{L(x.org)}</p>
+                <p class="small">{L(x.title)}<span class="mono"> {x.period}</span></p>
+                <p class="muted small"><a href={href(lang, `members/${m.id}`)}>{L(m.data.name)}</a></p>
+              </li>
+            ))}</ul>
+          </>
+        )}
         {b.kind === 'grads' && (
           <>
             {b.p?.map((p) => <p>{L(p)}</p>)}
@@ -167,6 +187,7 @@ const jsonld = [
   .items, .grads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5) var(--space-6); }
   .items li, .grads li { display: grid; gap: var(--space-1); align-content: start; padding-top: var(--space-3); border-top: 3px solid var(--clay-blue); }
   .grads li { border-top-color: var(--clay-up); }
+  .work li { border-top-color: var(--clay-violet); }
   .items h3 { font-size: 18px; }
   .items a { font-weight: 600; }
   .items p, .grads p { margin: 0; }

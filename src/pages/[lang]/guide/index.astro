@@ -11,9 +11,9 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const zh = lang === 'zh-tw';
 const path = href(lang, 'guide');
-const title = zh ? '中央資管碩士班準研究生指南：推甄、考試、選實驗室與兩年畢業' : 'NCU IM master’s guides for applicants';
+const title = zh ? '中央資管碩士班準研究生指南：推甄、考試、修課、畢業與出路' : 'NCU IM master’s guides for applicants';
 const description = zh
-  ? '想讀中央大學資管所？推甄名額與口試、考試甲乙組考科、怎麼選實驗室與指導教授、兩年畢業的學分與門檻，四篇整理都附系上簡章與修業辦法的出處，由中央資管 IFA Lab 整理。'
+  ? '想讀中央大學資管所？推甄與考試、怎麼選實驗室、必修選修、兩年畢業的門檻和畢業出路，六篇都附系上簡章與修業辦法的出處，由中央資管 IFA Lab 整理。'
   : 'Applying to the NCU Information Management master’s? Guides on admission by application and exam, choosing a lab, and graduating in two years.';
 const jsonld = [{
   '@context': 'https://schema.org',
@@ -30,8 +30,8 @@ const jsonld = [{
       <div>
         <h1 class="clay-h1">{zh ? '準研究生指南' : 'Guides for applicants'}</h1>
         <p class="muted">{zh
-          ? '想讀中央資管碩士班？從報名到畢業，我們把系上簡章和修業辦法整理成四篇，每篇都附原始文件和查證日期。'
-          : 'Thinking about the NCU IM master’s? From applying to graduating, four guides drawn from the department’s brochures and regulations, each with its sources and the date it was checked.'}</p>
+          ? '想讀中央資管碩士班？從報名、選實驗室、修課到畢業出路，我們把系上簡章和修業辦法整理成六篇，每篇都附原始文件和查證日期。'
+          : 'Thinking about the NCU IM master’s? From applying, choosing a lab and courses to graduating and after, six guides drawn from the department’s documents, each with sources and the date it was checked.'}</p>
       </div>
       <LabCat lang={lang} size={64} bubble="left" lines={[{ zh: '先看推甄或考試，再看選實驗室。', en: 'Start with how to apply, then how to pick a lab.' }]} />
     </div>

@@ -31,13 +31,15 @@ export const road: { when: Bi; t: Bi; d: Bi; rule?: Bi }[] = [
     rule: { zh: '在校曆規定的期限內申請口試', en: 'Apply by the deadline in the academic calendar' } },
 ];
 
-export type GuideSlug = 'recommendation' | 'exam' | 'two-years' | 'choosing-a-lab';
-export const guideSlugs: GuideSlug[] = ['recommendation', 'exam', 'two-years', 'choosing-a-lab'];
+export type GuideSlug = 'recommendation' | 'exam' | 'courses' | 'two-years' | 'choosing-a-lab' | 'careers';
+export const guideSlugs: GuideSlug[] = ['recommendation', 'exam', 'choosing-a-lab', 'courses', 'two-years', 'careers'];
 
 /** Footer / cross-link labels. */
 export const guideNav: Record<GuideSlug, Bi> = {
   recommendation: { zh: '中央資管碩士推甄', en: 'Admission by application' },
   exam: { zh: '中央資管碩士考試與備取', en: 'Admission by exam' },
+  courses: { zh: '中央資管碩士修課', en: 'Courses in the NCU IM master’s' },
+  careers: { zh: '中央資管碩士出路', en: 'Where NCU IM graduates go' },
   'two-years': { zh: '碩士兩年怎麼畢業', en: 'Finishing the master’s in two years' },
   'choosing-a-lab': { zh: '中央資管實驗室怎麼選', en: 'Choosing a lab at NCU IM' },
 };
@@ -48,6 +50,8 @@ export const guideBlurb: Record<GuideSlug, Bi> = {
   exam: { zh: '甲乙組考科與名額、沒有面試、放榜和備取遞補怎麼走。', en: 'Tracks, papers and places, no interview, results and the waiting list.' },
   'two-years': { zh: '畢業學分、英文、口試規定，和學長姐實際花了多久。', en: 'Credits, English, the defense, and how long graduates actually took.' },
   'choosing-a-lab': { zh: '去哪查、要問的 8 件事、每位老師收幾位，附 IFA Lab 的回答。', en: 'Where to look, 8 questions, the advising quota, with IFA Lab’s answers.' },
+  courses: { zh: '共同必修、管理組與資訊系統組的課，和走金融科技／AI 怎麼選。', en: 'Core and track courses, and picks for fintech and AI.' },
+  careers: { zh: '學長姐畢業後的工作、在學時的實習，以及研替。', en: 'Graduates’ jobs, members’ internships, and R&D substitute service.' },
 };
 
 export const IM_FACULTY = 'https://im.mgt.ncu.edu.tw/teacher';
@@ -73,7 +77,9 @@ export type Block =
   | { kind: 'table'; id: string; h: Bi; head: Row; rows: Row[]; note?: Bi }
   | { kind: 'list'; id: string; h: Bi; items: { t: Bi; d?: Bi; url?: string }[]; ordered?: boolean; p?: Bi[] }
   | { kind: 'road'; id: string; h: Bi }
-  | { kind: 'grads'; id: string; h: Bi; p?: Bi[] };
+  | { kind: 'grads'; id: string; h: Bi; p?: Bi[] }
+  /** internships and industry work from member profiles (experience entries) */
+  | { kind: 'work'; id: string; h: Bi; p?: Bi[] };
 
 export type Guide = {
   title: Bi;
@@ -92,6 +98,134 @@ export type Guide = {
 const IFA_EMAIL = 'hychiu@ncu.edu.tw';
 
 export const guides: Record<GuideSlug, Guide> = {
+  courses: {
+    title: { zh: '中央資管碩士修課：必修、選修與課表（115 學年度入學）', en: 'NCU IM master’s courses: required, electives, timetable' },
+    description: {
+      zh: '中央資管碩士班要修哪些課？共同必修 12 學分（軟體工程、管理資訊系統、研究方法、管理溝通、書報研討），管理組 33、資訊系統組 30 學分的組必修與應選修一次列出，含課號、學期與上課時段，以及想走金融科技或 AI 可以怎麼選。',
+      en: 'Courses in the NCU Information Management master’s (2026 entrants): the 12 core credits, both tracks’ required and elective courses with codes and times, and picks for fintech and AI.',
+    },
+    h1: { zh: '中央資管碩士修課', en: 'Courses in the NCU IM master’s' },
+    lede: {
+      zh: '中央資管碩士班共同必修 12 學分：碩一上軟體工程、管理資訊系統，碩一下研究方法，碩二上管理溝通（英語授課），碩二下書報研討；先修的資料庫管理、系統分析與設計不算學分。管理組另修 21 學分（多變量分析＋六選三＋十二選三），共 33 學分；資訊系統組另修 18 學分（四選一＋九選三＋3 學分選修），共 30 學分。企業實習最多認 3 學分；碩士班進修英文要修兩學期（0 學分），英檢達標可申請免修。',
+      en: 'The NCU IM master’s has 12 core credits: Software Engineering and Management Information Systems in year 1 fall, Research Methods in year 1 spring, Management Communication (in English) in year 2 fall and the Seminar in year 2 spring; the prerequisites (database management, systems analysis & design) earn no credit. The management track adds 21 credits (Multivariate Analysis, three of six, three of twelve) for 33 in all; the information systems track adds 18 (one of four, three of nine, 3 elective credits) for 30. Internships count for at most 3 credits; graduate English runs two semesters at 0 credits, waivable with a qualifying test score.',
+    },
+    blocks: [
+      { kind: 'table', id: 'core', h: { zh: '共同必修（12 學分）', en: 'Core courses (12 credits)' },
+        head: [{ zh: '課號', en: 'Code' }, { zh: '課名', en: 'Course' }, { zh: '學分', en: 'Credits' }, { zh: '學期', en: 'Term' }, { zh: '時間', en: 'Time' }],
+        rows: [
+          [{ zh: 'IM6003', en: 'IM6003' }, { zh: '軟體工程', en: 'Software Engineering' }, { zh: '3', en: '3' }, { zh: '一上', en: 'Year 1 fall' }, { zh: '週三 6–8 節', en: 'Wed, periods 6–8' }],
+          [{ zh: 'IM6012', en: 'IM6012' }, { zh: '管理資訊系統', en: 'Management Information Systems' }, { zh: '3', en: '3' }, { zh: '一上', en: 'Year 1 fall' }, { zh: '週一 5–7 節', en: 'Mon, periods 5–7' }],
+          [{ zh: 'IM6016', en: 'IM6016' }, { zh: '研究方法', en: 'Research Methods' }, { zh: '3', en: '3' }, { zh: '一下', en: 'Year 1 spring' }, { zh: '週三 6–8 節', en: 'Wed, periods 6–8' }],
+          [{ zh: 'IM5019', en: 'IM5019' }, { zh: '管理溝通（英語授課）', en: 'Management Communication (in English)' }, { zh: '2', en: '2' }, { zh: '二上', en: 'Year 2 fall' }, { zh: '週四 2–4 節', en: 'Thu, periods 2–4' }],
+          [{ zh: 'IM5026', en: 'IM5026' }, { zh: '書報研討', en: 'Seminar' }, { zh: '1', en: '1' }, { zh: '二下', en: 'Year 2 spring' }, { zh: '週二 A–C 節', en: 'Tue, periods A–C' }],
+        ],
+        note: { zh: '共同先修：資料庫管理 3 學分、系統分析與設計 3 學分（沒修過不能修軟體工程），不列入畢業學分。', en: 'Common prerequisites: Database Management (3) and Systems Analysis & Design (3), needed before Software Engineering; no degree credit.' } },
+      { kind: 'table', id: 'mgmt', h: { zh: '管理組：組必修（畢業 33 學分）', en: 'Management track: required (33 credits to graduate)' },
+        head: [{ zh: '課號', en: 'Code' }, { zh: '課名', en: 'Course' }, { zh: '學分', en: 'Credits' }, { zh: '學期', en: 'Term' }, { zh: '時間', en: 'Time' }],
+        rows: [
+          [{ zh: 'IM6053', en: 'IM6053' }, { zh: '多變量分析（必修）', en: 'Multivariate Analysis (required)' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週三 2–4 節', en: 'Wed, 2–4' }],
+          [{ zh: 'IM6014', en: 'IM6014' }, { zh: '企業策略', en: 'Business Strategy' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週三 2–4 節', en: 'Wed, 2–4' }],
+          [{ zh: 'IM7071', en: 'IM7071' }, { zh: '企業電腦網路', en: 'Enterprise Computer Networks' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週二 6–8 節', en: 'Tue, 6–8' }],
+          [{ zh: 'IM6041', en: 'IM6041' }, { zh: '生產與作業管理', en: 'Production and Operations Management' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週一 2–4 節', en: 'Mon, 2–4' }],
+          [{ zh: 'IM6082', en: 'IM6082' }, { zh: '行銷管理', en: 'Marketing Management' }, { zh: '3', en: '3' }, { zh: '一上', en: 'Year 1 fall' }, { zh: '週四 2–4 節', en: 'Thu, 2–4' }],
+          [{ zh: 'IM6069', en: 'IM6069' }, { zh: '財務管理', en: 'Financial Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週一 5–7 節', en: 'Mon, 5–7' }],
+          [{ zh: 'IM7065', en: 'IM7065' }, { zh: '人力資源管理', en: 'Human Resource Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週二 2–4 節', en: 'Tue, 2–4' }],
+        ],
+        note: { zh: '多變量分析必修，其餘六門選三門（共 12 學分）。組先修：經濟、會計、統計三選二，不列入畢業學分。', en: 'Multivariate Analysis is required; pick three of the other six (12 credits in all). Track prerequisites: two of economics, accounting and statistics, no degree credit.' } },
+      { kind: 'table', id: 'mgmt-el', h: { zh: '管理組：應選修（十二選三，9 學分）', en: 'Management track: electives (three of twelve, 9 credits)' },
+        head: [{ zh: '課號', en: 'Code' }, { zh: '課名', en: 'Course' }, { zh: '學分', en: 'Credits' }, { zh: '學期', en: 'Term' }, { zh: '時間', en: 'Time' }],
+        rows: [
+          [{ zh: 'IM5001', en: 'IM5001' }, { zh: '社會網路分析', en: 'Social Network Analysis' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週五 2–4 節', en: 'Fri, 2–4' }],
+          [{ zh: 'IM5021', en: 'IM5021' }, { zh: '智慧醫療', en: 'Smart Healthcare' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週一 6–8 節', en: 'Mon, 6–8' }],
+          [{ zh: 'IM6103', en: 'IM6103' }, { zh: '網路經濟與賽局智慧', en: 'Network Economics and Game Intelligence' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週四 5–7 節', en: 'Thu, 5–7' }],
+          [{ zh: 'IM6002', en: 'IM6002' }, { zh: '資訊系統專案管理', en: 'IS Project Management' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週四 5–7 節', en: 'Thu, 5–7' }],
+          [{ zh: 'IM5009', en: 'IM5009' }, { zh: '資訊經濟學導論', en: 'Introduction to Information Economics' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週一 2–4 節', en: 'Mon, 2–4' }],
+          [{ zh: 'IM5020', en: 'IM5020' }, { zh: '創新管理專題', en: 'Topics in Innovation Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 5–7 節', en: 'Thu, 5–7' }],
+          [{ zh: 'IM5023', en: 'IM5023' }, { zh: '數位品牌管理', en: 'Digital Brand Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週一 2–4 節', en: 'Mon, 2–4' }],
+          [{ zh: 'IM5036', en: 'IM5036' }, { zh: '智慧商務', en: 'Smart Commerce' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週一 5–7 節', en: 'Mon, 5–7' }],
+          [{ zh: 'IM6100', en: 'IM6100' }, { zh: '顧客關係管理', en: 'Customer Relationship Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 2–4 節', en: 'Thu, 2–4' }],
+          [{ zh: 'IM6102', en: 'IM6102' }, { zh: '產業組織與智慧企業', en: 'Industrial Organization and Smart Enterprise' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 5–7 節', en: 'Thu, 5–7' }],
+          [{ zh: 'IM7036', en: 'IM7036' }, { zh: '定性研究法', en: 'Qualitative Research Methods' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 5–7 節', en: 'Thu, 5–7' }],
+          [{ zh: 'MT6011–MT6019', en: 'MT6011–MT6019' }, { zh: '企業實習', en: 'Internship' }, { zh: '3', en: '3' }, { zh: '上／下', en: 'Fall / spring' }, { zh: '—', en: '—' }],
+        ] },
+      { kind: 'table', id: 'sys', h: { zh: '資訊系統組：應選修（九選三，9 學分）', en: 'Information systems track: electives (three of nine, 9 credits)' },
+        head: [{ zh: '課號', en: 'Code' }, { zh: '課名', en: 'Course' }, { zh: '學分', en: 'Credits' }, { zh: '學期', en: 'Term' }, { zh: '時間', en: 'Time' }],
+        rows: [
+          [{ zh: 'IM5008', en: 'IM5008' }, { zh: '商業智慧', en: 'Business Intelligence' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週五 2–4 節', en: 'Fri, 2–4' }],
+          [{ zh: 'IM5022', en: 'IM5022' }, { zh: '多媒體資料庫', en: 'Multimedia Databases' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週四 6–8 節', en: 'Thu, 6–8' }],
+          [{ zh: 'IM5038', en: 'IM5038' }, { zh: '進階區塊鏈應用與隱私防護', en: 'Advanced Blockchain Applications and Privacy' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週三 2–4 節', en: 'Wed, 2–4' }],
+          [{ zh: 'IM6055', en: 'IM6055' }, { zh: '電腦網路安全', en: 'Computer Network Security' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週五 6–8 節', en: 'Fri, 6–8' }],
+          [{ zh: 'IM5041', en: 'IM5041' }, { zh: '現代與後量子密碼學導論', en: 'Modern and Post-Quantum Cryptography' }, { zh: '3', en: '3' }, { zh: '上', en: 'Fall' }, { zh: '週五 2–4 節', en: 'Fri, 2–4' }],
+          [{ zh: 'IM5002', en: 'IM5002' }, { zh: '電子商務技術', en: 'E-Commerce Technology' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週一 2–4 節', en: 'Mon, 2–4' }],
+          [{ zh: 'IM5012', en: 'IM5012' }, { zh: '行動網路技術與應用', en: 'Mobile Network Technology and Applications' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 2–4 節', en: 'Thu, 2–4' }],
+          [{ zh: 'IM5021', en: 'IM5021' }, { zh: '智慧醫療', en: 'Smart Healthcare' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週四 6–8 節', en: 'Thu, 6–8' }],
+          [{ zh: 'IM5030', en: 'IM5030' }, { zh: '軟體流程與專案管理', en: 'Software Process and Project Management' }, { zh: '3', en: '3' }, { zh: '下', en: 'Spring' }, { zh: '週三 2–4 節', en: 'Wed, 2–4' }],
+        ],
+        note: { zh: '資訊系統組（畢業 30 學分）另有組必修：企業電腦網路、生產與作業管理、行銷管理、財務管理、人力資源管理五選一（3 學分；上課時段同管理組表），以及 3 學分選修（IM 開頭的研究所課或 MT 企業實習）。組先修：程式語言設計 6 學分、資料結構 3 學分，不列入畢業學分。', en: 'The information systems track (30 credits) also requires one of Enterprise Computer Networks, Production and Operations Management, Marketing Management, Financial Management or Human Resource Management (3 credits; times as in the management table), plus 3 elective credits (any IM graduate course or an MT internship). Track prerequisites: 6 credits of programming and 3 of data structures, no degree credit.' } },
+      { kind: 'list', id: 'fintech', h: { zh: '想走金融科技／AI，可以怎麼選', en: 'Picks for fintech and AI' },
+        p: [{ zh: '以下是 IFA Lab 的建議，不是系上規定；實際開課以每學期選課系統為準。', en: 'IFA Lab’s suggestions, not department rules; the course system each semester has the final word.' }],
+        items: [
+          { t: { zh: '財務管理（IM6069）', en: 'Financial Management (IM6069)' }, d: { zh: '兩組的必修選項裡都有，邱信瑜老師開的碩博班課；做金融資料的題目從這裡打底最快。', en: 'On the required-choice list of both tracks and taught by Prof. Hsin-Yu Chiu; the quickest grounding for finance-data topics.' } },
+          { t: { zh: '多變量分析（IM6053）', en: 'Multivariate Analysis (IM6053)' }, d: { zh: '管理組必修；迴歸、因子這些實證財務和機器學習都會用到。', en: 'Required on the management track; regression and factor methods used in empirical finance and machine learning.' } },
+          { t: { zh: '商業智慧（IM5008）、社會網路分析（IM5001）', en: 'Business Intelligence (IM5008), Social Network Analysis (IM5001)' }, d: { zh: '分別在資訊系統組和管理組的應選修裡，偏資料分析與網路結構，和學長姐的圖神經網路、推薦系統題目接得上。', en: 'Electives on the information systems and management tracks; data analysis and network structure, close to past theses on graph networks and recommenders.' } },
+          { t: { zh: '進階區塊鏈應用與隱私防護（IM5038）', en: 'Advanced Blockchain Applications and Privacy (IM5038)' }, d: { zh: '資訊系統組應選修，想碰數位金融基礎設施可以考慮。', en: 'An information systems elective, for those curious about digital-finance infrastructure.' } },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士班必修有哪些？', en: 'What are the required courses?' },
+        a: { zh: '共同必修 12 學分：軟體工程、管理資訊系統（碩一上）、研究方法（碩一下）、管理溝通（碩二上，英語授課）、書報研討（碩二下）。管理組另必修多變量分析和六選三，資訊系統組另有五選一。', en: '12 core credits: Software Engineering and MIS (year 1 fall), Research Methods (year 1 spring), Management Communication (year 2 fall, in English), Seminar (year 2 spring). The management track adds Multivariate Analysis and three of six; the information systems track one of five.' } },
+      { q: { zh: '管理組和資訊系統組修課差在哪？', en: 'How do the two tracks differ?' },
+        a: { zh: '管理組畢業 33 學分，先修經濟、會計、統計三選二，必修多變量分析加六選三，應選修十二選三；資訊系統組畢業 30 學分，先修程式設計 6 學分和資料結構 3 學分，必修五選一，應選修九選三，再加 3 學分選修。', en: 'Management: 33 credits, prerequisites two of economics/accounting/statistics, Multivariate Analysis plus three of six, three of twelve electives. Information systems: 30 credits, prerequisites programming (6) and data structures (3), one of five required, three of nine electives, plus 3 elective credits.' } },
+      { q: { zh: '企業實習可以抵學分嗎？', en: 'Does an internship earn credit?' },
+        a: { zh: '可以，管院 MT 課號的企業實習最多認列 3 學分畢業學分，修之前要有指導教授同意書。', en: 'Yes: College of Management MT internship courses count for at most 3 degree credits, with the advisor’s consent first.' } },
+      { q: { zh: '碩士班進修英文要修嗎？', en: 'Do I have to take graduate English?' },
+        a: { zh: '要修兩學期（MT4001、MT4002，0 學分），成績 70 分以上才能申請口試；英檢達免修標準可以申請免修。', en: 'Two semesters (MT4001, MT4002, 0 credits), 70 or above before the defense; a qualifying test score can waive it.' } },
+    ],
+    sources: [
+      { t: { zh: '資管系碩士班必修及選修科目表（115 學年度入學適用，v1150609，PDF）', en: 'NCU IM master’s course table for 2026 entrants (v1150609, PDF, Chinese)' }, url: IM_COURSE_TABLE_115 },
+      { t: { zh: '國立中央大學資訊管理學系碩士班研究生修業辦法（PDF）', en: 'NCU IM master’s regulations (PDF, Chinese)' }, url: IM_REGS },
+    ],
+    verified: '2026-12-13',
+    published: '2026-12-13',
+  },
+  careers: {
+    title: { zh: '中央資管碩士出路：IFA Lab 學長姐去了哪裡、實習過哪些地方', en: 'Where NCU IM master’s graduates go: IFA Lab’s record' },
+    description: {
+      zh: '中央資管碩士畢業去哪？IFA Lab 已畢業的碩士去了台積電、中華電信研究院（研替）、世界先進（研替）；成員實習或兼職過台積電、工研院、國網中心、兆豐證券、WorldQuant。附每位學長姐的碩論題目和去向，都是實驗室成員的真實紀錄。',
+      en: 'Where do NCU Information Management master’s graduates go? IFA Lab’s graduates joined TSMC, Chunghwa Telecom Labs and VIS; members interned at TSMC, ITRI, NCHC, Mega Securities and WorldQuant.',
+    },
+    h1: { zh: '中央資管碩士出路', en: 'Where NCU IM graduates go' },
+    lede: {
+      zh: 'IFA Lab 已畢業 5 位碩士，其中 4 位公開了現職：2 位在台積電，1 位在中華電信研究院、1 位在世界先進（都是研發替代役）。在學和畢業的成員實習、兼職過的地方包括台積電、工研院、國家高速網路與計算中心、兆豐證券（產學合作）和 WorldQuant。下面每一筆都連到成員自己的頁面；我們沒有可靠的薪資資料，所以不寫薪水。',
+      en: 'Five IFA Lab master’s students have graduated; four have shared where they work: two at TSMC, one at Chunghwa Telecom Laboratories and one at Vanguard International Semiconductor (both in R&D substitute service). Members have interned or worked part-time at TSMC, ITRI, the National Center for High-performance Computing, Mega Securities (an industry project) and WorldQuant. Every entry links to the member’s own page; we have no reliable salary data, so we give none.',
+    },
+    blocks: [
+      { kind: 'grads', id: 'graduates', h: { zh: '學長姐做什麼題目、去了哪裡', en: 'What graduates wrote, and where they went' } },
+      { kind: 'work', id: 'internships', h: { zh: '成員做過的實習與產業工作', en: 'Members’ internships and industry work' },
+        p: [{ zh: '取自成員自己填的個人頁經歷，成員更新後這裡會跟著更新。', en: 'From the experience members list on their own pages; it updates when they do.' }] },
+      { kind: 'text', id: 'pace', h: { zh: '實習和論文怎麼兼顧', en: 'Internships alongside the thesis' },
+        p: [
+          { zh: 'IFA Lab 可以實習，進度跟老師討論著走；謝子尉碩一升碩二的暑假在台積電實習，仍然兩年畢業。系上的 MT 企業實習課最多可抵 3 學分選修，修之前要有指導教授同意書。', en: 'Internships are fine in IFA Lab; you plan the pace with Prof. Chiu. Zi-Wei Xie interned at TSMC between his two years and still graduated in two. MT internship courses count for up to 3 elective credits, with the advisor’s consent first.' },
+          { zh: '研替指研發替代役：符合資格的碩士以上役男，可以在核定的企業或研究機構做研發工作來服役。實驗室兩位學長畢業後就是走這條路。', en: 'R&D substitute service lets eligible men with a master’s degree serve by doing research and development at an approved company or institute; two graduates took this route.' },
+        ] },
+    ],
+    faq: [
+      { q: { zh: '中央資管碩士畢業後去哪裡工作？', en: 'Where do NCU IM master’s graduates work?' },
+        a: { zh: '以 IFA Lab 為例：已畢業 5 位碩士中，2 位在台積電，1 位在中華電信研究院、1 位在世界先進（研發替代役），另 1 位沒有公開。系上整體的畢業生流向以學校公布的資料為準。', en: 'For IFA Lab: of five graduates, two are at TSMC, one at Chunghwa Telecom Laboratories and one at VIS (R&D substitute service); one has not shared. Department-wide figures are published by the university.' } },
+      { q: { zh: '中央資管碩士在學可以實習嗎？', en: 'Can I intern during the master’s?' },
+        a: { zh: '可以。IFA Lab 成員實習過台積電、工研院、國網中心等；MT 企業實習課最多抵 3 學分，修之前要有指導教授同意書。', en: 'Yes. IFA Lab members have interned at TSMC, ITRI, NCHC and others; MT internship courses count for up to 3 credits, with the advisor’s consent first.' } },
+      { q: { zh: '中央資管碩士可以當研替嗎？', en: 'Can graduates do R&D substitute service?' },
+        a: { zh: '符合資格的話可以申請研發替代役；IFA Lab 兩位學長畢業後分別在中華電信研究院和世界先進服研替。', en: 'Eligible graduates can apply; two IFA Lab graduates serve at Chunghwa Telecom Laboratories and VIS.' } },
+      { q: { zh: '中央資管碩士薪水多少？', en: 'What do graduates earn?' },
+        a: { zh: '我們沒有可靠的薪資資料，所以不提供數字；可以參考人力銀行的職缺薪資，或問學長姐。', en: 'We have no reliable salary data and give no figures; job boards and alumni are better sources.' } },
+    ],
+    sources: [
+      { t: { zh: 'IFA Lab 成員頁（每位成員的經歷與現職）', en: 'IFA Lab members (each member’s experience and current role)' }, url: 'https://ifalab-ncu.com/zh-tw/members/' },
+      { t: { zh: '國立中央大學資訊管理學系碩士班研究生修業辦法（企業實習學分，PDF）', en: 'NCU IM master’s regulations (internship credit, PDF, Chinese)' }, url: IM_REGS },
+    ],
+    verified: '2026-12-13',
+    published: '2026-12-13',
+  },
   recommendation: {
     title: { zh: '中央資管碩士推甄：名額、書審、口試與時程（116 學年度）', en: 'NCU IM master’s by application: places, documents, interview' },
     description: {
@@ -238,7 +372,7 @@ export const guides: Record<GuideSlug, Guide> = {
           [{ zh: '先修課', en: 'Prerequisites' }, { zh: '資料庫管理、系統分析與設計；管理組另修經濟、會計、統計三選二，資訊系統組另修程式設計 6 學分、資料結構 3 學分', en: 'Database management, systems analysis & design; plus two of economics, accounting and statistics (management track) or 6 credits of programming and 3 of data structures (information systems track)' }, { zh: '入學前或碩一', en: 'Before you start or in year 1' }],
           [{ zh: '學分抵免', en: 'Credit transfer' }, { zh: '只能在第一或第二學期辦', en: 'First or second semester only' }, { zh: '碩一', en: 'Year 1' }],
           [{ zh: '論文指導同意書', en: 'Advisor agreement' }, { zh: '開學第二週結束前交', en: 'Due by the end of week 2' }, { zh: '碩一下學期', en: 'Year 1, spring' }],
-          [{ zh: '碩士班進修英文', en: 'Graduate English' }, { zh: '修一學年，70 分以上才能申請口試', en: 'One year, 70 or above to apply for the defense' }, { zh: '口試前', en: 'Before the defense' }],
+          [{ zh: '碩士班進修英文', en: 'Graduate English' }, { zh: '修一學年，70 分以上才能申請口試；英檢達標可申請免修', en: 'One year, 70 or above to apply for the defense; waivable with a qualifying test score' }, { zh: '口試前', en: 'Before the defense' }],
           [{ zh: '企業實習', en: 'Internship credit' }, { zh: 'MT 課號的企業實習課最多抵 3 學分選修，修之前要有指導教授同意書', en: 'MT-coded internship courses count for up to 3 elective credits, with the advisor’s written consent first' }, { zh: '任何學期或暑假', en: 'Any term or summer' }],
           [{ zh: '學位口試', en: 'Defense' }, { zh: '交指導教授推薦函、論文比對報告、學術倫理課程證明、論文提要和初稿；口試委員 3–5 位，三分之一以上來自校外', en: 'Advisor’s recommendation, similarity report, research-ethics course record, abstract and draft; a committee of 3–5, at least a third from outside NCU' }, { zh: '碩二下學期，校曆期限內', en: 'Year 2, spring, by the calendar deadline' }],
           [{ zh: '論文相似度', en: 'Similarity limit' }, { zh: '任一單一來源 ≤ 5%；排除目錄和參考文獻後整體 ≤ 25%', en: 'No single source above 5%; 25% or less overall, excluding the table of contents and references' }, { zh: '申請口試時', en: 'At the defense application' }],
